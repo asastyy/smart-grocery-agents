@@ -42,10 +42,15 @@ def render_purchase_preview(balances, *, allergies=(), currency='RUB', key='purc
     display_rows = [{key: row[key] for key in columns} for row in rows]
     for row in display_rows:
         row['Докупить'] = f"{Decimal(row['Докупить']):.3f}".rstrip('0').rstrip('.').replace('.', ',')
-    st.dataframe(display_rows, hide_index=True)
+    st.dataframe(display_rows, hide_index=True,
+                 column_config={"Упаковок": st.column_config.NumberColumn("Упаковок", format="%d")})
     with st.expander('Товары, даты и источники цен'):
         details = ['Ингредиент', 'Товар', 'Размер упаковки', 'Цена упаковки', 'Дата предложения UTC', 'Источник', 'Ссылка', 'Состав из карточки', 'Количество для магазина', 'Единица магазина', 'Основание перевода', 'Дата измерения UTC', 'Аллергены: текст карточки', 'Справочник массы', 'Дата справочника UTC', 'Справочная масса, г', 'Справочный объем, мл']
-        st.dataframe([{key: row[key] for key in details} for row in rows], hide_index=True,
+        detail_rows = [{key: row[key] for key in details} for row in rows]
+        for row in detail_rows:
+            if row['Размер упаковки'] is not None:
+                row['Размер упаковки'] = format(Decimal(row['Размер упаковки']).normalize(), 'f')
+        st.dataframe(detail_rows, hide_index=True,
                      column_config={'Ссылка': st.column_config.LinkColumn('Ссылка')})
     currency_label = '₽' if preview.currency == 'RUB' else preview.currency
     if preview.uses_reference_equivalents:

@@ -60,18 +60,19 @@ def render_retail_demo():
     for offer in offers:
         blockers = eligibility_reasons(offer, unit=unit, currency="RUB", allergies=("peanut",) if peanut else ())
         quote = quote_packages(offer, str(amount)) if offer.price is not None else None
-        rows.append({"Товар": offer.title, "Упаковка": f"{offer.package_quantity:g} {UNITS[offer.package_unit]}",
+        rows.append({"Товар": offer.title, "Упаковка": f"{offer.package_quantity.normalize():f} {UNITS[offer.package_unit]}",
                      "Цена, ₽": float(offer.price) if offer.price is not None else None,
                      "Упаковок": quote.package_count if quote else None,
-                     "Купить": f"{quote.purchased_quantity:g} {UNITS[unit]}" if quote else None,
-                     "Остаток": f"{quote.surplus_quantity:g} {UNITS[unit]}" if quote else None,
+                     "Купить": f"{quote.purchased_quantity.normalize():f} {UNITS[unit]}" if quote else None,
+                     "Остаток": f"{quote.surplus_quantity.normalize():f} {UNITS[unit]}" if quote else None,
                      "Оценка, ₽": float(quote.total) if quote else None,
                      "Проверка": "; ".join(REASONS.get(reason, reason) for reason in blockers) or "Условия проверены",
                      "Карточка": str(offer.url) if offer.url else None})
         export.append({"offer": offer.model_dump(mode="json"), "quote": quote.model_dump(mode="json") if quote else None,
                        "selection_blockers": blockers})
     if rows:
-        st.dataframe(rows, hide_index=True, column_config={"Карточка": st.column_config.LinkColumn("Карточка")})
+        st.dataframe(rows, hide_index=True, column_config={"Карточка": st.column_config.LinkColumn("Карточка"),
+                         "Упаковок": st.column_config.NumberColumn("Упаковок", format="%d")})
         import json
         st.download_button("Скачать предложения и расчет", json.dumps(export, ensure_ascii=False, indent=2),
                            file_name="retail-quotes.json", mime="application/json", key="retail_download")
