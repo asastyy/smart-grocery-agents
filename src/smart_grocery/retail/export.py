@@ -6,6 +6,7 @@ import io
 from smart_grocery.catalog.reviewed_ui import NAMES
 
 ISSUES = {
+    "reference_mass_estimate": "Масса и число упаковок определены приблизительно по справочнику",
     "ingredient_not_mapped": "Нет проверенного соответствия товару",
     "unit_conversion_unverified": "Нельзя перевести единицы без подтвержденных данных",
     "inventory_unit_mismatch": "Единицы рецепта и запасов различаются",
@@ -38,7 +39,12 @@ def preview_rows(preview):
             "Докупить": str(line.missing_quantity), "Единица": UNITS[line.unit],
             "Количество для магазина": str(line.retail_missing_quantity) if line.retail_missing_quantity is not None else None,
             "Единица магазина": UNITS.get(line.retail_unit),
-            "Основание перевода": line.measurement.evidence if line.measurement else None,
+            "Основание перевода": line.measurement.evidence if line.measurement else (line.reference_equivalent.reference.product_form if line.reference_equivalent else None),
+            "Способ расчета массы": 'Взвешивание' if line.measurement else ('Справочная оценка' if line.reference_equivalent else 'Исходная единица'),
+            "Справочник массы": str(line.reference_equivalent.reference.source) if line.reference_equivalent else None,
+            "Дата справочника UTC": line.reference_equivalent.reference.retrieved_at.isoformat() if line.reference_equivalent else None,
+            "Справочная масса, г": str(line.reference_equivalent.reference.mass_g) if line.reference_equivalent else None,
+            "Справочный объем, мл": str(line.reference_equivalent.reference.volume_ml) if line.reference_equivalent else None,
             "Покупаемая форма и потери учтены": line.measurement.purchase_form_confirmed if line.measurement else None,
             "Блюдо измерения": line.measurement.recipe_id if line.measurement else None,
             "Измерено: исходное количество": str(line.measurement.source_quantity) if line.measurement else None,

@@ -1,5 +1,6 @@
 """One reusable deficit-to-product view for recipes and planned menus."""
 import os
+from decimal import Decimal
 import streamlit as st
 
 from smart_grocery.retail.export import preview_csv, preview_rows
@@ -9,11 +10,11 @@ from smart_grocery.retail.vkusvill import VkusVillProvider
 from smart_grocery.retail.mcp import MCPClient
 
 
-def render_purchase_preview(balances, *, allergies=(), currency='RUB', key='purchase', recipe_id=None, measurements=()):
+def render_purchase_preview(balances, *, allergies=(), currency='RUB', key='purchase', recipe_id=None, measurements=(), use_references=False):
     st.markdown('#### Предложения для недостающих продуктов')
     live = st.button('Обновить предложения', key=f'{key}_refresh')
     signature = (tuple((x.ingredient_id, str(x.required_quantity), str(x.inventory_quantity), x.unit, x.unit_compatible)
-                       for x in balances), tuple(allergies), currency, recipe_id, tuple(m.model_dump_json() for m in measurements))
+                       for x in balances), tuple(allergies), currency, recipe_id, tuple(m.model_dump_json() for m in measurements), use_references)
     cache = st.session_state.get(f'{key}_cache')
     if live or cache is None or cache['signature'] != signature:
         provider = expanded_snapshot_provider()
@@ -23,25 +24,38 @@ def render_purchase_preview(balances, *, allergies=(), currency='RUB', key='purc
             mode = 'mixed'
         try:
             with st.spinner('Получаем предложения…'):
-                preview = build_purchase_preview(balances, provider, allergies=allergies, currency=currency, mode=mode, recipe_id=recipe_id, measurements=measurements)
+                preview = build_purchase_preview(balances, provider, allergies=allergies, currency=currency, mode=mode, recipe_id=recipe_id, measurements=measurements, use_references=use_references)
             st.session_state[f'{key}_cache'] = {'signature': signature, 'preview': preview}
         finally:
             provider.close()
     else:
         preview = cache['preview']
     st.caption(f'Расчет на {preview.generated_at:%d.%m.%Y %H:%M} UTC. Нажмите обновление для нового запроса.')
+    dates = [line.catalogue_quote.offer.retrieved_at for line in preview.lines if line.catalogue_quote]
+    if dates:
+        st.caption(f'Даты цен источника: {min(dates):%d.%m.%Y %H:%M} — {max(dates):%d.%m.%Y %H:%M} UTC.')
     st.caption('Цены за целые упаковки. Снимки сохраняют исходную дату; наличие и состав требуют проверки.')
     if any('provider_unavailable' in line.issues for line in preview.lines):
         st.info('Часть свежих данных недоступна. Для доступных позиций показаны сохраненные предложения с исходной датой.')
     rows = preview_rows(preview)
-    columns = ['Ингредиент', 'Докупить', 'Единица', 'Товар', 'Упаковок', 'Каталожная оценка', 'Проверка']
-    st.dataframe([{key: row[key] for key in columns} for row in rows], hide_index=True)
+    columns = ['Ингредиент', 'Способ расчета массы', 'Докупить', 'Единица', 'Товар', 'Упаковок', 'Каталожная оценка', 'Проверка']
+    display_rows = [{key: row[key] for key in columns} for row in rows]
+    for row in display_rows:
+        row['Докупить'] = f"{Decimal(row['Докупить']):.3f}".rstrip('0').rstrip('.').replace('.', ',')
+    st.dataframe(display_rows, hide_index=True)
     with st.expander('Товары, даты и источники цен'):
-        details = ['Ингредиент', 'Товар', 'Размер упаковки', 'Цена упаковки', 'Дата предложения UTC', 'Источник', 'Ссылка', 'Состав из карточки', 'Количество для магазина', 'Единица магазина', 'Основание перевода', 'Дата измерения UTC', 'Аллергены: текст карточки']
+        details = ['Ингредиент', 'Товар', 'Размер упаковки', 'Цена упаковки', 'Дата предложения UTC', 'Источник', 'Ссылка', 'Состав из карточки', 'Количество для магазина', 'Единица магазина', 'Основание перевода', 'Дата измерения UTC', 'Аллергены: текст карточки', 'Справочник массы', 'Дата справочника UTC', 'Справочная масса, г', 'Справочный объем, мл']
         st.dataframe([{key: row[key] for key in details} for row in rows], hide_index=True,
                      column_config={'Ссылка': st.column_config.LinkColumn('Ссылка')})
     currency_label = '₽' if preview.currency == 'RUB' else preview.currency
-    st.write(f'Каталожная сумма известных строк: {preview.catalogue_subtotal:.2f} {currency_label}')
+    if preview.uses_reference_equivalents:
+        st.caption('Есть справочные массы: количество упаковок и стоимость приблизительны. Взвешивание имеет приоритет.')
+    needed = [line for line in preview.lines if line.missing_quantity > 0]
+    st.caption(f'Оценено строк покупки: {sum(line.catalogue_quote is not None for line in needed)} из {len(needed)}.')
+    if preview.catalogue_total is not None:
+        st.write(f'Оценка всей покупки по каталогу: {preview.catalogue_total:.2f} {currency_label}')
+    else:
+        st.write(f'Каталожная сумма известных строк: {preview.catalogue_subtotal:.2f} {currency_label}')
     st.write('Полная подтвержденная стоимость: неизвестна' if preview.confirmed_total is None
              else f'Подтвержденная стоимость: {preview.confirmed_total:.2f} {currency_label}')
     st.download_button('Скачать покупки CSV', preview_csv(preview), file_name='shopping-list.csv',

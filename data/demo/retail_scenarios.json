@@ -1,0 +1,437 @@
+{
+  "inventory_kind": "synthetic_demonstration_not_user_inventory",
+  "prices_kind": "saved_real_public_catalogue",
+  "reference_policy": "approximate_and_optional",
+  "scenarios": [
+    {
+      "recipe_id": "ml_baked_berry_oatmeal",
+      "title": "Запеченная овсянка с ягодами",
+      "recipe_fingerprint": "8410175f38e7383c3d138350681f10cd333720c42e82f3dc1139f94d8da80c25",
+      "people": 2,
+      "inventory": [
+        {
+          "ingredient_id": "baking_powder",
+          "unit": "ml",
+          "quantity": "2",
+          "source": "synthetic_demo_fixture"
+        },
+        {
+          "ingredient_id": "brown_sugar",
+          "unit": "ml",
+          "quantity": "0",
+          "source": "synthetic_demo_fixture"
+        },
+        {
+          "ingredient_id": "butter",
+          "unit": "ml",
+          "quantity": "7",
+          "source": "synthetic_demo_fixture"
+        },
+        {
+          "ingredient_id": "cinnamon",
+          "unit": "ml",
+          "quantity": "2",
+          "source": "synthetic_demo_fixture"
+        },
+        {
+          "ingredient_id": "egg",
+          "unit": "pcs",
+          "quantity": "0",
+          "source": "synthetic_demo_fixture"
+        },
+        {
+          "ingredient_id": "milk",
+          "unit": "ml",
+          "quantity": "0",
+          "source": "synthetic_demo_fixture"
+        },
+        {
+          "ingredient_id": "raspberry",
+          "unit": "ml",
+          "quantity": "0",
+          "source": "synthetic_demo_fixture"
+        },
+        {
+          "ingredient_id": "rolled_oats",
+          "unit": "ml",
+          "quantity": "0",
+          "source": "synthetic_demo_fixture"
+        },
+        {
+          "ingredient_id": "salt",
+          "unit": "ml",
+          "quantity": "1",
+          "source": "synthetic_demo_fixture"
+        },
+        {
+          "ingredient_id": "vanilla_extract",
+          "unit": "ml",
+          "quantity": "3",
+          "source": "synthetic_demo_fixture"
+        }
+      ],
+      "expected_purchase_ids": [
+        "brown_sugar",
+        "egg",
+        "milk",
+        "raspberry",
+        "rolled_oats"
+      ],
+      "expected_catalogue_total": "1180.00",
+      "expected_confirmed_total": null,
+      "source": "https://medlineplus.gov/recipes/baked-berry-oatmeal/"
+    },
+    {
+      "recipe_id": "ml_one_pan_spaghetti",
+      "title": "Спагетти с мясным соусом в одной сковороде",
+      "recipe_fingerprint": "fcd8489dc3fa4924c28637e0d87f293a80cc85f4e52e505a1b41f3ab29de20c5",
+      "people": 2,
+      "inventory": [
+        {
+          "ingredient_id": "black_pepper",
+          "unit": "ml",
+          "quantity": "1",
+          "source": "synthetic_demo_fixture"
+        },
+        {
+          "ingredient_id": "dried_oregano",
+          "unit": "ml",
+          "quantity": "2",
+          "source": "synthetic_demo_fixture"
+        },
+        {
+          "ingredient_id": "dried_rosemary",
+          "unit": "ml",
+          "quantity": "1",
+          "source": "synthetic_demo_fixture"
+        },
+        {
+          "ingredient_id": "dry_spaghetti",
+          "unit": "g",
+          "quantity": "17",
+          "source": "synthetic_demo_fixture"
+        },
+        {
+          "ingredient_id": "garlic_powder",
+          "unit": "ml",
+          "quantity": "1",
+          "source": "synthetic_demo_fixture"
+        },
+        {
+          "ingredient_id": "ground_beef",
+          "unit": "g",
+          "quantity": "0",
+          "source": "synthetic_demo_fixture"
+        },
+        {
+          "ingredient_id": "onion",
+          "unit": "pcs",
+          "quantity": "1",
+          "source": "synthetic_demo_fixture"
+        },
+        {
+          "ingredient_id": "parmesan",
+          "unit": "g",
+          "quantity": "0",
+          "source": "synthetic_demo_fixture"
+        },
+        {
+          "ingredient_id": "sugar",
+          "unit": "ml",
+          "quantity": "0",
+          "source": "synthetic_demo_fixture"
+        },
+        {
+          "ingredient_id": "tomato_sauce",
+          "unit": "g",
+          "quantity": "86",
+          "source": "synthetic_demo_fixture"
+        },
+        {
+          "ingredient_id": "water",
+          "unit": "ml",
+          "quantity": "166",
+          "source": "synthetic_demo_fixture"
+        }
+      ],
+      "expected_purchase_ids": [
+        "dry_spaghetti",
+        "ground_beef",
+        "parmesan",
+        "sugar"
+      ],
+      "expected_catalogue_total": "915.00",
+      "expected_confirmed_total": null,
+      "source": "https://medlineplus.gov/recipes/one-pan-spaghetti/"
+    },
+    {
+      "recipe_id": "ml_chicken_creole",
+      "title": "Курица с томатами по-креольски",
+      "recipe_fingerprint": "159bc498b844e9acd4dfd9b6c0bc7f78140107751354f44e2e77c6daf28ec68e",
+      "people": 2,
+      "inventory": [
+        {
+          "ingredient_id": "canned_diced_tomato",
+          "unit": "g",
+          "quantity": "83",
+          "source": "synthetic_demo_fixture"
+        },
+        {
+          "ingredient_id": "cayenne_pepper",
+          "unit": "ml",
+          "quantity": "1",
+          "source": "synthetic_demo_fixture"
+        },
+        {
+          "ingredient_id": "celery",
+          "unit": "pcs",
+          "quantity": "1",
+          "source": "synthetic_demo_fixture"
+        },
+        {
+          "ingredient_id": "chicken_breast",
+          "unit": "g",
+          "quantity": "22",
+          "source": "synthetic_demo_fixture"
+        },
+        {
+          "ingredient_id": "chili_sauce",
+          "unit": "ml",
+          "quantity": "48",
+          "source": "synthetic_demo_fixture"
+        },
+        {
+          "ingredient_id": "dried_basil",
+          "unit": "ml",
+          "quantity": "1",
+          "source": "synthetic_demo_fixture"
+        },
+        {
+          "ingredient_id": "dried_parsley",
+          "unit": "ml",
+          "quantity": "1",
+          "source": "synthetic_demo_fixture"
+        },
+        {
+          "ingredient_id": "garlic",
+          "unit": "pcs",
+          "quantity": "1",
+          "source": "synthetic_demo_fixture"
+        },
+        {
+          "ingredient_id": "green_bell_pepper",
+          "unit": "pcs",
+          "quantity": "1",
+          "source": "synthetic_demo_fixture"
+        },
+        {
+          "ingredient_id": "onion",
+          "unit": "pcs",
+          "quantity": "1",
+          "source": "synthetic_demo_fixture"
+        },
+        {
+          "ingredient_id": "vegetable_oil",
+          "unit": "ml",
+          "quantity": "3",
+          "source": "synthetic_demo_fixture"
+        }
+      ],
+      "expected_purchase_ids": [
+        "chicken_breast"
+      ],
+      "expected_catalogue_total": "373.00",
+      "expected_confirmed_total": null,
+      "source": "https://medlineplus.gov/recipes/chicken-creole/"
+    },
+    {
+      "recipe_id": "ml_pasta_caprese",
+      "title": "Цельнозерновая паста капрезе",
+      "recipe_fingerprint": "d2168510565290260aa148edb14793359a19b0a6dceab2fee20c69d38bef9629",
+      "people": 2,
+      "inventory": [
+        {
+          "ingredient_id": "black_olive",
+          "unit": "pcs",
+          "quantity": "4",
+          "source": "synthetic_demo_fixture"
+        },
+        {
+          "ingredient_id": "dry_whole_wheat_spaghetti",
+          "unit": "g",
+          "quantity": "114",
+          "source": "synthetic_demo_fixture"
+        },
+        {
+          "ingredient_id": "fresh_basil",
+          "unit": "ml",
+          "quantity": "30",
+          "source": "synthetic_demo_fixture"
+        },
+        {
+          "ingredient_id": "mozzarella",
+          "unit": "g",
+          "quantity": "10",
+          "source": "synthetic_demo_fixture"
+        },
+        {
+          "ingredient_id": "olive_oil",
+          "unit": "ml",
+          "quantity": "8",
+          "source": "synthetic_demo_fixture"
+        },
+        {
+          "ingredient_id": "tomato",
+          "unit": "pcs",
+          "quantity": "2",
+          "source": "synthetic_demo_fixture"
+        },
+        {
+          "ingredient_id": "water",
+          "unit": "ml",
+          "quantity": "1420",
+          "source": "synthetic_demo_fixture"
+        }
+      ],
+      "expected_purchase_ids": [
+        "mozzarella"
+      ],
+      "expected_catalogue_total": "228.00",
+      "expected_confirmed_total": null,
+      "source": "https://medlineplus.gov/recipes/pasta-caprese/"
+    },
+    {
+      "recipe_id": "ml_skillet_mac_and_cheese",
+      "title": "Макароны с сыром в одной сковороде",
+      "recipe_fingerprint": "bddb7d148b92b61f060d4546e1dc4261e23fcd64a82f53823d202a0fdb8ea4af",
+      "people": 2,
+      "inventory": [
+        {
+          "ingredient_id": "all_purpose_flour",
+          "unit": "ml",
+          "quantity": "0",
+          "source": "synthetic_demo_fixture"
+        },
+        {
+          "ingredient_id": "butter",
+          "unit": "ml",
+          "quantity": "0",
+          "source": "synthetic_demo_fixture"
+        },
+        {
+          "ingredient_id": "cheddar",
+          "unit": "g",
+          "quantity": "17",
+          "source": "synthetic_demo_fixture"
+        },
+        {
+          "ingredient_id": "dry_macaroni",
+          "unit": "ml",
+          "quantity": "178",
+          "source": "synthetic_demo_fixture"
+        },
+        {
+          "ingredient_id": "milk",
+          "unit": "ml",
+          "quantity": "0",
+          "source": "synthetic_demo_fixture"
+        },
+        {
+          "ingredient_id": "mustard_powder",
+          "unit": "ml",
+          "quantity": "1",
+          "source": "synthetic_demo_fixture"
+        },
+        {
+          "ingredient_id": "salt",
+          "unit": "ml",
+          "quantity": "1",
+          "source": "synthetic_demo_fixture"
+        },
+        {
+          "ingredient_id": "water",
+          "unit": "ml",
+          "quantity": "237",
+          "source": "synthetic_demo_fixture"
+        }
+      ],
+      "expected_purchase_ids": [
+        "all_purpose_flour",
+        "butter",
+        "cheddar",
+        "milk"
+      ],
+      "expected_catalogue_total": "572.00",
+      "expected_confirmed_total": null,
+      "source": "https://medlineplus.gov/recipes/skillet-mac-and-cheese/"
+    },
+    {
+      "recipe_id": "ml_tofu_scramble",
+      "title": "Скрамбл из тофу со шпинатом и сыром",
+      "recipe_fingerprint": "36815c6adebe9122a89aa939599cf545e599f16c82dbcc023c6a2b0b93ed0590",
+      "people": 2,
+      "inventory": [
+        {
+          "ingredient_id": "bell_pepper",
+          "unit": "ml",
+          "quantity": "95",
+          "source": "synthetic_demo_fixture"
+        },
+        {
+          "ingredient_id": "black_pepper",
+          "unit": "ml",
+          "quantity": "1",
+          "source": "synthetic_demo_fixture"
+        },
+        {
+          "ingredient_id": "cheddar",
+          "unit": "g",
+          "quantity": "2",
+          "source": "synthetic_demo_fixture"
+        },
+        {
+          "ingredient_id": "firm_tofu",
+          "unit": "g",
+          "quantity": "159",
+          "source": "synthetic_demo_fixture"
+        },
+        {
+          "ingredient_id": "frozen_spinach",
+          "unit": "g",
+          "quantity": "114",
+          "source": "synthetic_demo_fixture"
+        },
+        {
+          "ingredient_id": "garlic_powder",
+          "unit": "ml",
+          "quantity": "2",
+          "source": "synthetic_demo_fixture"
+        },
+        {
+          "ingredient_id": "onion",
+          "unit": "ml",
+          "quantity": "95",
+          "source": "synthetic_demo_fixture"
+        },
+        {
+          "ingredient_id": "salt",
+          "unit": "ml",
+          "quantity": "1",
+          "source": "synthetic_demo_fixture"
+        },
+        {
+          "ingredient_id": "vegetable_oil",
+          "unit": "ml",
+          "quantity": "2",
+          "source": "synthetic_demo_fixture"
+        }
+      ],
+      "expected_purchase_ids": [
+        "cheddar"
+      ],
+      "expected_catalogue_total": "245.00",
+      "expected_confirmed_total": null,
+      "source": "https://medlineplus.gov/recipes/tofu-scramble/"
+    }
+  ]
+}

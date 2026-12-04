@@ -13,8 +13,24 @@ import streamlit as st
 from smart_grocery.catalog.reviewed import scale_recipe
 from smart_grocery.catalog.reviewed_ui import NAMES
 from smart_grocery.retail.demo_data import demo_recipes
+from smart_grocery.retail.scenarios import load_scenarios
 from smart_grocery.retail.preview_ui import render_purchase_preview
 from smart_grocery.schemas.foodcom import IngredientBalance
+
+
+def _load_example(scenario):
+    rid = scenario['recipe_id']
+    st.session_state['retail_people'] = scenario['people']
+    st.session_state['retail_recipe_references'] = True
+    for item in scenario['inventory']:
+        st.session_state[f"stock_{rid}_{item['ingredient_id']}_{item['unit']}"] = float(item['quantity'])
+    st.session_state[f'demo_stock_{rid}'] = True
+
+
+def _clear_stock(recipe):
+    for item in recipe.ingredients:
+        st.session_state[f'stock_{recipe.recipe_id}_{item.ingredient_id}_{item.unit}'] = 0.0
+    st.session_state.pop(f'demo_stock_{recipe.recipe_id}', None)
 
 
 def render_recipe_purchase_demo():
@@ -28,6 +44,14 @@ def render_recipe_purchase_demo():
         st.warning('Состав рецептов не подтвержден для аллергий. Подбор товаров остановлен.')
         return
     st.caption('Данные сверены с источником; пробное приготовление не проводилось. Количества запасов вводятся в единицах рецепта.')
+    cases = {x['recipe_id']: x for x in load_scenarios()}
+    left, right = st.columns(2)
+    if rid in cases:
+        left.button('Пример с запасами', key='retail_load_example', on_click=_load_example,
+                    args=(cases[rid],), help='Учебные запасы на 2 порции; справочные массы включены.')
+    right.button('Очистить запасы', key='retail_clear_stock', on_click=_clear_stock, args=(recipe,))
+    if st.session_state.get(f'demo_stock_{rid}'):
+        st.caption('Запасы загружены из учебного примера, а не из данных пользователя. Их можно изменить ниже.')
     balances = []
     with st.expander('Указать домашние запасы'):
         for item in scale_recipe(recipe, people):
@@ -35,6 +59,7 @@ def render_recipe_purchase_demo():
                                      value=0.0, key=f'stock_{rid}_{item.ingredient_id}_{item.unit}')
             balances.append(IngredientBalance(ingredient_id=item.ingredient_id, unit=item.unit,
                             required_quantity=item.quantity, inventory_quantity=Decimal(str(amount))))
+    use_references = st.checkbox('Использовать справочные массы', value=True, key='retail_recipe_references')
     measurements = []
     with st.expander('Измерения для перевода в граммы'):
         st.caption('Укажите массу для покупки, необходимую для исходного количества в рецепте. Потери при очистке и подготовке нужно учесть по взвешиванию, а не по среднему коэффициенту. Измерения действуют только для этого блюда.')
@@ -83,7 +108,7 @@ def render_recipe_purchase_demo():
                 json.dumps([x.model_dump(mode='json') for x in measurements], ensure_ascii=False, indent=2),
                 file_name=f'measurements-{rid}.json', mime='application/json', key=f'measure_save_{rid}')
         st.caption('Пустое поле или неподтвержденное измерение не заменяет неизвестную массу.')
-    render_purchase_preview(balances, key='recipe_purchase', recipe_id=rid, measurements=measurements)
+    render_purchase_preview(balances, key='recipe_purchase', recipe_id=rid, measurements=measurements, use_references=use_references)
     with st.expander('Приготовление и источник'):
         st.caption(f'В исходнике {recipe.servings:g} порций. Время относится к исходной партии: до {recipe.cook_minutes} минут.')
         for step in recipe.instructions:

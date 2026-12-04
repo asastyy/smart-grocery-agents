@@ -7,6 +7,7 @@ from pydantic import Field
 from smart_grocery.retail.matching import SPECS, resolve_ingredient
 from smart_grocery.retail.models import PackageQuote, RetailOffer
 from smart_grocery.retail.measurements import KitchenMeasurement
+from smart_grocery.retail.equivalents import RecipeEquivalent, reference_for_recipe
 from smart_grocery.retail.purchasing import eligibility_reasons, quote_packages
 from smart_grocery.schemas.foodcom import IngredientBalance, Model
 from smart_grocery.schemas.integration import ProductOffer
@@ -25,6 +26,7 @@ class PreviewLine(Model):
     retail_unit: str | None = None
     retail_missing_quantity: Decimal | None = None
     measurement: KitchenMeasurement | None = None
+    reference_equivalent: RecipeEquivalent | None = None
     unit: str
     required_quantity: Decimal
     inventory_quantity: Decimal
@@ -45,10 +47,11 @@ class PurchasePreview(Model):
     catalogue_total: Decimal | None = None
     confirmed_subtotal: Decimal = Decimal(0)
     confirmed_total: Decimal | None = None
+    uses_reference_equivalents: bool = False
     note: str = "Каталожная оценка не подтверждает наличие, аллергенный состав или возможность покупки."
 
 
-def build_purchase_preview(balances, provider, *, currency="RUB", allergies=(), mode="snapshot", now=None, recipe_id=None, measurements=()):
+def build_purchase_preview(balances, provider, *, currency="RUB", allergies=(), mode="snapshot", now=None, recipe_id=None, measurements=(), use_references=False):
     """Call once per supported identity; unknown units/food states never trigger search."""
     current = now or datetime.now(timezone.utc)
     lines = []
@@ -86,13 +89,20 @@ def build_purchase_preview(balances, provider, *, currency="RUB", allergies=(), 
         missing = balance.missing_quantity
         if retail_unit != balance.unit:
             measured = measures.get(key)
-            if measured is None or measured.target_unit != retail_unit:
-                line.issues.append("unit_conversion_unverified")
-                continue
-            if measured.measured_at > current:
-                raise ValueError("Measurement is later than the quotation")
-            line.measurement = measured
-            missing = measured.convert(missing)
+            if measured is not None and measured.target_unit == retail_unit:
+                if measured.measured_at > current:
+                    raise ValueError("Measurement is later than the quotation")
+                line.measurement = measured
+                missing = measured.convert(missing)
+            else:
+                reference = reference_for_recipe(recipe_id, balance.ingredient_id, balance.unit) if use_references and recipe_id and retail_unit == 'g' else None
+                if reference is None:
+                    line.issues.append("unit_conversion_unverified")
+                    continue
+                if reference.reference.retrieved_at > current:
+                    raise ValueError("Reference is later than the quotation")
+                line.reference_equivalent = reference
+                missing = reference.convert(missing)
         line.retail_unit = retail_unit
         line.retail_missing_quantity = missing
         if canonical not in cache:
@@ -110,6 +120,8 @@ def build_purchase_preview(balances, provider, *, currency="RUB", allergies=(), 
                 continue
             blockers = eligibility_reasons(offer, unit=retail_unit, currency=currency,
                                            allergies=tuple(allergies), now=current)
+            if line.reference_equivalent is not None:
+                blockers.append('reference_mass_estimate')
             quote = quote_packages(offer, missing) if offer.price is not None else None
             line.offers.append(OfferQuote(offer=offer, quote=quote, blockers=blockers))
         candidates = [o for o in line.offers if o.quote is not None and o.offer.availability != "out_of_stock"]
@@ -126,6 +138,7 @@ def build_purchase_preview(balances, provider, *, currency="RUB", allergies=(), 
     units_valid = not any("inventory_unit_mismatch" in line.issues for line in lines)
     return PurchasePreview(
         generated_at=current, currency=currency, mode=mode, lines=lines,
+        uses_reference_equivalents=any(l.reference_equivalent is not None for l in lines),
         catalogue_subtotal=catalog_sum,
         catalogue_total=catalog_sum if units_valid and all(l.catalogue_quote for l in needed) else None,
         confirmed_subtotal=safe_sum,

@@ -1,0 +1,82 @@
+[
+  {
+    "reference_id": "kab_rolled_oats",
+    "ingredient_id": "rolled_oats",
+    "volume_ml": "236.5882365",
+    "mass_g": "89",
+    "product_form": "Сухие овсяные хлопья длительной варки",
+    "source": "https://www.kingarthurbaking.com/learn/ingredient-weight-chart",
+    "retrieved_at": "2026-12-04T18:56:15.889627+00:00",
+    "kind": "approximate_reference_equivalent"
+  },
+  {
+    "reference_id": "kab_brown_sugar",
+    "ingredient_id": "brown_sugar",
+    "volume_ml": "236.5882365",
+    "mass_g": "213",
+    "product_form": "Коричневый сахар, объем после утрамбовывания",
+    "source": "https://www.kingarthurbaking.com/learn/ingredient-weight-chart",
+    "retrieved_at": "2026-12-04T18:56:15.889864+00:00",
+    "kind": "approximate_reference_equivalent"
+  },
+  {
+    "reference_id": "kab_all_purpose_flour",
+    "ingredient_id": "all_purpose_flour",
+    "volume_ml": "236.5882365",
+    "mass_g": "120",
+    "product_form": "Пшеничная мука общего назначения",
+    "source": "https://www.kingarthurbaking.com/learn/ingredient-weight-chart",
+    "retrieved_at": "2026-12-04T18:56:15.889867+00:00",
+    "kind": "approximate_reference_equivalent"
+  },
+  {
+    "reference_id": "kab_sugar",
+    "ingredient_id": "sugar",
+    "volume_ml": "236.5882365",
+    "mass_g": "198",
+    "product_form": "Белый сахар-песок",
+    "source": "https://www.kingarthurbaking.com/learn/ingredient-weight-chart",
+    "retrieved_at": "2026-12-04T18:56:15.889869+00:00",
+    "kind": "approximate_reference_equivalent"
+  },
+  {
+    "reference_id": "kab_baking_powder",
+    "ingredient_id": "baking_powder",
+    "volume_ml": "4.92892159375",
+    "mass_g": "4",
+    "product_form": "Разрыхлитель в порошке",
+    "source": "https://www.kingarthurbaking.com/learn/ingredient-weight-chart",
+    "retrieved_at": "2026-12-04T18:56:15.889872+00:00",
+    "kind": "approximate_reference_equivalent"
+  },
+  {
+    "reference_id": "kab_butter",
+    "ingredient_id": "butter",
+    "volume_ml": "118.29411825",
+    "mass_g": "113",
+    "product_form": "Сливочное масло до растапливания",
+    "source": "https://www.kingarthurbaking.com/learn/ingredient-weight-chart",
+    "retrieved_at": "2026-12-04T18:56:15.889874+00:00",
+    "kind": "approximate_reference_equivalent"
+  },
+  {
+    "reference_id": "kab_mozzarella",
+    "ingredient_id": "mozzarella",
+    "volume_ml": "236.5882365",
+    "mass_g": "113",
+    "product_form": "Натертая моцарелла",
+    "source": "https://www.kingarthurbaking.com/learn/ingredient-weight-chart",
+    "retrieved_at": "2026-12-04T18:56:15.889875+00:00",
+    "kind": "approximate_reference_equivalent"
+  },
+  {
+    "reference_id": "kab_raspberry",
+    "ingredient_id": "raspberry",
+    "volume_ml": "236.5882365",
+    "mass_g": "120",
+    "product_form": "Свежая цельная малина",
+    "source": "https://www.kingarthurbaking.com/learn/ingredient-weight-chart",
+    "retrieved_at": "2026-12-04T18:56:15.889877+00:00",
+    "kind": "approximate_reference_equivalent"
+  }
+]
