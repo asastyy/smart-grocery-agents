@@ -44,9 +44,23 @@ def render_purchase_preview(balances, *, allergies=(), currency='RUB', key='purc
         row['Докупить'] = f"{Decimal(row['Докупить']):.3f}".rstrip('0').rstrip('.').replace('.', ',')
     st.dataframe(display_rows, hide_index=True)
     with st.expander('Товары, даты и источники цен'):
-        details = ['Ингредиент', 'Товар', 'Размер упаковки', 'Цена упаковки', 'Дата предложения UTC', 'Источник', 'Ссылка', 'Состав из карточки', 'Количество для магазина', 'Единица магазина', 'Основание перевода', 'Дата измерения UTC', 'Аллергены: текст карточки', 'Справочник массы', 'Дата справочника UTC', 'Справочная масса, г', 'Справочный объем, мл']
-        st.dataframe([{key: row[key] for key in details} for row in rows], hide_index=True,
-                     column_config={'Ссылка': st.column_config.LinkColumn('Ссылка')})
+        details = [
+            'Ингредиент', 'Проверка', 'Товар', 'Размер упаковки', 'Цена упаковки',
+            'Дата предложения UTC', 'Источник', 'Ссылка', 'Состав из карточки',
+            'Количество для магазина', 'Единица магазина', 'Основание перевода',
+            'Дата измерения UTC', 'Аллергены: текст карточки', 'Справочник массы',
+            'Дата справочника UTC', 'Справочная масса, г', 'Справочный объем, мл',
+        ]
+        detail_rows = []
+        for row in rows:
+            detail = {column: row[column] if row[column] is not None else '—' for column in details}
+            detail['Источник'] = row['Источник'] if row['Товар'] is not None else '—'
+            detail['Ссылка'] = row['Ссылка'] or ''
+            detail_rows.append(detail)
+        st.dataframe(
+            detail_rows, hide_index=True,
+            column_config={'Ссылка': st.column_config.LinkColumn('Ссылка')},
+        )
     currency_label = '₽' if preview.currency == 'RUB' else preview.currency
     if preview.uses_reference_equivalents:
         st.caption('Есть справочные массы: количество упаковок и стоимость приблизительны. Взвешивание имеет приоритет.')

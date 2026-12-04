@@ -114,6 +114,10 @@ def test_ui_demo_load_and_clear_use_same_calculator_without_hiding_unknowns(monk
     result=app.session_state['recipe_purchase_cache']['preview']
     assert result.catalogue_total==915 and result.confirmed_total is None
     assert any('учебного примера' in x.value for x in app.caption)
+    details = next(table.value for table in app.dataframe if 'Дата предложения UTC' in table.value.columns)
+    quoted = details[details['Товар'] != '—']
+    assert len(quoted) == 4 and set(quoted['Источник']) == {'Снимок'}
+    assert (quoted['Дата предложения UTC'] != '—').all()
     app.checkbox(key='retail_recipe_references').uncheck().run()
     assert app.session_state['recipe_purchase_cache']['preview'].catalogue_total is None
     app.button(key='retail_clear_stock').click().run()
@@ -135,3 +139,7 @@ def test_ui_displays_missing_prices_when_no_purchase_lines_are_priced(monkeypatc
     assert any(line.missing_quantity > 0 for line in preview.lines)
     assert preview.catalogue_total is None and preview.confirmed_total is None
     assert any('Каталожная сумма известных строк: нет данных' in item.value for item in app.markdown)
+    details = next(table.value for table in app.dataframe if 'Дата предложения UTC' in table.value.columns)
+    assert (details[['Товар', 'Цена упаковки', 'Источник']] == '—').all().all()
+    assert (details['Ссылка'] == '').all()
+    assert 'Нельзя перевести единицы без подтвержденных данных' in set(details['Проверка'])
