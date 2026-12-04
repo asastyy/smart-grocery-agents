@@ -8,6 +8,7 @@ ROOT = Path(__file__).resolve().parents[1]
 def test_result_survives_rerun_and_labels_saved_inputs(monkeypatch):
     monkeypatch.setenv("MOCK_LLM", "true")
     app = AppTest.from_file(ROOT / "app.py", default_timeout=30).run()
+    app.radio(key="section").set_value("Демо Food.com").run()
     app.button(key="plan_menu").click().run()
     assert not app.exception
     assert app.success
@@ -30,6 +31,7 @@ def test_live_missing_key_shows_actionable_error(monkeypatch):
     monkeypatch.setenv("MOCK_LLM", "false")
     monkeypatch.setenv("LLM_API_KEY", "")
     app = AppTest.from_file(ROOT / "app.py", default_timeout=30).run()
+    app.radio(key="section").set_value("Демо Food.com").run()
     app.button(key="plan_menu").click().run()
     assert not app.exception
     assert "LLM_API_KEY" in app.error[0].value

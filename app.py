@@ -82,10 +82,18 @@ st.markdown(
     unsafe_allow_html=True,
 )
 
+demo_only = os.getenv("GROCERY_DEMO_ONLY", "false").strip().lower() == "true"
+sections = ["Демо: профиль и запасы", "Демо Food.com", "Каталог рецептов", "Товары магазинов"]
+if not demo_only:
+    sections.insert(0, "Мой план")
 section = st.radio(
-    "Раздел", ["Меню и покупки", "Профиль и запасы", "Каталог рецептов", "Товары магазинов"],
+    "Раздел", sections,
     horizontal=True, key="section", label_visibility="collapsed",
 )
+if section == "Мой план":
+    from smart_grocery.household_ui import render_household
+    render_household()
+    st.stop()
 if section == "Каталог рецептов":
     from smart_grocery.catalog.ui import render_catalog
     render_catalog()
@@ -94,7 +102,7 @@ if section == "Товары магазинов":
     from smart_grocery.retail.ui import render_retail_demo
     render_retail_demo()
     st.stop()
-if section == "Профиль и запасы":
+if section == "Демо: профиль и запасы":
     from smart_grocery.sprint_ui import render_integration_demo
     render_integration_demo()
     st.stop()
