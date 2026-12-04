@@ -6,17 +6,18 @@ import streamlit as st
 from smart_grocery.retail.matching import SPECS
 from smart_grocery.retail.mcp import MCPClient
 from smart_grocery.retail.purchasing import eligibility_reasons, quote_packages
-from smart_grocery.retail.snapshot import snapshot_provider
+from smart_grocery.retail.snapshot import sprint_snapshot_provider as snapshot_provider
 from smart_grocery.retail.vkusvill import VkusVillProvider
 from smart_grocery.tools.grocery_provider import ProviderUnavailable
 
 
 LABELS = {"rice": "Рис", "egg": "Куриные яйца", "chicken_breast": "Куриная грудка",
           "milk": "Молоко", "tomato": "Помидоры", "olive_oil": "Оливковое масло"}
+LABELS.update({"ground_beef": "Говяжий фарш", "dry_spaghetti": "Сухие спагетти", "parmesan": "Пармезан", "cheddar": "Чеддер", "butter": "Сливочное масло", "firm_tofu": "Твердый тофу", "vegetable_oil": "Подсолнечное масло", "mozzarella": "Моцарелла"})
 UNITS = {"g": "г", "ml": "мл", "pcs": "шт."}
 REASONS = {"availability_unknown": "Наличие по адресу неизвестно", "allergens_unknown": "Аллергены не подтверждены",
            "stale_or_future_offer": "Нужно обновить предложение", "out_of_stock": "Нет в наличии",
-           "allergen_conflict": "Содержит исключённый аллерген", "unknown_price": "Нет подтверждённой цены",
+           "allergen_conflict": "Содержит исключенный аллерген", "unknown_price": "Нет подтвержденной цены",
            "unit_mismatch": "Несовместимые единицы", "currency_mismatch": "Другая валюта"}
 
 
@@ -37,20 +38,24 @@ def render_retail_demo():
             st.session_state.retail_current = {"ingredient": ingredient, "offers": found,
                                                "issues": provider.issues, "mode": "live"}
         except ProviderUnavailable:
-            st.error("Каталог сейчас недоступен. Сохранённый снимок остаётся доступен.")
+            st.error("Каталог сейчас недоступен. Сохраненный снимок остается доступен.")
         finally:
             provider.close()
     current = st.session_state.get("retail_current")
     if not current or current["ingredient"] != ingredient:
         provider = snapshot_provider()
-        current = {"offers": provider.search_products(ingredient), "issues": provider.issues, "mode": "snapshot"}
+        try:
+            found = provider.search_products(ingredient)
+        except ProviderUnavailable:
+            found = []
+        current = {"offers": found, "issues": provider.issues, "mode": "snapshot"}
     offers = current["offers"]
     if offers:
         timestamp = min(offer.retrieved_at for offer in offers)
-        st.caption(f"{'Свежий запрос' if current['mode'] == 'live' else 'Сохранённый снимок'} · {timestamp:%d.%m.%Y %H:%M} UTC")
-    st.warning("Без адресного наличия и подтверждённых аллергенов предложения требуют проверки. Расчёт ниже — оценка по каталогу.")
+        st.caption(f"{'Свежий запрос' if current['mode'] == 'live' else 'Сохраненный снимок'} · {timestamp:%d.%m.%Y %H:%M} UTC")
+    st.warning("Без адресного наличия и подтвержденных аллергенов предложения требуют проверки. Расчет ниже — оценка по каталогу.")
     if not offers:
-        st.info("В этом снимке нет товаров с подтверждённым размером подходящей упаковки.")
+        st.info("В этом снимке нет товаров с подтвержденным размером подходящей упаковки.")
     rows, export = [], []
     for offer in offers:
         blockers = eligibility_reasons(offer, unit=unit, currency="RUB", allergies=("peanut",) if peanut else ())
@@ -68,7 +73,7 @@ def render_retail_demo():
     if rows:
         st.dataframe(rows, hide_index=True, column_config={"Карточка": st.column_config.LinkColumn("Карточка")})
         import json
-        st.download_button("Скачать предложения и расчёт", json.dumps(export, ensure_ascii=False, indent=2),
+        st.download_button("Скачать предложения и расчет", json.dumps(export, ensure_ascii=False, indent=2),
                            file_name="retail-quotes.json", mime="application/json", key="retail_download")
     if current["issues"]:
         with st.expander("Неоднозначные предложения"):
@@ -77,3 +82,6 @@ def render_retail_demo():
                             "match_rejected": "Товар отличается по составу или форме", "match_review": "Нужно подтвердить соответствие"}
             for issue in current["issues"]:
                 st.write(f"SKU {issue.product_id} · {issue_labels.get(issue.code, issue.code)}")
+
+    from smart_grocery.retail.demo_ui import render_recipe_purchase_demo
+    render_recipe_purchase_demo()

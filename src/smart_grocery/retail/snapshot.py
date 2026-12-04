@@ -21,8 +21,12 @@ class ReplayClient:
             if record["tool"] == name and record["arguments"] == arguments:
                 self.last_retrieved_at = datetime.fromisoformat(record["retrieved_at"])
                 result = record["response"]
-                payload = json.loads(result["content"][0]["text"])
-                return payload["data"]
+                payload = result.get("structuredContent")
+                if payload is None:
+                    payload = json.loads(result["content"][0]["text"])
+                if not isinstance(payload, dict) or payload.get("ok") is False:
+                    raise ProviderUnavailable("invalid_snapshot_payload")
+                return payload.get("data", payload)
         raise ProviderUnavailable("response_not_in_snapshot")
 
     def close(self):
@@ -32,3 +36,10 @@ class ReplayClient:
 def snapshot_provider(path: Path = DEFAULT_CAPTURE) -> VkusVillProvider:
     client = ReplayClient(path)
     return VkusVillProvider(client, clock=lambda: client.last_retrieved_at)
+
+
+SPRINT_CAPTURE = DEFAULT_CAPTURE.with_name("vkusvill_capture_sprint.json")
+
+
+def sprint_snapshot_provider():
+    return snapshot_provider(SPRINT_CAPTURE)

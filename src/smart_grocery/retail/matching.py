@@ -1,4 +1,4 @@
-"""Small, auditable dictionary for the sprint's six ingredients.
+"""Auditable dictionary of food identities; volume and prepared states stay distinct.
 
 Fuzzy matches are suggestions only. A search hit is not evidence of equivalence.
 """
@@ -32,10 +32,25 @@ SPECS = {
     "tomato": IngredientSpec("tomato", "помидоры", "g", ("томаты", "томат", "помидор", "помидоры", "tomato", "tomatoes")),
     "olive_oil": IngredientSpec("olive_oil", "масло оливковое", "ml", ("масло оливковое", "оливковое масло", "olive oil"), ("спрей", "смесь")),
 }
-PROCESSED = ("соус", "салат", "суп", "каша", "мука", "лапша", "напиток", "десерт", "котлет", "паниров", "копчен", "консерв", "маринован", "хлопья", "пюре")
+SPECS.update({
+    "ground_beef": IngredientSpec("ground_beef", "фарш говяжий", "g", ("фарш говяжий", "говяжий фарш", "ground beef"), ("свини", "свин", "курин", "индей", "смесь", "специ")),
+    "dry_spaghetti": IngredientSpec("dry_spaghetti", "спагетти", "g", ("спагетти", "spaghetti"), ("цельнозер", "безглютен", "рисов", "греч", "готов", "с соус")),
+    "parmesan": IngredientSpec("parmesan", "сыр пармезан", "g", ("пармезан", "parmesan"), ("соус", "смесь", "плавлен")),
+    "cheddar": IngredientSpec("cheddar", "сыр чеддер", "g", ("чеддер", "cheddar"), ("соус", "плавлен", "заменител")),
+    "butter": IngredientSpec("butter", "масло сливочное", "g", ("масло сливочное", "сливочное масло", "butter"), ("спред", "раститель", "шоколад", "топлен", "гхи")),
+    "firm_tofu": IngredientSpec("firm_tofu", "тофу твердый", "g", ("тофу", "tofu"), ("шелков", "мягк", "silken", "soft", "специ", "с трав")),
+    "vegetable_oil": IngredientSpec("vegetable_oil", "масло подсолнечное рафинированное", "ml", ("масло подсолнечное", "подсолнечное масло", "sunflower oil"), ("нерафинирован", "смесь", "спрей")),
+    "mozzarella": IngredientSpec("mozzarella", "моцарелла", "g", ("моцарелла", "моцареллы", "mozzarella"), ("рассол", "салат", "соус", "шарик")),
+})
+# Identity-only aliases: never map cooked rice, cooked chicken, cloves to bulbs,
+# canned tomatoes to fresh tomatoes, or a volume of dry food to its mass.
+IDENTITY_ALIASES = {"dry_rice": "rice"}
+PROCESSED = ("соус", "салат", "суп", "каша", "мука", "лапша", "напиток", "десерт", "котлет", "паниров", "копчен", "консерв", "маринован", "хлопья", "пюре", "готов", "вялен", "с овощами", "с соусом", "шоколад", "клубнич")
 
 
 def resolve_ingredient(value: str) -> str:
+    if value in IDENTITY_ALIASES:
+        return IDENTITY_ALIASES[value]
     if value in SPECS:
         return value
     normalized = clean_text(value)
@@ -58,6 +73,8 @@ def match_product(ingredient_id: str, title: str) -> MatchDecision:
     for alias in spec.aliases:
         pattern = r"(?<!\w)" + re.escape(clean_text(alias)) + r"(?!\w)"
         if re.search(pattern, name):
+            if ingredient_id == "firm_tofu" and not any(word in name for word in ("тверд", "плотн", "firm")):
+                return MatchDecision(status="review", method="rule", reason="Tofu firmness is not stated")
             if ingredient_id != "chicken_breast" or "филе" in name:
                 return MatchDecision(status="accepted", method="exact" if name == clean_text(alias) else "alias", reason="Reviewed ingredient name")
     if accepted:

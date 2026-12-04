@@ -1,0 +1,67 @@
+"""Portable quantity/quote exports. Unknowns stay empty; Decimal stays textual."""
+import csv
+from datetime import timezone
+import io
+
+from smart_grocery.catalog.reviewed_ui import NAMES
+
+ISSUES = {
+    "ingredient_not_mapped": "Нет проверенного соответствия товару",
+    "unit_conversion_unverified": "Нельзя перевести единицы без подтвержденных данных",
+    "inventory_unit_mismatch": "Единицы рецепта и запасов различаются",
+    "provider_unavailable": "Свежий запрос недоступен",
+    "no_matching_offer": "Подходящих предложений нет",
+    "availability_unknown": "Наличие по адресу неизвестно",
+    "out_of_stock": "Нет в наличии",
+    "allergens_unknown": "Аллергены не подтверждены",
+    "allergen_conflict": "Конфликт с аллергией",
+    "stale_or_future_offer": "Нужно обновить предложение",
+    "unknown_price": "Цена неизвестна",
+    "currency_mismatch": "Другая валюта",
+    "unit_mismatch": "Несовместимые единицы",
+}
+UNITS = {"g": "г", "ml": "мл", "pcs": "шт."}
+MODES = {"snapshot": "Снимок", "live": "Свежий запрос", "mixed": "Свежие данные и снимки"}
+
+
+def preview_rows(preview):
+    rows = []
+    for line in preview.lines:
+        selected = line.catalogue_quote or (line.offers[0] if line.offers else None)
+        offer = selected.offer if selected else None
+        quote = selected.quote if selected else None
+        blockers = [*line.issues, *(selected.blockers if selected else [])]
+        rows.append({
+            "Ингредиент": NAMES.get(line.ingredient_id, line.ingredient_id),
+            "ingredient_id": line.ingredient_id,
+            "Нужно": str(line.required_quantity), "Дома": str(line.inventory_quantity),
+            "Докупить": str(line.missing_quantity), "Единица": UNITS[line.unit],
+            "Источник": MODES.get(line.mode, line.mode),
+            "Товар": offer.title if offer else None,
+            "Размер упаковки": str(offer.package_quantity) if offer else None,
+            "Цена упаковки": str(offer.price) if offer and offer.price is not None else None,
+            "Упаковок": quote.package_count if quote else None,
+            "Излишек": str(quote.surplus_quantity) if quote else None,
+            "Каталожная оценка": str(quote.total) if quote else None,
+            "Валюта": preview.currency,
+            "Товар с подтвержденными условиями": line.confirmed_quote.offer.title if line.confirmed_quote else None,
+            "Подтвержденная стоимость": str(line.confirmed_quote.quote.total) if line.confirmed_quote else None,
+            "Дата предложения UTC": offer.retrieved_at.astimezone(timezone.utc).isoformat() if offer else None,
+            "Проверка": "; ".join(dict.fromkeys(ISSUES.get(x, x) for x in blockers)) if line.missing_quantity or line.issues else "Покупка не нужна",
+            "Ссылка": str(offer.url) if offer and offer.url else None,
+        })
+    return rows
+
+
+def preview_csv(preview):
+    rows = preview_rows(preview)
+    if not rows:
+        return '\ufeff'.encode('utf-8')
+    output = io.StringIO(newline='')
+    writer = csv.DictWriter(output, fieldnames=list(rows[0]), delimiter=';', lineterminator='\r\n')
+    writer.writeheader()
+    for row in rows:
+        # Spreadsheet formula injection applies to untrusted product titles as well.
+        writer.writerow({key: ("'" + str(value) if str(value).lstrip().startswith(('=', '+', '-', '@')) else value)
+                         for key, value in row.items()})
+    return ('\ufeff' + output.getvalue()).encode('utf-8')

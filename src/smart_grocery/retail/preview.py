@@ -1,0 +1,137 @@
+"""Relate measured deficits to catalogue quotes without changing purchase validity."""
+from datetime import datetime, timezone
+from decimal import Decimal
+
+from pydantic import Field
+
+from smart_grocery.retail.matching import SPECS, resolve_ingredient
+from smart_grocery.retail.models import PackageQuote, RetailOffer
+from smart_grocery.retail.purchasing import eligibility_reasons, quote_packages
+from smart_grocery.schemas.foodcom import IngredientBalance, Model
+from smart_grocery.schemas.integration import ProductOffer
+from smart_grocery.tools.grocery_provider import ProviderUnavailable
+
+
+class OfferQuote(Model):
+    offer: RetailOffer | ProductOffer
+    quote: PackageQuote | None = None
+    blockers: list[str] = Field(default_factory=list)
+
+
+class PreviewLine(Model):
+    ingredient_id: str
+    retail_ingredient_id: str | None = None
+    unit: str
+    required_quantity: Decimal
+    inventory_quantity: Decimal
+    missing_quantity: Decimal
+    mode: str
+    issues: list[str] = Field(default_factory=list)
+    offers: list[OfferQuote] = Field(default_factory=list)
+    catalogue_quote: OfferQuote | None = None
+    confirmed_quote: OfferQuote | None = None
+
+
+class PurchasePreview(Model):
+    generated_at: datetime
+    currency: str
+    mode: str
+    lines: list[PreviewLine]
+    catalogue_subtotal: Decimal = Decimal(0)
+    catalogue_total: Decimal | None = None
+    confirmed_subtotal: Decimal = Decimal(0)
+    confirmed_total: Decimal | None = None
+    note: str = "Каталожная оценка не подтверждает наличие, аллергенный состав или возможность покупки."
+
+
+def build_purchase_preview(balances, provider, *, currency="RUB", allergies=(), mode="snapshot", now=None):
+    """Call once per supported identity; unknown units/food states never trigger search."""
+    current = now or datetime.now(timezone.utc)
+    lines = []
+    cache = {}
+    seen = set()
+    for raw in balances:
+        balance = IngredientBalance.model_validate(raw)
+        key = (balance.ingredient_id, balance.unit)
+        if key in seen:
+            raise ValueError("Aggregate ingredient balances before quoting whole packages")
+        seen.add(key)
+        line = PreviewLine(**balance.model_dump(), missing_quantity=balance.missing_quantity, mode=mode)
+        lines.append(line)
+        if not balance.unit_compatible:
+            line.issues.append("inventory_unit_mismatch")
+            continue
+        if balance.missing_quantity == 0:
+            continue
+        try:
+            canonical = resolve_ingredient(balance.ingredient_id)
+        except ValueError:
+            line.issues.append("ingredient_not_mapped")
+            continue
+        line.retail_ingredient_id = canonical
+        if SPECS[canonical].unit != balance.unit:
+            line.issues.append("unit_conversion_unverified")
+            continue
+        if canonical not in cache:
+            try:
+                cache[canonical] = (provider.search_products(canonical), False)
+            except ProviderUnavailable:
+                cache[canonical] = ([], True)
+        offers, error = cache[canonical]
+        line.mode = getattr(provider, "sources", {}).get(canonical, mode)
+        if error or canonical in getattr(provider, "errors", {}):
+            line.issues.append("provider_unavailable")
+        for offer in offers:
+            # A provider response still must belong to this ingredient and dimension.
+            if offer.ingredient_id != canonical or offer.package_unit != balance.unit or offer.currency != currency:
+                continue
+            blockers = eligibility_reasons(offer, unit=balance.unit, currency=currency,
+                                           allergies=tuple(allergies), now=current)
+            quote = quote_packages(offer, balance.missing_quantity) if offer.price is not None else None
+            line.offers.append(OfferQuote(offer=offer, quote=quote, blockers=blockers))
+        candidates = [o for o in line.offers if o.quote is not None and o.offer.availability != "out_of_stock"]
+        if candidates:
+            line.catalogue_quote = min(candidates, key=lambda o: (o.quote.total, o.quote.surplus_quantity, o.offer.product_id))
+        safe = [o for o in candidates if not o.blockers]
+        if safe:
+            line.confirmed_quote = min(safe, key=lambda o: (o.quote.total, o.quote.surplus_quantity, o.offer.product_id))
+        if not line.offers:
+            line.issues.append("no_matching_offer")
+    needed = [line for line in lines if line.missing_quantity > 0]
+    catalog_sum = sum((l.catalogue_quote.quote.total for l in needed if l.catalogue_quote), Decimal(0))
+    safe_sum = sum((l.confirmed_quote.quote.total for l in needed if l.confirmed_quote), Decimal(0))
+    units_valid = not any("inventory_unit_mismatch" in line.issues for line in lines)
+    return PurchasePreview(
+        generated_at=current, currency=currency, mode=mode, lines=lines,
+        catalogue_subtotal=catalog_sum,
+        catalogue_total=catalog_sum if units_valid and all(l.catalogue_quote for l in needed) else None,
+        confirmed_subtotal=safe_sum,
+        confirmed_total=safe_sum if units_valid and all(l.confirmed_quote for l in needed) else None,
+    )
+
+
+class ResilientProvider:
+    """Snapshot fallback with original timestamps and a circuit breaker after one error."""
+    def __init__(self, live, snapshot):
+        self.live, self.snapshot = live, snapshot
+        self.errors, self.sources = {}, {}
+        self._circuit_open = False
+
+    def search_products(self, ingredient_id):
+        if not self._circuit_open:
+            try:
+                offers = self.live.search_products(ingredient_id)
+                self.sources[ingredient_id] = "live"
+                return offers
+            except ProviderUnavailable:
+                self._circuit_open = True
+        self.errors[ingredient_id] = "provider_unavailable"
+        self.sources[ingredient_id] = "snapshot"
+        try:
+            return self.snapshot.search_products(ingredient_id)
+        except ProviderUnavailable:
+            return []
+
+    def close(self):
+        self.live.close()
+        self.snapshot.close()

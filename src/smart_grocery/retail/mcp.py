@@ -50,6 +50,7 @@ class MCPClient:
             self._headers["Authorization"] = "Bearer " + token
         self._started = False
         self._id = 0
+        self.request_count = 0
         self.responses: list[dict] = []  # public result payloads; never request headers or auth responses
 
     def close(self):
@@ -63,6 +64,7 @@ class MCPClient:
         if not notification:
             body["id"] = self._id
         try:
+            self.request_count += 1
             response = self._client.post(self.endpoint, headers=self._headers, json=body)
             if response.status_code in (401, 403):
                 raise ProviderUnavailable("authorization_required")
@@ -82,8 +84,12 @@ class MCPClient:
 
     def start(self):
         if not self._started:
-            self._post("initialize", {"protocolVersion": "2025-03-26", "capabilities": {},
+            initialized = self._post("initialize", {"protocolVersion": "2025-03-26", "capabilities": {},
                                       "clientInfo": {"name": "smart-grocery-retail", "version": "0.1.0"}})
+            version = initialized.get("protocolVersion")
+            if version not in {"2025-03-26", "2025-06-18"}:
+                raise ProviderUnavailable("unsupported_protocol_version")
+            self._headers["MCP-Protocol-Version"] = version
             self._post("notifications/initialized", notification=True)
             self._started = True
 

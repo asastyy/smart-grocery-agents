@@ -96,6 +96,7 @@ def render_integration_demo() -> None:
                         submitted_profile, case.inventory, case.recipes, provider, days=days,
                         mock_planner=not use_llm, slots=requested_slots,
                     )
+                st.session_state.sprint_submitted_profile = submitted_profile
                 st.session_state.sprint_titles = {recipe.recipe_id: recipe for recipe in case.recipes}
             except OpenAIError:
                 st.error("Модель сейчас недоступна. Проверьте локальные настройки или выберите автономный планировщик.")
@@ -165,3 +166,14 @@ def render_integration_demo() -> None:
         ], hide_index=True)
     else:
         st.caption("Список покупок пуст.")
+
+    with st.expander("Предложения магазинов и экспорт покупок"):
+        from smart_grocery.schemas.foodcom import IngredientBalance
+        from smart_grocery.retail.preview_ui import render_purchase_preview
+        submitted = st.session_state.sprint_submitted_profile
+        balances = [IngredientBalance(ingredient_id=line.ingredient_id, unit=line.unit,
+                    required_quantity=line.required_quantity, inventory_quantity=line.inventory_quantity,
+                    unit_compatible=not any(issue.code == "unit_mismatch" and f" for {line.ingredient_id};" in issue.message
+                                            for issue in result.violations))
+                    for line in shopping.lines]
+        render_purchase_preview(balances, allergies=submitted.allergies, currency=shopping.currency, key="menu_purchase")

@@ -14,7 +14,7 @@ def build_retail_report(provider) -> dict:
     offers = []
     errors = []
     by_ingredient = {}
-    for ingredient_id in SPECS:
+    for ingredient_id in ("rice", "egg", "chicken_breast", "milk", "tomato", "olive_oil"):
         try:
             found = provider.search_products(ingredient_id)
         except ProviderUnavailable:

@@ -1,0 +1,3807 @@
+{
+  "generated_at": "2026-12-04T14:58:02.044752+00:00",
+  "mode": "live_with_snapshot_fallback",
+  "recipe_count": 8,
+  "matrix_summary": {
+    "ingredient_not_mapped": 45,
+    "unit_conversion_unverified": 5,
+    "same_dimension": 14
+  },
+  "ingredient_matrix": [
+    {
+      "recipe_id": "ml_baked_berry_oatmeal",
+      "recipe": "Запеченная овсянка с ягодами",
+      "ingredient_id": "baking_powder",
+      "name": "Разрыхлитель",
+      "quantity": "4.92892159375",
+      "recipe_unit": "ml",
+      "food_state": [
+        "as_listed"
+      ],
+      "piece_definition": [],
+      "retail_ingredient_id": null,
+      "retail_unit": null,
+      "status": "ingredient_not_mapped",
+      "source": "https://medlineplus.gov/recipes/baked-berry-oatmeal/",
+      "quantity_evidence": [
+        "1 teaspoon baking powder"
+      ]
+    },
+    {
+      "recipe_id": "ml_baked_berry_oatmeal",
+      "recipe": "Запеченная овсянка с ягодами",
+      "ingredient_id": "brown_sugar",
+      "name": "Коричневый сахар",
+      "quantity": "118.29411825",
+      "recipe_unit": "ml",
+      "food_state": [
+        "as_listed"
+      ],
+      "piece_definition": [],
+      "retail_ingredient_id": null,
+      "retail_unit": null,
+      "status": "ingredient_not_mapped",
+      "source": "https://medlineplus.gov/recipes/baked-berry-oatmeal/",
+      "quantity_evidence": [
+        "1/2 cup packed brown sugar"
+      ]
+    },
+    {
+      "recipe_id": "ml_baked_berry_oatmeal",
+      "recipe": "Запеченная овсянка с ягодами",
+      "ingredient_id": "butter",
+      "name": "Сливочное масло",
+      "quantity": "19.71568637500",
+      "recipe_unit": "ml",
+      "food_state": [
+        "as_listed"
+      ],
+      "piece_definition": [],
+      "retail_ingredient_id": "butter",
+      "retail_unit": "g",
+      "status": "unit_conversion_unverified",
+      "source": "https://medlineplus.gov/recipes/baked-berry-oatmeal/",
+      "quantity_evidence": [
+        "4 teaspoons margarine or butter, melted"
+      ]
+    },
+    {
+      "recipe_id": "ml_baked_berry_oatmeal",
+      "recipe": "Запеченная овсянка с ягодами",
+      "ingredient_id": "cinnamon",
+      "name": "Корица",
+      "quantity": "4.92892159375",
+      "recipe_unit": "ml",
+      "food_state": [
+        "as_listed"
+      ],
+      "piece_definition": [],
+      "retail_ingredient_id": null,
+      "retail_unit": null,
+      "status": "ingredient_not_mapped",
+      "source": "https://medlineplus.gov/recipes/baked-berry-oatmeal/",
+      "quantity_evidence": [
+        "1 teaspoon cinnamon"
+      ]
+    },
+    {
+      "recipe_id": "ml_baked_berry_oatmeal",
+      "recipe": "Запеченная овсянка с ягодами",
+      "ingredient_id": "egg",
+      "name": "Яйцо",
+      "quantity": "2",
+      "recipe_unit": "pcs",
+      "food_state": [
+        "as_listed"
+      ],
+      "piece_definition": [
+        "2 eggs"
+      ],
+      "retail_ingredient_id": "egg",
+      "retail_unit": "pcs",
+      "status": "same_dimension",
+      "source": "https://medlineplus.gov/recipes/baked-berry-oatmeal/",
+      "quantity_evidence": [
+        "2 eggs"
+      ]
+    },
+    {
+      "recipe_id": "ml_baked_berry_oatmeal",
+      "recipe": "Запеченная овсянка с ягодами",
+      "ingredient_id": "milk",
+      "name": "Молоко",
+      "quantity": "473.1764730",
+      "recipe_unit": "ml",
+      "food_state": [
+        "as_listed"
+      ],
+      "piece_definition": [],
+      "retail_ingredient_id": "milk",
+      "retail_unit": "ml",
+      "status": "same_dimension",
+      "source": "https://medlineplus.gov/recipes/baked-berry-oatmeal/",
+      "quantity_evidence": [
+        "2 cups 1% or nonfat milk"
+      ]
+    },
+    {
+      "recipe_id": "ml_baked_berry_oatmeal",
+      "recipe": "Запеченная овсянка с ягодами",
+      "ingredient_id": "raspberry",
+      "name": "Малина",
+      "quantity": "473.1764730",
+      "recipe_unit": "ml",
+      "food_state": [
+        "as_listed"
+      ],
+      "piece_definition": [],
+      "retail_ingredient_id": null,
+      "retail_unit": null,
+      "status": "ingredient_not_mapped",
+      "source": "https://medlineplus.gov/recipes/baked-berry-oatmeal/",
+      "quantity_evidence": [
+        "2 cups cane berries, fresh or frozen (raspberries, blackberries, marionberries)"
+      ]
+    },
+    {
+      "recipe_id": "ml_baked_berry_oatmeal",
+      "recipe": "Запеченная овсянка с ягодами",
+      "ingredient_id": "rolled_oats",
+      "name": "Овсяные хлопья",
+      "quantity": "473.1764730",
+      "recipe_unit": "ml",
+      "food_state": [
+        "as_listed"
+      ],
+      "piece_definition": [],
+      "retail_ingredient_id": null,
+      "retail_unit": null,
+      "status": "ingredient_not_mapped",
+      "source": "https://medlineplus.gov/recipes/baked-berry-oatmeal/",
+      "quantity_evidence": [
+        "2 cups old fashioned rolled oats"
+      ]
+    },
+    {
+      "recipe_id": "ml_baked_berry_oatmeal",
+      "recipe": "Запеченная овсянка с ягодами",
+      "ingredient_id": "salt",
+      "name": "Соль",
+      "quantity": "1.2322303984375",
+      "recipe_unit": "ml",
+      "food_state": [
+        "as_listed"
+      ],
+      "piece_definition": [],
+      "retail_ingredient_id": null,
+      "retail_unit": null,
+      "status": "ingredient_not_mapped",
+      "source": "https://medlineplus.gov/recipes/baked-berry-oatmeal/",
+      "quantity_evidence": [
+        "1/4 teaspoon salt"
+      ]
+    },
+    {
+      "recipe_id": "ml_baked_berry_oatmeal",
+      "recipe": "Запеченная овсянка с ягодами",
+      "ingredient_id": "vanilla_extract",
+      "name": "Ванильный экстракт",
+      "quantity": "7.393382390625",
+      "recipe_unit": "ml",
+      "food_state": [
+        "as_listed"
+      ],
+      "piece_definition": [],
+      "retail_ingredient_id": null,
+      "retail_unit": null,
+      "status": "ingredient_not_mapped",
+      "source": "https://medlineplus.gov/recipes/baked-berry-oatmeal/",
+      "quantity_evidence": [
+        "1 1/2 teaspoons vanilla"
+      ]
+    },
+    {
+      "recipe_id": "ml_breakfast_banana_split",
+      "recipe": "Банан с йогуртом, хлопьями и ананасом",
+      "ingredient_id": "banana",
+      "name": "Банан",
+      "quantity": "1",
+      "recipe_unit": "pcs",
+      "food_state": [
+        "as_listed"
+      ],
+      "piece_definition": [
+        "1 small banana"
+      ],
+      "retail_ingredient_id": null,
+      "retail_unit": null,
+      "status": "ingredient_not_mapped",
+      "source": "https://medlineplus.gov/recipes/breakfast-banana-split/",
+      "quantity_evidence": [
+        "1 small banana"
+      ]
+    },
+    {
+      "recipe_id": "ml_breakfast_banana_split",
+      "recipe": "Банан с йогуртом, хлопьями и ананасом",
+      "ingredient_id": "canned_pineapple",
+      "name": "Ананас в банке, сок сохранить",
+      "quantity": "118.29411825",
+      "recipe_unit": "ml",
+      "food_state": [
+        "prepared"
+      ],
+      "piece_definition": [],
+      "retail_ingredient_id": null,
+      "retail_unit": null,
+      "status": "ingredient_not_mapped",
+      "source": "https://medlineplus.gov/recipes/breakfast-banana-split/",
+      "quantity_evidence": [
+        "1/2 cup canned pineapple tidbits or chunks (drained)"
+      ]
+    },
+    {
+      "recipe_id": "ml_breakfast_banana_split",
+      "recipe": "Банан с йогуртом, хлопьями и ананасом",
+      "ingredient_id": "oat_cereal",
+      "name": "Овсяные хлопья для завтрака",
+      "quantity": "118.29411825",
+      "recipe_unit": "ml",
+      "food_state": [
+        "as_listed"
+      ],
+      "piece_definition": [],
+      "retail_ingredient_id": null,
+      "retail_unit": null,
+      "status": "ingredient_not_mapped",
+      "source": "https://medlineplus.gov/recipes/breakfast-banana-split/",
+      "quantity_evidence": [
+        "1/2 cup oat, corn, or granola cereal"
+      ]
+    },
+    {
+      "recipe_id": "ml_breakfast_banana_split",
+      "recipe": "Банан с йогуртом, хлопьями и ананасом",
+      "ingredient_id": "vanilla_yogurt",
+      "name": "Ванильный йогурт",
+      "quantity": "118.29411825",
+      "recipe_unit": "ml",
+      "food_state": [
+        "as_listed"
+      ],
+      "piece_definition": [],
+      "retail_ingredient_id": null,
+      "retail_unit": null,
+      "status": "ingredient_not_mapped",
+      "source": "https://medlineplus.gov/recipes/breakfast-banana-split/",
+      "quantity_evidence": [
+        "1/2 cup low-fat vanilla or strawberry yogurt"
+      ]
+    },
+    {
+      "recipe_id": "ml_one_pan_spaghetti",
+      "recipe": "Спагетти с мясным соусом в одной сковороде",
+      "ingredient_id": "black_pepper",
+      "name": "Черный перец",
+      "quantity": "1.2322303984375",
+      "recipe_unit": "ml",
+      "food_state": [
+        "as_listed"
+      ],
+      "piece_definition": [],
+      "retail_ingredient_id": null,
+      "retail_unit": null,
+      "status": "ingredient_not_mapped",
+      "source": "https://medlineplus.gov/recipes/one-pan-spaghetti/",
+      "quantity_evidence": [
+        "1/4 teaspoon pepper"
+      ]
+    },
+    {
+      "recipe_id": "ml_one_pan_spaghetti",
+      "recipe": "Спагетти с мясным соусом в одной сковороде",
+      "ingredient_id": "dried_oregano",
+      "name": "Сушеный орегано",
+      "quantity": "9.85784318750",
+      "recipe_unit": "ml",
+      "food_state": [
+        "as_listed"
+      ],
+      "piece_definition": [],
+      "retail_ingredient_id": null,
+      "retail_unit": null,
+      "status": "ingredient_not_mapped",
+      "source": "https://medlineplus.gov/recipes/one-pan-spaghetti/",
+      "quantity_evidence": [
+        "2 teaspoons dried oregano"
+      ]
+    },
+    {
+      "recipe_id": "ml_one_pan_spaghetti",
+      "recipe": "Спагетти с мясным соусом в одной сковороде",
+      "ingredient_id": "dried_rosemary",
+      "name": "Сушеный розмарин",
+      "quantity": "2.464460796875",
+      "recipe_unit": "ml",
+      "food_state": [
+        "as_listed"
+      ],
+      "piece_definition": [],
+      "retail_ingredient_id": null,
+      "retail_unit": null,
+      "status": "ingredient_not_mapped",
+      "source": "https://medlineplus.gov/recipes/one-pan-spaghetti/",
+      "quantity_evidence": [
+        "1/2 teaspoon rosemary"
+      ]
+    },
+    {
+      "recipe_id": "ml_one_pan_spaghetti",
+      "recipe": "Спагетти с мясным соусом в одной сковороде",
+      "ingredient_id": "dry_spaghetti",
+      "name": "Сухие спагетти",
+      "quantity": "340.194277500",
+      "recipe_unit": "g",
+      "food_state": [
+        "as_listed"
+      ],
+      "piece_definition": [],
+      "retail_ingredient_id": "dry_spaghetti",
+      "retail_unit": "g",
+      "status": "same_dimension",
+      "source": "https://medlineplus.gov/recipes/one-pan-spaghetti/",
+      "quantity_evidence": [
+        "2 cups (12 ounces) broken spaghetti"
+      ]
+    },
+    {
+      "recipe_id": "ml_one_pan_spaghetti",
+      "recipe": "Спагетти с мясным соусом в одной сковороде",
+      "ingredient_id": "garlic_powder",
+      "name": "Чесночный порошок",
+      "quantity": "2.464460796875",
+      "recipe_unit": "ml",
+      "food_state": [
+        "as_listed"
+      ],
+      "piece_definition": [],
+      "retail_ingredient_id": null,
+      "retail_unit": null,
+      "status": "ingredient_not_mapped",
+      "source": "https://medlineplus.gov/recipes/one-pan-spaghetti/",
+      "quantity_evidence": [
+        "1/2 teaspoon garlic powder or 2 garlic cloves"
+      ]
+    },
+    {
+      "recipe_id": "ml_one_pan_spaghetti",
+      "recipe": "Спагетти с мясным соусом в одной сковороде",
+      "ingredient_id": "ground_beef",
+      "name": "Говяжий фарш",
+      "quantity": "226.796185",
+      "recipe_unit": "g",
+      "food_state": [
+        "as_listed"
+      ],
+      "piece_definition": [],
+      "retail_ingredient_id": "ground_beef",
+      "retail_unit": "g",
+      "status": "same_dimension",
+      "source": "https://medlineplus.gov/recipes/one-pan-spaghetti/",
+      "quantity_evidence": [
+        "1/2 pound lean ground beef (15% fat)"
+      ]
+    },
+    {
+      "recipe_id": "ml_one_pan_spaghetti",
+      "recipe": "Спагетти с мясным соусом в одной сковороде",
+      "ingredient_id": "onion",
+      "name": "Репчатый лук",
+      "quantity": "1",
+      "recipe_unit": "pcs",
+      "food_state": [
+        "as_listed"
+      ],
+      "piece_definition": [
+        "1 medium onion, chopped"
+      ],
+      "retail_ingredient_id": null,
+      "retail_unit": null,
+      "status": "ingredient_not_mapped",
+      "source": "https://medlineplus.gov/recipes/one-pan-spaghetti/",
+      "quantity_evidence": [
+        "1 medium onion, chopped"
+      ]
+    },
+    {
+      "recipe_id": "ml_one_pan_spaghetti",
+      "recipe": "Спагетти с мясным соусом в одной сковороде",
+      "ingredient_id": "parmesan",
+      "name": "Пармезан",
+      "quantity": "113.398092500",
+      "recipe_unit": "g",
+      "food_state": [
+        "as_listed"
+      ],
+      "piece_definition": [],
+      "retail_ingredient_id": "parmesan",
+      "retail_unit": "g",
+      "status": "same_dimension",
+      "source": "https://medlineplus.gov/recipes/one-pan-spaghetti/",
+      "quantity_evidence": [
+        "1 cup (4 ounces) grated parmesan cheese"
+      ]
+    },
+    {
+      "recipe_id": "ml_one_pan_spaghetti",
+      "recipe": "Спагетти с мясным соусом в одной сковороде",
+      "ingredient_id": "sugar",
+      "name": "Сахар",
+      "quantity": "2.464460796875",
+      "recipe_unit": "ml",
+      "food_state": [
+        "as_listed"
+      ],
+      "piece_definition": [],
+      "retail_ingredient_id": null,
+      "retail_unit": null,
+      "status": "ingredient_not_mapped",
+      "source": "https://medlineplus.gov/recipes/one-pan-spaghetti/",
+      "quantity_evidence": [
+        "1/2 teaspoon sugar"
+      ]
+    },
+    {
+      "recipe_id": "ml_one_pan_spaghetti",
+      "recipe": "Спагетти с мясным соусом в одной сковороде",
+      "ingredient_id": "tomato_sauce",
+      "name": "Томатный соус",
+      "quantity": "425.242846875",
+      "recipe_unit": "g",
+      "food_state": [
+        "prepared"
+      ],
+      "piece_definition": [],
+      "retail_ingredient_id": null,
+      "retail_unit": null,
+      "status": "ingredient_not_mapped",
+      "source": "https://medlineplus.gov/recipes/one-pan-spaghetti/",
+      "quantity_evidence": [
+        "1 can (15 ounces) tomato sauce"
+      ]
+    },
+    {
+      "recipe_id": "ml_one_pan_spaghetti",
+      "recipe": "Спагетти с мясным соусом в одной сковороде",
+      "ingredient_id": "water",
+      "name": "Вода",
+      "quantity": "828.05882775",
+      "recipe_unit": "ml",
+      "food_state": [
+        "as_listed"
+      ],
+      "piece_definition": [],
+      "retail_ingredient_id": null,
+      "retail_unit": null,
+      "status": "ingredient_not_mapped",
+      "source": "https://medlineplus.gov/recipes/one-pan-spaghetti/",
+      "quantity_evidence": [
+        "3 1/2 cups water"
+      ]
+    },
+    {
+      "recipe_id": "ml_chicken_creole",
+      "recipe": "Курица с томатами по-креольски",
+      "ingredient_id": "canned_diced_tomato",
+      "name": "Резаные томаты в банке",
+      "quantity": "411.0680853125",
+      "recipe_unit": "g",
+      "food_state": [
+        "prepared"
+      ],
+      "piece_definition": [],
+      "retail_ingredient_id": null,
+      "retail_unit": null,
+      "status": "ingredient_not_mapped",
+      "source": "https://medlineplus.gov/recipes/chicken-creole/",
+      "quantity_evidence": [
+        "1 can (14.5 ounces) diced tomatoes, with juice"
+      ]
+    },
+    {
+      "recipe_id": "ml_chicken_creole",
+      "recipe": "Курица с томатами по-креольски",
+      "ingredient_id": "cayenne_pepper",
+      "name": "Кайенский перец",
+      "quantity": "1.2322303984375",
+      "recipe_unit": "ml",
+      "food_state": [
+        "as_listed"
+      ],
+      "piece_definition": [],
+      "retail_ingredient_id": null,
+      "retail_unit": null,
+      "status": "ingredient_not_mapped",
+      "source": "https://medlineplus.gov/recipes/chicken-creole/",
+      "quantity_evidence": [
+        "1/4 teaspoon cayenne pepper"
+      ]
+    },
+    {
+      "recipe_id": "ml_chicken_creole",
+      "recipe": "Курица с томатами по-креольски",
+      "ingredient_id": "celery",
+      "name": "Сельдерей",
+      "quantity": "2",
+      "recipe_unit": "pcs",
+      "food_state": [
+        "as_listed"
+      ],
+      "piece_definition": [
+        "2 stalks celery, chopped"
+      ],
+      "retail_ingredient_id": null,
+      "retail_unit": null,
+      "status": "ingredient_not_mapped",
+      "source": "https://medlineplus.gov/recipes/chicken-creole/",
+      "quantity_evidence": [
+        "2 stalks celery, chopped"
+      ]
+    },
+    {
+      "recipe_id": "ml_chicken_creole",
+      "recipe": "Курица с томатами по-креольски",
+      "ingredient_id": "chicken_breast",
+      "name": "Куриная грудка",
+      "quantity": "453.59237",
+      "recipe_unit": "g",
+      "food_state": [
+        "as_listed"
+      ],
+      "piece_definition": [],
+      "retail_ingredient_id": "chicken_breast",
+      "retail_unit": "g",
+      "status": "same_dimension",
+      "source": "https://medlineplus.gov/recipes/chicken-creole/",
+      "quantity_evidence": [
+        "1 pound boneless, skinless chicken breast"
+      ]
+    },
+    {
+      "recipe_id": "ml_chicken_creole",
+      "recipe": "Курица с томатами по-креольски",
+      "ingredient_id": "chili_sauce",
+      "name": "Соус чили",
+      "quantity": "236.5882365",
+      "recipe_unit": "ml",
+      "food_state": [
+        "prepared"
+      ],
+      "piece_definition": [],
+      "retail_ingredient_id": null,
+      "retail_unit": null,
+      "status": "ingredient_not_mapped",
+      "source": "https://medlineplus.gov/recipes/chicken-creole/",
+      "quantity_evidence": [
+        "1 cup chili sauce (about 9 ounces)"
+      ]
+    },
+    {
+      "recipe_id": "ml_chicken_creole",
+      "recipe": "Курица с томатами по-креольски",
+      "ingredient_id": "dried_basil",
+      "name": "Сушеный базилик",
+      "quantity": "4.92892159375",
+      "recipe_unit": "ml",
+      "food_state": [
+        "as_listed"
+      ],
+      "piece_definition": [],
+      "retail_ingredient_id": null,
+      "retail_unit": null,
+      "status": "ingredient_not_mapped",
+      "source": "https://medlineplus.gov/recipes/chicken-creole/",
+      "quantity_evidence": [
+        "1 teaspoon basil"
+      ]
+    },
+    {
+      "recipe_id": "ml_chicken_creole",
+      "recipe": "Курица с томатами по-креольски",
+      "ingredient_id": "dried_parsley",
+      "name": "Сушеная петрушка",
+      "quantity": "4.92892159375",
+      "recipe_unit": "ml",
+      "food_state": [
+        "as_listed"
+      ],
+      "piece_definition": [],
+      "retail_ingredient_id": null,
+      "retail_unit": null,
+      "status": "ingredient_not_mapped",
+      "source": "https://medlineplus.gov/recipes/chicken-creole/",
+      "quantity_evidence": [
+        "1 teaspoon dried parsley"
+      ]
+    },
+    {
+      "recipe_id": "ml_chicken_creole",
+      "recipe": "Курица с томатами по-креольски",
+      "ingredient_id": "garlic",
+      "name": "Чеснок: зубчики при счете в штуках",
+      "quantity": "2",
+      "recipe_unit": "pcs",
+      "food_state": [
+        "as_listed"
+      ],
+      "piece_definition": [
+        "2 cloves garlic, minced"
+      ],
+      "retail_ingredient_id": null,
+      "retail_unit": null,
+      "status": "ingredient_not_mapped",
+      "source": "https://medlineplus.gov/recipes/chicken-creole/",
+      "quantity_evidence": [
+        "2 cloves garlic, minced or 1/2 teaspoon garlic powder"
+      ]
+    },
+    {
+      "recipe_id": "ml_chicken_creole",
+      "recipe": "Курица с томатами по-креольски",
+      "ingredient_id": "green_bell_pepper",
+      "name": "Зеленый сладкий перец",
+      "quantity": "1",
+      "recipe_unit": "pcs",
+      "food_state": [
+        "as_listed"
+      ],
+      "piece_definition": [
+        "1 green bell pepper, diced"
+      ],
+      "retail_ingredient_id": null,
+      "retail_unit": null,
+      "status": "ingredient_not_mapped",
+      "source": "https://medlineplus.gov/recipes/chicken-creole/",
+      "quantity_evidence": [
+        "1 green bell pepper, diced"
+      ]
+    },
+    {
+      "recipe_id": "ml_chicken_creole",
+      "recipe": "Курица с томатами по-креольски",
+      "ingredient_id": "onion",
+      "name": "Репчатый лук",
+      "quantity": "1",
+      "recipe_unit": "pcs",
+      "food_state": [
+        "as_listed"
+      ],
+      "piece_definition": [
+        "1 small onion, chopped"
+      ],
+      "retail_ingredient_id": null,
+      "retail_unit": null,
+      "status": "ingredient_not_mapped",
+      "source": "https://medlineplus.gov/recipes/chicken-creole/",
+      "quantity_evidence": [
+        "1 small onion, chopped"
+      ]
+    },
+    {
+      "recipe_id": "ml_chicken_creole",
+      "recipe": "Курица с томатами по-креольски",
+      "ingredient_id": "vegetable_oil",
+      "name": "Растительное масло",
+      "quantity": "14.78676478125",
+      "recipe_unit": "ml",
+      "food_state": [
+        "as_listed"
+      ],
+      "piece_definition": [],
+      "retail_ingredient_id": "vegetable_oil",
+      "retail_unit": "ml",
+      "status": "same_dimension",
+      "source": "https://medlineplus.gov/recipes/chicken-creole/",
+      "quantity_evidence": [
+        "1 Tablespoon vegetable oil"
+      ]
+    },
+    {
+      "recipe_id": "ml_pasta_caprese",
+      "recipe": "Цельнозерновая паста капрезе",
+      "ingredient_id": "black_olive",
+      "name": "Маслины без косточек",
+      "quantity": "8",
+      "recipe_unit": "pcs",
+      "food_state": [
+        "as_listed"
+      ],
+      "piece_definition": [
+        "8 pitted black olives, cut into long slivers"
+      ],
+      "retail_ingredient_id": null,
+      "retail_unit": null,
+      "status": "ingredient_not_mapped",
+      "source": "https://medlineplus.gov/recipes/pasta-caprese/",
+      "quantity_evidence": [
+        "8 pitted black olives, cut into long slivers"
+      ]
+    },
+    {
+      "recipe_id": "ml_pasta_caprese",
+      "recipe": "Цельнозерновая паста капрезе",
+      "ingredient_id": "dry_whole_wheat_spaghetti",
+      "name": "Цельнозерновые сухие спагетти",
+      "quantity": "226.796185000",
+      "recipe_unit": "g",
+      "food_state": [
+        "as_listed"
+      ],
+      "piece_definition": [],
+      "retail_ingredient_id": null,
+      "retail_unit": null,
+      "status": "ingredient_not_mapped",
+      "source": "https://medlineplus.gov/recipes/pasta-caprese/",
+      "quantity_evidence": [
+        "8 oz whole-wheat thin spaghetti"
+      ]
+    },
+    {
+      "recipe_id": "ml_pasta_caprese",
+      "recipe": "Цельнозерновая паста капрезе",
+      "ingredient_id": "fresh_basil",
+      "name": "Свежий базилик",
+      "quantity": "59.147059125",
+      "recipe_unit": "ml",
+      "food_state": [
+        "as_listed"
+      ],
+      "piece_definition": [],
+      "retail_ingredient_id": null,
+      "retail_unit": null,
+      "status": "ingredient_not_mapped",
+      "source": "https://medlineplus.gov/recipes/pasta-caprese/",
+      "quantity_evidence": [
+        "1/4 cup fresh basil leaves, rinsed, dried, and cut into 1/8-inch wide slivers"
+      ]
+    },
+    {
+      "recipe_id": "ml_pasta_caprese",
+      "recipe": "Цельнозерновая паста капрезе",
+      "ingredient_id": "mozzarella",
+      "name": "Моцарелла",
+      "quantity": "85.048569375",
+      "recipe_unit": "g",
+      "food_state": [
+        "as_listed"
+      ],
+      "piece_definition": [],
+      "retail_ingredient_id": "mozzarella",
+      "retail_unit": "g",
+      "status": "same_dimension",
+      "source": "https://medlineplus.gov/recipes/pasta-caprese/",
+      "quantity_evidence": [
+        "3 oz part-skim mozzarella cheese (chunk package), cubed"
+      ]
+    },
+    {
+      "recipe_id": "ml_pasta_caprese",
+      "recipe": "Цельнозерновая паста капрезе",
+      "ingredient_id": "olive_oil",
+      "name": "Оливковое масло",
+      "quantity": "14.78676478125",
+      "recipe_unit": "ml",
+      "food_state": [
+        "as_listed"
+      ],
+      "piece_definition": [],
+      "retail_ingredient_id": "olive_oil",
+      "retail_unit": "ml",
+      "status": "same_dimension",
+      "source": "https://medlineplus.gov/recipes/pasta-caprese/",
+      "quantity_evidence": [
+        "1 Tbsp olive oil"
+      ]
+    },
+    {
+      "recipe_id": "ml_pasta_caprese",
+      "recipe": "Цельнозерновая паста капрезе",
+      "ingredient_id": "tomato",
+      "name": "Помидоры",
+      "quantity": "4",
+      "recipe_unit": "pcs",
+      "food_state": [
+        "as_listed"
+      ],
+      "piece_definition": [
+        "4 large tomatoes, rinsed, cored, and cubed"
+      ],
+      "retail_ingredient_id": "tomato",
+      "retail_unit": "g",
+      "status": "unit_conversion_unverified",
+      "source": "https://medlineplus.gov/recipes/pasta-caprese/",
+      "quantity_evidence": [
+        "4 large tomatoes, rinsed, cored, and cubed"
+      ]
+    },
+    {
+      "recipe_id": "ml_pasta_caprese",
+      "recipe": "Цельнозерновая паста капрезе",
+      "ingredient_id": "water",
+      "name": "Вода",
+      "quantity": "2839.058838",
+      "recipe_unit": "ml",
+      "food_state": [
+        "as_listed"
+      ],
+      "piece_definition": [],
+      "retail_ingredient_id": null,
+      "retail_unit": null,
+      "status": "ingredient_not_mapped",
+      "source": "https://medlineplus.gov/recipes/pasta-caprese/",
+      "quantity_evidence": [
+        "In a 4-quart saucepan, bring 3 quarts of water to a boil over high heat."
+      ]
+    },
+    {
+      "recipe_id": "ml_skillet_mac_and_cheese",
+      "recipe": "Макароны с сыром в одной сковороде",
+      "ingredient_id": "all_purpose_flour",
+      "name": "Пшеничная мука",
+      "quantity": "29.57352956250",
+      "recipe_unit": "ml",
+      "food_state": [
+        "as_listed"
+      ],
+      "piece_definition": [],
+      "retail_ingredient_id": null,
+      "retail_unit": null,
+      "status": "ingredient_not_mapped",
+      "source": "https://medlineplus.gov/recipes/skillet-mac-and-cheese/",
+      "quantity_evidence": [
+        "2 Tablespoons flour"
+      ]
+    },
+    {
+      "recipe_id": "ml_skillet_mac_and_cheese",
+      "recipe": "Макароны с сыром в одной сковороде",
+      "ingredient_id": "butter",
+      "name": "Сливочное масло",
+      "quantity": "4.92892159375",
+      "recipe_unit": "ml",
+      "food_state": [
+        "as_listed"
+      ],
+      "piece_definition": [],
+      "retail_ingredient_id": "butter",
+      "retail_unit": "g",
+      "status": "unit_conversion_unverified",
+      "source": "https://medlineplus.gov/recipes/skillet-mac-and-cheese/",
+      "quantity_evidence": [
+        "1 teaspoon butter or margarine"
+      ]
+    },
+    {
+      "recipe_id": "ml_skillet_mac_and_cheese",
+      "recipe": "Макароны с сыром в одной сковороде",
+      "ingredient_id": "cheddar",
+      "name": "Чеддер",
+      "quantity": "141.747615625",
+      "recipe_unit": "g",
+      "food_state": [
+        "as_listed"
+      ],
+      "piece_definition": [],
+      "retail_ingredient_id": "cheddar",
+      "retail_unit": "g",
+      "status": "same_dimension",
+      "source": "https://medlineplus.gov/recipes/skillet-mac-and-cheese/",
+      "quantity_evidence": [
+        "1 1/4 cups (5 ounces) grated cheddar cheese"
+      ]
+    },
+    {
+      "recipe_id": "ml_skillet_mac_and_cheese",
+      "recipe": "Макароны с сыром в одной сковороде",
+      "ingredient_id": "dry_macaroni",
+      "name": "Сухие макароны",
+      "quantity": "354.88235475",
+      "recipe_unit": "ml",
+      "food_state": [
+        "as_listed"
+      ],
+      "piece_definition": [],
+      "retail_ingredient_id": null,
+      "retail_unit": null,
+      "status": "ingredient_not_mapped",
+      "source": "https://medlineplus.gov/recipes/skillet-mac-and-cheese/",
+      "quantity_evidence": [
+        "1 1/2 cups uncooked macaroni"
+      ]
+    },
+    {
+      "recipe_id": "ml_skillet_mac_and_cheese",
+      "recipe": "Макароны с сыром в одной сковороде",
+      "ingredient_id": "milk",
+      "name": "Молоко",
+      "quantity": "295.735295625",
+      "recipe_unit": "ml",
+      "food_state": [
+        "as_listed"
+      ],
+      "piece_definition": [],
+      "retail_ingredient_id": "milk",
+      "retail_unit": "ml",
+      "status": "same_dimension",
+      "source": "https://medlineplus.gov/recipes/skillet-mac-and-cheese/",
+      "quantity_evidence": [
+        "1 1/4 cups nonfat or 1% milk"
+      ]
+    },
+    {
+      "recipe_id": "ml_skillet_mac_and_cheese",
+      "recipe": "Макароны с сыром в одной сковороде",
+      "ingredient_id": "mustard_powder",
+      "name": "Горчичный порошок",
+      "quantity": "1.2322303984375",
+      "recipe_unit": "ml",
+      "food_state": [
+        "as_listed"
+      ],
+      "piece_definition": [],
+      "retail_ingredient_id": null,
+      "retail_unit": null,
+      "status": "ingredient_not_mapped",
+      "source": "https://medlineplus.gov/recipes/skillet-mac-and-cheese/",
+      "quantity_evidence": [
+        "1/4 teaspoon dry mustard (or 1 teaspoon prepared mustard)"
+      ]
+    },
+    {
+      "recipe_id": "ml_skillet_mac_and_cheese",
+      "recipe": "Макароны с сыром в одной сковороде",
+      "ingredient_id": "salt",
+      "name": "Соль",
+      "quantity": "1.2322303984375",
+      "recipe_unit": "ml",
+      "food_state": [
+        "as_listed"
+      ],
+      "piece_definition": [],
+      "retail_ingredient_id": null,
+      "retail_unit": null,
+      "status": "ingredient_not_mapped",
+      "source": "https://medlineplus.gov/recipes/skillet-mac-and-cheese/",
+      "quantity_evidence": [
+        "1/4 teaspoon salt"
+      ]
+    },
+    {
+      "recipe_id": "ml_skillet_mac_and_cheese",
+      "recipe": "Макароны с сыром в одной сковороде",
+      "ingredient_id": "water",
+      "name": "Вода",
+      "quantity": "473.1764730",
+      "recipe_unit": "ml",
+      "food_state": [
+        "as_listed"
+      ],
+      "piece_definition": [],
+      "retail_ingredient_id": null,
+      "retail_unit": null,
+      "status": "ingredient_not_mapped",
+      "source": "https://medlineplus.gov/recipes/skillet-mac-and-cheese/",
+      "quantity_evidence": [
+        "2 cups water"
+      ]
+    },
+    {
+      "recipe_id": "ml_tofu_scramble",
+      "recipe": "Скрамбл из тофу со шпинатом и сыром",
+      "ingredient_id": "bell_pepper",
+      "name": "Сладкий перец",
+      "quantity": "236.5882365",
+      "recipe_unit": "ml",
+      "food_state": [
+        "as_listed"
+      ],
+      "piece_definition": [],
+      "retail_ingredient_id": null,
+      "retail_unit": null,
+      "status": "ingredient_not_mapped",
+      "source": "https://medlineplus.gov/recipes/tofu-scramble/",
+      "quantity_evidence": [
+        "1 cup bell pepper, chopped (any color)"
+      ]
+    },
+    {
+      "recipe_id": "ml_tofu_scramble",
+      "recipe": "Скрамбл из тофу со шпинатом и сыром",
+      "ingredient_id": "black_pepper",
+      "name": "Черный перец",
+      "quantity": "2.464460796875",
+      "recipe_unit": "ml",
+      "food_state": [
+        "as_listed"
+      ],
+      "piece_definition": [],
+      "retail_ingredient_id": null,
+      "retail_unit": null,
+      "status": "ingredient_not_mapped",
+      "source": "https://medlineplus.gov/recipes/tofu-scramble/",
+      "quantity_evidence": [
+        "1/2 teaspoon pepper"
+      ]
+    },
+    {
+      "recipe_id": "ml_tofu_scramble",
+      "recipe": "Скрамбл из тофу со шпинатом и сыром",
+      "ingredient_id": "cheddar",
+      "name": "Чеддер",
+      "quantity": "28.349523125",
+      "recipe_unit": "g",
+      "food_state": [
+        "as_listed"
+      ],
+      "piece_definition": [],
+      "retail_ingredient_id": "cheddar",
+      "retail_unit": "g",
+      "status": "same_dimension",
+      "source": "https://medlineplus.gov/recipes/tofu-scramble/",
+      "quantity_evidence": [
+        "1 ounce (1/4 cup) cheddar cheese"
+      ]
+    },
+    {
+      "recipe_id": "ml_tofu_scramble",
+      "recipe": "Скрамбл из тофу со шпинатом и сыром",
+      "ingredient_id": "firm_tofu",
+      "name": "Плотный тофу",
+      "quantity": "396.893323750",
+      "recipe_unit": "g",
+      "food_state": [
+        "as_listed"
+      ],
+      "piece_definition": [],
+      "retail_ingredient_id": "firm_tofu",
+      "retail_unit": "g",
+      "status": "same_dimension",
+      "source": "https://medlineplus.gov/recipes/tofu-scramble/",
+      "quantity_evidence": [
+        "14 ounces extra firm tofu"
+      ]
+    },
+    {
+      "recipe_id": "ml_tofu_scramble",
+      "recipe": "Скрамбл из тофу со шпинатом и сыром",
+      "ingredient_id": "frozen_spinach",
+      "name": "Замороженный шпинат",
+      "quantity": "283.495231250",
+      "recipe_unit": "g",
+      "food_state": [
+        "prepared"
+      ],
+      "piece_definition": [],
+      "retail_ingredient_id": null,
+      "retail_unit": null,
+      "status": "ingredient_not_mapped",
+      "source": "https://medlineplus.gov/recipes/tofu-scramble/",
+      "quantity_evidence": [
+        "10 ounces frozen chopped spinach, thawed/drained"
+      ]
+    },
+    {
+      "recipe_id": "ml_tofu_scramble",
+      "recipe": "Скрамбл из тофу со шпинатом и сыром",
+      "ingredient_id": "garlic_powder",
+      "name": "Чесночный порошок",
+      "quantity": "4.92892159375",
+      "recipe_unit": "ml",
+      "food_state": [
+        "as_listed"
+      ],
+      "piece_definition": [],
+      "retail_ingredient_id": null,
+      "retail_unit": null,
+      "status": "ingredient_not_mapped",
+      "source": "https://medlineplus.gov/recipes/tofu-scramble/",
+      "quantity_evidence": [
+        "1 teaspoon garlic powder or 4 garlic cloves, minced"
+      ]
+    },
+    {
+      "recipe_id": "ml_tofu_scramble",
+      "recipe": "Скрамбл из тофу со шпинатом и сыром",
+      "ingredient_id": "onion",
+      "name": "Репчатый лук",
+      "quantity": "236.5882365",
+      "recipe_unit": "ml",
+      "food_state": [
+        "as_listed"
+      ],
+      "piece_definition": [],
+      "retail_ingredient_id": null,
+      "retail_unit": null,
+      "status": "ingredient_not_mapped",
+      "source": "https://medlineplus.gov/recipes/tofu-scramble/",
+      "quantity_evidence": [
+        "1 cup onion, chopped"
+      ]
+    },
+    {
+      "recipe_id": "ml_tofu_scramble",
+      "recipe": "Скрамбл из тофу со шпинатом и сыром",
+      "ingredient_id": "salt",
+      "name": "Соль",
+      "quantity": "2.464460796875",
+      "recipe_unit": "ml",
+      "food_state": [
+        "as_listed"
+      ],
+      "piece_definition": [],
+      "retail_ingredient_id": null,
+      "retail_unit": null,
+      "status": "ingredient_not_mapped",
+      "source": "https://medlineplus.gov/recipes/tofu-scramble/",
+      "quantity_evidence": [
+        "1/2 teaspoon salt"
+      ]
+    },
+    {
+      "recipe_id": "ml_tofu_scramble",
+      "recipe": "Скрамбл из тофу со шпинатом и сыром",
+      "ingredient_id": "vegetable_oil",
+      "name": "Растительное масло",
+      "quantity": "4.92892159375",
+      "recipe_unit": "ml",
+      "food_state": [
+        "as_listed"
+      ],
+      "piece_definition": [],
+      "retail_ingredient_id": "vegetable_oil",
+      "retail_unit": "ml",
+      "status": "same_dimension",
+      "source": "https://medlineplus.gov/recipes/tofu-scramble/",
+      "quantity_evidence": [
+        "1 teaspoon oil"
+      ]
+    },
+    {
+      "recipe_id": "ml_zucchini_pizza_boats",
+      "recipe": "Лодочки из кабачков с сыром",
+      "ingredient_id": "mozzarella",
+      "name": "Моцарелла",
+      "quantity": "118.29411825",
+      "recipe_unit": "ml",
+      "food_state": [
+        "as_listed"
+      ],
+      "piece_definition": [],
+      "retail_ingredient_id": "mozzarella",
+      "retail_unit": "g",
+      "status": "unit_conversion_unverified",
+      "source": "https://medlineplus.gov/recipes/zucchini-pizza-boats/",
+      "quantity_evidence": [
+        "1/2 cup shredded mozzarella cheese"
+      ]
+    },
+    {
+      "recipe_id": "ml_zucchini_pizza_boats",
+      "recipe": "Лодочки из кабачков с сыром",
+      "ingredient_id": "parmesan",
+      "name": "Пармезан",
+      "quantity": "29.57352956250",
+      "recipe_unit": "ml",
+      "food_state": [
+        "as_listed"
+      ],
+      "piece_definition": [],
+      "retail_ingredient_id": "parmesan",
+      "retail_unit": "g",
+      "status": "unit_conversion_unverified",
+      "source": "https://medlineplus.gov/recipes/zucchini-pizza-boats/",
+      "quantity_evidence": [
+        "2 Tablespoons parmesan cheese"
+      ]
+    },
+    {
+      "recipe_id": "ml_zucchini_pizza_boats",
+      "recipe": "Лодочки из кабачков с сыром",
+      "ingredient_id": "tomato_pasta_sauce",
+      "name": "Томатный соус для пасты",
+      "quantity": "118.29411825",
+      "recipe_unit": "ml",
+      "food_state": [
+        "prepared"
+      ],
+      "piece_definition": [],
+      "retail_ingredient_id": null,
+      "retail_unit": null,
+      "status": "ingredient_not_mapped",
+      "source": "https://medlineplus.gov/recipes/zucchini-pizza-boats/",
+      "quantity_evidence": [
+        "1/2 cup tomato based pasta sauce"
+      ]
+    },
+    {
+      "recipe_id": "ml_zucchini_pizza_boats",
+      "recipe": "Лодочки из кабачков с сыром",
+      "ingredient_id": "zucchini",
+      "name": "Кабачок",
+      "quantity": "2",
+      "recipe_unit": "pcs",
+      "food_state": [
+        "as_listed"
+      ],
+      "piece_definition": [
+        "2 medium zucchini"
+      ],
+      "retail_ingredient_id": null,
+      "retail_unit": null,
+      "status": "ingredient_not_mapped",
+      "source": "https://medlineplus.gov/recipes/zucchini-pizza-boats/",
+      "quantity_evidence": [
+        "2 medium or 3 small zucchini"
+      ]
+    }
+  ],
+  "recipes": [
+    {
+      "recipe_id": "ml_baked_berry_oatmeal",
+      "title": "Запеченная овсянка с ягодами",
+      "people": 2,
+      "preview": {
+        "generated_at": "2026-12-04T14:58:02.091028Z",
+        "currency": "RUB",
+        "mode": "mixed",
+        "lines": [
+          {
+            "ingredient_id": "baking_powder",
+            "retail_ingredient_id": null,
+            "unit": "ml",
+            "required_quantity": "1.642973864583333333333333333",
+            "inventory_quantity": "0",
+            "missing_quantity": "1.642973864583333333333333333",
+            "mode": "mixed",
+            "issues": [
+              "ingredient_not_mapped"
+            ],
+            "offers": [],
+            "catalogue_quote": null,
+            "confirmed_quote": null
+          },
+          {
+            "ingredient_id": "brown_sugar",
+            "retail_ingredient_id": null,
+            "unit": "ml",
+            "required_quantity": "39.43137275",
+            "inventory_quantity": "0",
+            "missing_quantity": "39.43137275",
+            "mode": "mixed",
+            "issues": [
+              "ingredient_not_mapped"
+            ],
+            "offers": [],
+            "catalogue_quote": null,
+            "confirmed_quote": null
+          },
+          {
+            "ingredient_id": "butter",
+            "retail_ingredient_id": "butter",
+            "unit": "ml",
+            "required_quantity": "6.571895458333333333333333333",
+            "inventory_quantity": "0",
+            "missing_quantity": "6.571895458333333333333333333",
+            "mode": "mixed",
+            "issues": [
+              "unit_conversion_unverified"
+            ],
+            "offers": [],
+            "catalogue_quote": null,
+            "confirmed_quote": null
+          },
+          {
+            "ingredient_id": "cinnamon",
+            "retail_ingredient_id": null,
+            "unit": "ml",
+            "required_quantity": "1.642973864583333333333333333",
+            "inventory_quantity": "0",
+            "missing_quantity": "1.642973864583333333333333333",
+            "mode": "mixed",
+            "issues": [
+              "ingredient_not_mapped"
+            ],
+            "offers": [],
+            "catalogue_quote": null,
+            "confirmed_quote": null
+          },
+          {
+            "ingredient_id": "egg",
+            "retail_ingredient_id": "egg",
+            "unit": "pcs",
+            "required_quantity": "0.6666666666666666666666666667",
+            "inventory_quantity": "0",
+            "missing_quantity": "0.6666666666666666666666666667",
+            "mode": "live",
+            "issues": [],
+            "offers": [
+              {
+                "offer": {
+                  "allergens_status": "unknown",
+                  "allergens": null,
+                  "retailer": "vkusvill",
+                  "product_id": "15544",
+                  "ingredient_id": "egg",
+                  "title": "Яйцо куриное С1",
+                  "brand": null,
+                  "package_quantity": "10",
+                  "package_unit": "pcs",
+                  "price": "132",
+                  "currency": "RUB",
+                  "availability": "unknown",
+                  "url": "https://vkusvill.ru/goods/yaytso-kurinoe-s1-15544/",
+                  "retrieved_at": "2026-12-04T14:58:09.068450Z",
+                  "ingredients": "АО \"АГРОФИРМА \"СЕЙМОВСКАЯ\":яйцо  куриное пищевое; ООО \"ПТИЦЕФАБРИКА \"СМЕТАНИНО\":яйцо куриное пищевое; АО \"ПТИЦЕФАБРИКА СИНЯВИНСКАЯ\":яйца куриные пищевые; АО \"ПТИЦЕФАБРИКА \"БОРОВСКАЯ\":яйцо куриное; АО \"ГАЛИЧСКОЕ\" ПО ПТИЦЕВОДСТВУ:яйцо куриное; ООО \"АНАТРЕЙД\":яйцо куриное пищевое; АО \"ПТИЦЕФАБРИКА \"БАШКИРСКАЯ\":Яйцо куриное пищевое;",
+                  "nutrition": null,
+                  "package_source": "description:explicit_package_count",
+                  "price_source": "price.current",
+                  "availability_scope": "unknown",
+                  "warnings": [
+                    "availability_not_confirmed_for_address",
+                    "allergens_not_verified"
+                  ]
+                },
+                "quote": {
+                  "product_id": "15544",
+                  "required_quantity": "0.6666666666666666666666666667",
+                  "package_count": 1,
+                  "purchased_quantity": "10",
+                  "surplus_quantity": "9.333333333333333333333333333",
+                  "total": "132.00",
+                  "currency": "RUB"
+                },
+                "blockers": [
+                  "availability_unknown"
+                ]
+              },
+              {
+                "offer": {
+                  "allergens_status": "unknown",
+                  "allergens": null,
+                  "retailer": "vkusvill",
+                  "product_id": "22659",
+                  "ingredient_id": "egg",
+                  "title": "Яйцо куриное С2",
+                  "brand": null,
+                  "package_quantity": "10",
+                  "package_unit": "pcs",
+                  "price": "117",
+                  "currency": "RUB",
+                  "availability": "unknown",
+                  "url": "https://vkusvill.ru/goods/yaytso-kurinoe-s2-22659/",
+                  "retrieved_at": "2026-12-04T14:58:09.068450Z",
+                  "ingredients": "ООО \"ПТИЦЕФАБРИКА \"СМЕТАНИНО\":яйцо куриное пищевое; АО \"ПТИЦЕФАБРИКА СИНЯВИНСКАЯ\":яйцо куриное пищевое; АО \"ПТИЦЕФАБРИКА \"БОРОВСКАЯ\":яйцо куриное; АО \"ГАЛИЧСКОЕ\" ПО ПТИЦЕВОДСТВУ:яйцо куриное; АО \"ПТИЦЕФАБРИКА \"БАШКИРСКАЯ\":Яйцо куриное пищевое;",
+                  "nutrition": null,
+                  "package_source": "description:explicit_package_count",
+                  "price_source": "price.current",
+                  "availability_scope": "unknown",
+                  "warnings": [
+                    "availability_not_confirmed_for_address",
+                    "allergens_not_verified"
+                  ]
+                },
+                "quote": {
+                  "product_id": "22659",
+                  "required_quantity": "0.6666666666666666666666666667",
+                  "package_count": 1,
+                  "purchased_quantity": "10",
+                  "surplus_quantity": "9.333333333333333333333333333",
+                  "total": "117.00",
+                  "currency": "RUB"
+                },
+                "blockers": [
+                  "availability_unknown"
+                ]
+              },
+              {
+                "offer": {
+                  "allergens_status": "unknown",
+                  "allergens": null,
+                  "retailer": "vkusvill",
+                  "product_id": "22658",
+                  "ingredient_id": "egg",
+                  "title": "Яйцо куриное С0",
+                  "brand": null,
+                  "package_quantity": "10",
+                  "package_unit": "pcs",
+                  "price": "158",
+                  "currency": "RUB",
+                  "availability": "unknown",
+                  "url": "https://vkusvill.ru/goods/yaytso-kurinoe-s0-22658/",
+                  "retrieved_at": "2026-12-04T14:58:09.068450Z",
+                  "ingredients": "АО \"АГРОФИРМА \"СЕЙМОВСКАЯ\":куриные яйца; ООО \"ПТИЦЕФАБРИКА \"СМЕТАНИНО\":яйцо куриное пищевое; АО \"ПТИЦЕФАБРИКА СИНЯВИНСКАЯ\":яйцо куриное пищевое; АО \"ПТИЦЕФАБРИКА \"БОРОВСКАЯ\":яйцо куриное; ООО \"АНАТРЕЙД\":яйцо куриное пищевое; АО \"ГАЛИЧСКОЕ\" ПО ПТИЦЕВОДСТВУ:яйцо куриное; АО \"ПТИЦЕФАБРИКА \"БАШКИРСКАЯ\":Яйцо куриное пищевое;",
+                  "nutrition": null,
+                  "package_source": "description:explicit_package_count",
+                  "price_source": "price.current",
+                  "availability_scope": "unknown",
+                  "warnings": [
+                    "availability_not_confirmed_for_address",
+                    "allergens_not_verified"
+                  ]
+                },
+                "quote": {
+                  "product_id": "22658",
+                  "required_quantity": "0.6666666666666666666666666667",
+                  "package_count": 1,
+                  "purchased_quantity": "10",
+                  "surplus_quantity": "9.333333333333333333333333333",
+                  "total": "158.00",
+                  "currency": "RUB"
+                },
+                "blockers": [
+                  "availability_unknown"
+                ]
+              }
+            ],
+            "catalogue_quote": {
+              "offer": {
+                "allergens_status": "unknown",
+                "allergens": null,
+                "retailer": "vkusvill",
+                "product_id": "22659",
+                "ingredient_id": "egg",
+                "title": "Яйцо куриное С2",
+                "brand": null,
+                "package_quantity": "10",
+                "package_unit": "pcs",
+                "price": "117",
+                "currency": "RUB",
+                "availability": "unknown",
+                "url": "https://vkusvill.ru/goods/yaytso-kurinoe-s2-22659/",
+                "retrieved_at": "2026-12-04T14:58:09.068450Z",
+                "ingredients": "ООО \"ПТИЦЕФАБРИКА \"СМЕТАНИНО\":яйцо куриное пищевое; АО \"ПТИЦЕФАБРИКА СИНЯВИНСКАЯ\":яйцо куриное пищевое; АО \"ПТИЦЕФАБРИКА \"БОРОВСКАЯ\":яйцо куриное; АО \"ГАЛИЧСКОЕ\" ПО ПТИЦЕВОДСТВУ:яйцо куриное; АО \"ПТИЦЕФАБРИКА \"БАШКИРСКАЯ\":Яйцо куриное пищевое;",
+                "nutrition": null,
+                "package_source": "description:explicit_package_count",
+                "price_source": "price.current",
+                "availability_scope": "unknown",
+                "warnings": [
+                  "availability_not_confirmed_for_address",
+                  "allergens_not_verified"
+                ]
+              },
+              "quote": {
+                "product_id": "22659",
+                "required_quantity": "0.6666666666666666666666666667",
+                "package_count": 1,
+                "purchased_quantity": "10",
+                "surplus_quantity": "9.333333333333333333333333333",
+                "total": "117.00",
+                "currency": "RUB"
+              },
+              "blockers": [
+                "availability_unknown"
+              ]
+            },
+            "confirmed_quote": null
+          },
+          {
+            "ingredient_id": "milk",
+            "retail_ingredient_id": "milk",
+            "unit": "ml",
+            "required_quantity": "157.7254910",
+            "inventory_quantity": "0",
+            "missing_quantity": "157.7254910",
+            "mode": "live",
+            "issues": [],
+            "offers": [
+              {
+                "offer": {
+                  "allergens_status": "unknown",
+                  "allergens": null,
+                  "retailer": "vkusvill",
+                  "product_id": "173",
+                  "ingredient_id": "milk",
+                  "title": "Молоко 3,2%, 1 л",
+                  "brand": null,
+                  "package_quantity": "1000.000",
+                  "package_unit": "ml",
+                  "price": "94",
+                  "currency": "RUB",
+                  "availability": "unknown",
+                  "url": "https://vkusvill.ru/goods/moloko-3-173/",
+                  "retrieved_at": "2026-12-04T14:58:10.373168Z",
+                  "ingredients": "ООО \"ЛЕБЕДЯНЬМОЛОКО\":молоко цельное, молоко обезжиренное; ООО \"КОСМОЛ\":молоко цельное, молоко обезжиренное.; ООО \"МИЛКЭКСПРЕСС\":Молоко цельное, молоко обезжиренное; ООО  \"МОЛОЧНЫЙ ЗАВОД \"ПРИВОЛЖСКИЙ\":молоко цельное, молоко обезжиренное;",
+                  "nutrition": {
+                    "protein_g": "3",
+                    "fat_g": "3.2",
+                    "carbohydrate_g": "4.7"
+                  },
+                  "package_source": "title",
+                  "price_source": "price.current",
+                  "availability_scope": "unknown",
+                  "warnings": [
+                    "availability_not_confirmed_for_address",
+                    "allergens_not_verified"
+                  ]
+                },
+                "quote": {
+                  "product_id": "173",
+                  "required_quantity": "157.7254910",
+                  "package_count": 1,
+                  "purchased_quantity": "1000.000",
+                  "surplus_quantity": "842.2745090",
+                  "total": "94.00",
+                  "currency": "RUB"
+                },
+                "blockers": [
+                  "availability_unknown"
+                ]
+              },
+              {
+                "offer": {
+                  "allergens_status": "unknown",
+                  "allergens": null,
+                  "retailer": "vkusvill",
+                  "product_id": "36296",
+                  "ingredient_id": "milk",
+                  "title": "Молоко 2,5% в бутылке, 900 мл",
+                  "brand": null,
+                  "package_quantity": "900.000",
+                  "package_unit": "ml",
+                  "price": "100",
+                  "currency": "RUB",
+                  "availability": "unknown",
+                  "url": "https://vkusvill.ru/goods/moloko-2-36296/",
+                  "retrieved_at": "2026-12-04T14:58:10.373168Z",
+                  "ingredients": "ООО \"КОСМОЛ\":молоко цельное, молоко обезжиренное.; ООО \"КУРСКОЕ МОЛОКО\":Молоко цельное, молоко обезжиренное; АО \"ЗМК\":молоко нормализованное ; ООО \"ЛЕБЕДЯНЬМОЛОКО\":молоко цельное, молоко обезжиренное.;",
+                  "nutrition": {
+                    "protein_g": "3",
+                    "fat_g": "2.5",
+                    "carbohydrate_g": "4.7",
+                    "energy_kcal": "53.3"
+                  },
+                  "package_source": "title",
+                  "price_source": "price.current",
+                  "availability_scope": "unknown",
+                  "warnings": [
+                    "availability_not_confirmed_for_address",
+                    "allergens_not_verified"
+                  ]
+                },
+                "quote": {
+                  "product_id": "36296",
+                  "required_quantity": "157.7254910",
+                  "package_count": 1,
+                  "purchased_quantity": "900.000",
+                  "surplus_quantity": "742.2745090",
+                  "total": "100.00",
+                  "currency": "RUB"
+                },
+                "blockers": [
+                  "availability_unknown"
+                ]
+              },
+              {
+                "offer": {
+                  "allergens_status": "unknown",
+                  "allergens": null,
+                  "retailer": "vkusvill",
+                  "product_id": "17736",
+                  "ingredient_id": "milk",
+                  "title": "Молоко цельное в бутылке, 900 мл",
+                  "brand": null,
+                  "package_quantity": "900.000",
+                  "package_unit": "ml",
+                  "price": "107",
+                  "currency": "RUB",
+                  "availability": "unknown",
+                  "url": "https://vkusvill.ru/goods/moloko-tselnoe-v-butylke-17736/",
+                  "retrieved_at": "2026-12-04T14:58:10.373168Z",
+                  "ingredients": "ООО \"ЛЕБЕДЯНЬМОЛОКО\":молоко коровье; Гелиос ЗАО:молоко цельное.; Молочный комбинат Пензенский ОАО:молоко цельное.; ООО \"КОСМОЛ\":молоко цельное.; ООО  \"МОЛОЧНЫЙ ЗАВОД \"ПРИВОЛЖСКИЙ\":Молоко цельное;",
+                  "nutrition": {
+                    "carbohydrate_g": "4.7"
+                  },
+                  "package_source": "title",
+                  "price_source": "price.current",
+                  "availability_scope": "unknown",
+                  "warnings": [
+                    "availability_not_confirmed_for_address",
+                    "allergens_not_verified"
+                  ]
+                },
+                "quote": {
+                  "product_id": "17736",
+                  "required_quantity": "157.7254910",
+                  "package_count": 1,
+                  "purchased_quantity": "900.000",
+                  "surplus_quantity": "742.2745090",
+                  "total": "107.00",
+                  "currency": "RUB"
+                },
+                "blockers": [
+                  "availability_unknown"
+                ]
+              }
+            ],
+            "catalogue_quote": {
+              "offer": {
+                "allergens_status": "unknown",
+                "allergens": null,
+                "retailer": "vkusvill",
+                "product_id": "173",
+                "ingredient_id": "milk",
+                "title": "Молоко 3,2%, 1 л",
+                "brand": null,
+                "package_quantity": "1000.000",
+                "package_unit": "ml",
+                "price": "94",
+                "currency": "RUB",
+                "availability": "unknown",
+                "url": "https://vkusvill.ru/goods/moloko-3-173/",
+                "retrieved_at": "2026-12-04T14:58:10.373168Z",
+                "ingredients": "ООО \"ЛЕБЕДЯНЬМОЛОКО\":молоко цельное, молоко обезжиренное; ООО \"КОСМОЛ\":молоко цельное, молоко обезжиренное.; ООО \"МИЛКЭКСПРЕСС\":Молоко цельное, молоко обезжиренное; ООО  \"МОЛОЧНЫЙ ЗАВОД \"ПРИВОЛЖСКИЙ\":молоко цельное, молоко обезжиренное;",
+                "nutrition": {
+                  "protein_g": "3",
+                  "fat_g": "3.2",
+                  "carbohydrate_g": "4.7"
+                },
+                "package_source": "title",
+                "price_source": "price.current",
+                "availability_scope": "unknown",
+                "warnings": [
+                  "availability_not_confirmed_for_address",
+                  "allergens_not_verified"
+                ]
+              },
+              "quote": {
+                "product_id": "173",
+                "required_quantity": "157.7254910",
+                "package_count": 1,
+                "purchased_quantity": "1000.000",
+                "surplus_quantity": "842.2745090",
+                "total": "94.00",
+                "currency": "RUB"
+              },
+              "blockers": [
+                "availability_unknown"
+              ]
+            },
+            "confirmed_quote": null
+          },
+          {
+            "ingredient_id": "raspberry",
+            "retail_ingredient_id": null,
+            "unit": "ml",
+            "required_quantity": "157.7254910",
+            "inventory_quantity": "0",
+            "missing_quantity": "157.7254910",
+            "mode": "mixed",
+            "issues": [
+              "ingredient_not_mapped"
+            ],
+            "offers": [],
+            "catalogue_quote": null,
+            "confirmed_quote": null
+          },
+          {
+            "ingredient_id": "rolled_oats",
+            "retail_ingredient_id": null,
+            "unit": "ml",
+            "required_quantity": "157.7254910",
+            "inventory_quantity": "0",
+            "missing_quantity": "157.7254910",
+            "mode": "mixed",
+            "issues": [
+              "ingredient_not_mapped"
+            ],
+            "offers": [],
+            "catalogue_quote": null,
+            "confirmed_quote": null
+          },
+          {
+            "ingredient_id": "salt",
+            "retail_ingredient_id": null,
+            "unit": "ml",
+            "required_quantity": "0.4107434661458333333333333333",
+            "inventory_quantity": "0",
+            "missing_quantity": "0.4107434661458333333333333333",
+            "mode": "mixed",
+            "issues": [
+              "ingredient_not_mapped"
+            ],
+            "offers": [],
+            "catalogue_quote": null,
+            "confirmed_quote": null
+          },
+          {
+            "ingredient_id": "vanilla_extract",
+            "retail_ingredient_id": null,
+            "unit": "ml",
+            "required_quantity": "2.464460796875",
+            "inventory_quantity": "0",
+            "missing_quantity": "2.464460796875",
+            "mode": "mixed",
+            "issues": [
+              "ingredient_not_mapped"
+            ],
+            "offers": [],
+            "catalogue_quote": null,
+            "confirmed_quote": null
+          }
+        ],
+        "catalogue_subtotal": "211.00",
+        "catalogue_total": null,
+        "confirmed_subtotal": "0",
+        "confirmed_total": null,
+        "note": "Каталожная оценка не подтверждает наличие, аллергенный состав или возможность покупки."
+      }
+    },
+    {
+      "recipe_id": "ml_breakfast_banana_split",
+      "title": "Банан с йогуртом, хлопьями и ананасом",
+      "people": 2,
+      "preview": {
+        "generated_at": "2026-12-04T14:58:10.375277Z",
+        "currency": "RUB",
+        "mode": "mixed",
+        "lines": [
+          {
+            "ingredient_id": "banana",
+            "retail_ingredient_id": null,
+            "unit": "pcs",
+            "required_quantity": "1",
+            "inventory_quantity": "0",
+            "missing_quantity": "1",
+            "mode": "mixed",
+            "issues": [
+              "ingredient_not_mapped"
+            ],
+            "offers": [],
+            "catalogue_quote": null,
+            "confirmed_quote": null
+          },
+          {
+            "ingredient_id": "canned_pineapple",
+            "retail_ingredient_id": null,
+            "unit": "ml",
+            "required_quantity": "118.29411825",
+            "inventory_quantity": "0",
+            "missing_quantity": "118.29411825",
+            "mode": "mixed",
+            "issues": [
+              "ingredient_not_mapped"
+            ],
+            "offers": [],
+            "catalogue_quote": null,
+            "confirmed_quote": null
+          },
+          {
+            "ingredient_id": "oat_cereal",
+            "retail_ingredient_id": null,
+            "unit": "ml",
+            "required_quantity": "118.29411825",
+            "inventory_quantity": "0",
+            "missing_quantity": "118.29411825",
+            "mode": "mixed",
+            "issues": [
+              "ingredient_not_mapped"
+            ],
+            "offers": [],
+            "catalogue_quote": null,
+            "confirmed_quote": null
+          },
+          {
+            "ingredient_id": "vanilla_yogurt",
+            "retail_ingredient_id": null,
+            "unit": "ml",
+            "required_quantity": "118.29411825",
+            "inventory_quantity": "0",
+            "missing_quantity": "118.29411825",
+            "mode": "mixed",
+            "issues": [
+              "ingredient_not_mapped"
+            ],
+            "offers": [],
+            "catalogue_quote": null,
+            "confirmed_quote": null
+          }
+        ],
+        "catalogue_subtotal": "0",
+        "catalogue_total": null,
+        "confirmed_subtotal": "0",
+        "confirmed_total": null,
+        "note": "Каталожная оценка не подтверждает наличие, аллергенный состав или возможность покупки."
+      }
+    },
+    {
+      "recipe_id": "ml_one_pan_spaghetti",
+      "title": "Спагетти с мясным соусом в одной сковороде",
+      "people": 2,
+      "preview": {
+        "generated_at": "2026-12-04T14:58:10.375878Z",
+        "currency": "RUB",
+        "mode": "mixed",
+        "lines": [
+          {
+            "ingredient_id": "black_pepper",
+            "retail_ingredient_id": null,
+            "unit": "ml",
+            "required_quantity": "0.2464460796875",
+            "inventory_quantity": "0",
+            "missing_quantity": "0.2464460796875",
+            "mode": "mixed",
+            "issues": [
+              "ingredient_not_mapped"
+            ],
+            "offers": [],
+            "catalogue_quote": null,
+            "confirmed_quote": null
+          },
+          {
+            "ingredient_id": "dried_oregano",
+            "retail_ingredient_id": null,
+            "unit": "ml",
+            "required_quantity": "1.97156863750",
+            "inventory_quantity": "0",
+            "missing_quantity": "1.97156863750",
+            "mode": "mixed",
+            "issues": [
+              "ingredient_not_mapped"
+            ],
+            "offers": [],
+            "catalogue_quote": null,
+            "confirmed_quote": null
+          },
+          {
+            "ingredient_id": "dried_rosemary",
+            "retail_ingredient_id": null,
+            "unit": "ml",
+            "required_quantity": "0.492892159375",
+            "inventory_quantity": "0",
+            "missing_quantity": "0.492892159375",
+            "mode": "mixed",
+            "issues": [
+              "ingredient_not_mapped"
+            ],
+            "offers": [],
+            "catalogue_quote": null,
+            "confirmed_quote": null
+          },
+          {
+            "ingredient_id": "dry_spaghetti",
+            "retail_ingredient_id": "dry_spaghetti",
+            "unit": "g",
+            "required_quantity": "68.038855500",
+            "inventory_quantity": "0",
+            "missing_quantity": "68.038855500",
+            "mode": "live",
+            "issues": [],
+            "offers": [
+              {
+                "offer": {
+                  "allergens_status": "unknown",
+                  "allergens": null,
+                  "retailer": "vkusvill",
+                  "product_id": "781",
+                  "ingredient_id": "dry_spaghetti",
+                  "title": "Макароны \"Спагетти\"",
+                  "brand": null,
+                  "package_quantity": "400.000",
+                  "package_unit": "g",
+                  "price": "90",
+                  "currency": "RUB",
+                  "availability": "unknown",
+                  "url": "https://vkusvill.ru/goods/makarony-spagetti-781/",
+                  "retrieved_at": "2026-12-04T14:58:11.229996Z",
+                  "ingredients": "ООО \"НУДЕЛ ПРОДУКТ\":мука из твердой пшеницы для макаронных изделий высшего сорта, вода питьевая.; ООО \"ОБЪЕДИНЕНИЕ \"СОЮЗПИЩЕПРОМ\":мука макаронная из твердых сортов пшеницы (дурум) высший сорт, вода питьевая;",
+                  "nutrition": {
+                    "protein_g": "12"
+                  },
+                  "package_source": "weight",
+                  "price_source": "price.current",
+                  "availability_scope": "unknown",
+                  "warnings": [
+                    "availability_not_confirmed_for_address",
+                    "allergens_not_verified"
+                  ]
+                },
+                "quote": {
+                  "product_id": "781",
+                  "required_quantity": "68.038855500",
+                  "package_count": 1,
+                  "purchased_quantity": "400.000",
+                  "surplus_quantity": "331.961144500",
+                  "total": "90.00",
+                  "currency": "RUB"
+                },
+                "blockers": [
+                  "availability_unknown"
+                ]
+              },
+              {
+                "offer": {
+                  "allergens_status": "unknown",
+                  "allergens": null,
+                  "retailer": "vkusvill",
+                  "product_id": "103066",
+                  "ingredient_id": "dry_spaghetti",
+                  "title": "Макаронные изделия \"Спагетти\", 1 кг",
+                  "brand": null,
+                  "package_quantity": "1000.000",
+                  "package_unit": "g",
+                  "price": "160",
+                  "currency": "RUB",
+                  "availability": "unknown",
+                  "url": "https://vkusvill.ru/goods/makaronnye-izdeliya-spagetti-103066/",
+                  "retrieved_at": "2026-12-04T14:58:11.229996Z",
+                  "ingredients": "ООО \"ОБЪЕДИНЕНИЕ \"СОЮЗПИЩЕПРОМ\":мука макаронная из твердых сортов пшеницы (дурум) высший сорт, вода питьевая.;",
+                  "nutrition": {
+                    "protein_g": "12",
+                    "fat_g": "1.5",
+                    "carbohydrate_g": "71",
+                    "energy_kcal": "352.9"
+                  },
+                  "package_source": "title",
+                  "price_source": "price.current",
+                  "availability_scope": "unknown",
+                  "warnings": [
+                    "availability_not_confirmed_for_address",
+                    "allergens_not_verified"
+                  ]
+                },
+                "quote": {
+                  "product_id": "103066",
+                  "required_quantity": "68.038855500",
+                  "package_count": 1,
+                  "purchased_quantity": "1000.000",
+                  "surplus_quantity": "931.961144500",
+                  "total": "160.00",
+                  "currency": "RUB"
+                },
+                "blockers": [
+                  "availability_unknown"
+                ]
+              }
+            ],
+            "catalogue_quote": {
+              "offer": {
+                "allergens_status": "unknown",
+                "allergens": null,
+                "retailer": "vkusvill",
+                "product_id": "781",
+                "ingredient_id": "dry_spaghetti",
+                "title": "Макароны \"Спагетти\"",
+                "brand": null,
+                "package_quantity": "400.000",
+                "package_unit": "g",
+                "price": "90",
+                "currency": "RUB",
+                "availability": "unknown",
+                "url": "https://vkusvill.ru/goods/makarony-spagetti-781/",
+                "retrieved_at": "2026-12-04T14:58:11.229996Z",
+                "ingredients": "ООО \"НУДЕЛ ПРОДУКТ\":мука из твердой пшеницы для макаронных изделий высшего сорта, вода питьевая.; ООО \"ОБЪЕДИНЕНИЕ \"СОЮЗПИЩЕПРОМ\":мука макаронная из твердых сортов пшеницы (дурум) высший сорт, вода питьевая;",
+                "nutrition": {
+                  "protein_g": "12"
+                },
+                "package_source": "weight",
+                "price_source": "price.current",
+                "availability_scope": "unknown",
+                "warnings": [
+                  "availability_not_confirmed_for_address",
+                  "allergens_not_verified"
+                ]
+              },
+              "quote": {
+                "product_id": "781",
+                "required_quantity": "68.038855500",
+                "package_count": 1,
+                "purchased_quantity": "400.000",
+                "surplus_quantity": "331.961144500",
+                "total": "90.00",
+                "currency": "RUB"
+              },
+              "blockers": [
+                "availability_unknown"
+              ]
+            },
+            "confirmed_quote": null
+          },
+          {
+            "ingredient_id": "garlic_powder",
+            "retail_ingredient_id": null,
+            "unit": "ml",
+            "required_quantity": "0.492892159375",
+            "inventory_quantity": "0",
+            "missing_quantity": "0.492892159375",
+            "mode": "mixed",
+            "issues": [
+              "ingredient_not_mapped"
+            ],
+            "offers": [],
+            "catalogue_quote": null,
+            "confirmed_quote": null
+          },
+          {
+            "ingredient_id": "ground_beef",
+            "retail_ingredient_id": "ground_beef",
+            "unit": "g",
+            "required_quantity": "45.359237",
+            "inventory_quantity": "0",
+            "missing_quantity": "45.359237",
+            "mode": "live",
+            "issues": [],
+            "offers": [
+              {
+                "offer": {
+                  "allergens_status": "unknown",
+                  "allergens": null,
+                  "retailer": "vkusvill",
+                  "product_id": "78365",
+                  "ingredient_id": "ground_beef",
+                  "title": "Фарш говяжий Халяль",
+                  "brand": null,
+                  "package_quantity": "400.000",
+                  "package_unit": "g",
+                  "price": "444",
+                  "currency": "RUB",
+                  "availability": "unknown",
+                  "url": "https://vkusvill.ru/goods/farsh-govyazhiy-khalyal-78365/",
+                  "retrieved_at": "2026-12-04T14:58:12.330900Z",
+                  "ingredients": "ООО \"ПАРСИТ\":говядина;",
+                  "nutrition": {
+                    "protein_g": "12",
+                    "fat_g": "18",
+                    "energy_kcal": "210"
+                  },
+                  "package_source": "weight",
+                  "price_source": "price.current",
+                  "availability_scope": "unknown",
+                  "warnings": [
+                    "availability_not_confirmed_for_address",
+                    "allergens_not_verified"
+                  ]
+                },
+                "quote": {
+                  "product_id": "78365",
+                  "required_quantity": "45.359237",
+                  "package_count": 1,
+                  "purchased_quantity": "400.000",
+                  "surplus_quantity": "354.640763",
+                  "total": "444.00",
+                  "currency": "RUB"
+                },
+                "blockers": [
+                  "availability_unknown"
+                ]
+              }
+            ],
+            "catalogue_quote": {
+              "offer": {
+                "allergens_status": "unknown",
+                "allergens": null,
+                "retailer": "vkusvill",
+                "product_id": "78365",
+                "ingredient_id": "ground_beef",
+                "title": "Фарш говяжий Халяль",
+                "brand": null,
+                "package_quantity": "400.000",
+                "package_unit": "g",
+                "price": "444",
+                "currency": "RUB",
+                "availability": "unknown",
+                "url": "https://vkusvill.ru/goods/farsh-govyazhiy-khalyal-78365/",
+                "retrieved_at": "2026-12-04T14:58:12.330900Z",
+                "ingredients": "ООО \"ПАРСИТ\":говядина;",
+                "nutrition": {
+                  "protein_g": "12",
+                  "fat_g": "18",
+                  "energy_kcal": "210"
+                },
+                "package_source": "weight",
+                "price_source": "price.current",
+                "availability_scope": "unknown",
+                "warnings": [
+                  "availability_not_confirmed_for_address",
+                  "allergens_not_verified"
+                ]
+              },
+              "quote": {
+                "product_id": "78365",
+                "required_quantity": "45.359237",
+                "package_count": 1,
+                "purchased_quantity": "400.000",
+                "surplus_quantity": "354.640763",
+                "total": "444.00",
+                "currency": "RUB"
+              },
+              "blockers": [
+                "availability_unknown"
+              ]
+            },
+            "confirmed_quote": null
+          },
+          {
+            "ingredient_id": "onion",
+            "retail_ingredient_id": null,
+            "unit": "pcs",
+            "required_quantity": "0.2",
+            "inventory_quantity": "0",
+            "missing_quantity": "0.2",
+            "mode": "mixed",
+            "issues": [
+              "ingredient_not_mapped"
+            ],
+            "offers": [],
+            "catalogue_quote": null,
+            "confirmed_quote": null
+          },
+          {
+            "ingredient_id": "parmesan",
+            "retail_ingredient_id": "parmesan",
+            "unit": "g",
+            "required_quantity": "22.679618500",
+            "inventory_quantity": "0",
+            "missing_quantity": "22.679618500",
+            "mode": "live",
+            "issues": [],
+            "offers": [
+              {
+                "offer": {
+                  "allergens_status": "unknown",
+                  "allergens": null,
+                  "retailer": "vkusvill",
+                  "product_id": "112294",
+                  "ingredient_id": "parmesan",
+                  "title": "Сыр \"Пармезан\" 45% (6 мес.), 200 г",
+                  "brand": null,
+                  "package_quantity": "200.000",
+                  "package_unit": "g",
+                  "price": "414",
+                  "currency": "RUB",
+                  "availability": "unknown",
+                  "url": "https://vkusvill.ru/goods/syr-parmezan-45-6-mes--112294/",
+                  "retrieved_at": "2026-12-04T14:58:13.777672Z",
+                  "ingredients": "ООО «Кипринский молочный завод»:молоко пастеризованное, бактериальная закваска мезофильных и термофильных молочнокислых микроорганизмов, молокосвёртывающий ферментный препарат животного происхождения, соль пищевая, ферментный препарат животного происхождения - лизоцим (из белка куриных яиц).;",
+                  "nutrition": {
+                    "protein_g": "31.8",
+                    "fat_g": "29",
+                    "energy_kcal": "388.2"
+                  },
+                  "package_source": "title",
+                  "price_source": "price.current",
+                  "availability_scope": "unknown",
+                  "warnings": [
+                    "availability_not_confirmed_for_address",
+                    "allergens_not_verified"
+                  ]
+                },
+                "quote": {
+                  "product_id": "112294",
+                  "required_quantity": "22.679618500",
+                  "package_count": 1,
+                  "purchased_quantity": "200.000",
+                  "surplus_quantity": "177.320381500",
+                  "total": "414.00",
+                  "currency": "RUB"
+                },
+                "blockers": [
+                  "availability_unknown"
+                ]
+              },
+              {
+                "offer": {
+                  "allergens_status": "unknown",
+                  "allergens": null,
+                  "retailer": "vkusvill",
+                  "product_id": "115018",
+                  "ingredient_id": "parmesan",
+                  "title": "Сыр \"Пармезан\" 45% тертый (6 мес.), 90 г",
+                  "brand": null,
+                  "package_quantity": "90.000",
+                  "package_unit": "g",
+                  "price": "236",
+                  "currency": "RUB",
+                  "availability": "unknown",
+                  "url": "https://vkusvill.ru/goods/syr-parmezan-45-tertyy-6-mes--115018/",
+                  "retrieved_at": "2026-12-04T14:58:13.777672Z",
+                  "ingredients": "ООО «Кипринский молочный завод»:молоко пастеризованное, бактериальная закваска мезофильных и термофильных молочнокислых микроорганизмов, молокосвертывающий ферментный препарат животного происхождения, соль пищевая, ферментный препарат животного происхождения - лизоцим (из белка куриных яиц).;",
+                  "nutrition": {
+                    "protein_g": "31.1",
+                    "fat_g": "29",
+                    "energy_kcal": "385.4"
+                  },
+                  "package_source": "title",
+                  "price_source": "price.current",
+                  "availability_scope": "unknown",
+                  "warnings": [
+                    "availability_not_confirmed_for_address",
+                    "allergens_not_verified"
+                  ]
+                },
+                "quote": {
+                  "product_id": "115018",
+                  "required_quantity": "22.679618500",
+                  "package_count": 1,
+                  "purchased_quantity": "90.000",
+                  "surplus_quantity": "67.320381500",
+                  "total": "236.00",
+                  "currency": "RUB"
+                },
+                "blockers": [
+                  "availability_unknown"
+                ]
+              }
+            ],
+            "catalogue_quote": {
+              "offer": {
+                "allergens_status": "unknown",
+                "allergens": null,
+                "retailer": "vkusvill",
+                "product_id": "115018",
+                "ingredient_id": "parmesan",
+                "title": "Сыр \"Пармезан\" 45% тертый (6 мес.), 90 г",
+                "brand": null,
+                "package_quantity": "90.000",
+                "package_unit": "g",
+                "price": "236",
+                "currency": "RUB",
+                "availability": "unknown",
+                "url": "https://vkusvill.ru/goods/syr-parmezan-45-tertyy-6-mes--115018/",
+                "retrieved_at": "2026-12-04T14:58:13.777672Z",
+                "ingredients": "ООО «Кипринский молочный завод»:молоко пастеризованное, бактериальная закваска мезофильных и термофильных молочнокислых микроорганизмов, молокосвертывающий ферментный препарат животного происхождения, соль пищевая, ферментный препарат животного происхождения - лизоцим (из белка куриных яиц).;",
+                "nutrition": {
+                  "protein_g": "31.1",
+                  "fat_g": "29",
+                  "energy_kcal": "385.4"
+                },
+                "package_source": "title",
+                "price_source": "price.current",
+                "availability_scope": "unknown",
+                "warnings": [
+                  "availability_not_confirmed_for_address",
+                  "allergens_not_verified"
+                ]
+              },
+              "quote": {
+                "product_id": "115018",
+                "required_quantity": "22.679618500",
+                "package_count": 1,
+                "purchased_quantity": "90.000",
+                "surplus_quantity": "67.320381500",
+                "total": "236.00",
+                "currency": "RUB"
+              },
+              "blockers": [
+                "availability_unknown"
+              ]
+            },
+            "confirmed_quote": null
+          },
+          {
+            "ingredient_id": "sugar",
+            "retail_ingredient_id": null,
+            "unit": "ml",
+            "required_quantity": "0.492892159375",
+            "inventory_quantity": "0",
+            "missing_quantity": "0.492892159375",
+            "mode": "mixed",
+            "issues": [
+              "ingredient_not_mapped"
+            ],
+            "offers": [],
+            "catalogue_quote": null,
+            "confirmed_quote": null
+          },
+          {
+            "ingredient_id": "tomato_sauce",
+            "retail_ingredient_id": null,
+            "unit": "g",
+            "required_quantity": "85.048569375",
+            "inventory_quantity": "0",
+            "missing_quantity": "85.048569375",
+            "mode": "mixed",
+            "issues": [
+              "ingredient_not_mapped"
+            ],
+            "offers": [],
+            "catalogue_quote": null,
+            "confirmed_quote": null
+          },
+          {
+            "ingredient_id": "water",
+            "retail_ingredient_id": null,
+            "unit": "ml",
+            "required_quantity": "165.61176555",
+            "inventory_quantity": "0",
+            "missing_quantity": "165.61176555",
+            "mode": "mixed",
+            "issues": [
+              "ingredient_not_mapped"
+            ],
+            "offers": [],
+            "catalogue_quote": null,
+            "confirmed_quote": null
+          }
+        ],
+        "catalogue_subtotal": "770.00",
+        "catalogue_total": null,
+        "confirmed_subtotal": "0",
+        "confirmed_total": null,
+        "note": "Каталожная оценка не подтверждает наличие, аллергенный состав или возможность покупки."
+      }
+    },
+    {
+      "recipe_id": "ml_chicken_creole",
+      "title": "Курица с томатами по-креольски",
+      "people": 2,
+      "preview": {
+        "generated_at": "2026-12-04T14:58:13.780510Z",
+        "currency": "RUB",
+        "mode": "mixed",
+        "lines": [
+          {
+            "ingredient_id": "canned_diced_tomato",
+            "retail_ingredient_id": null,
+            "unit": "g",
+            "required_quantity": "82.2136170625",
+            "inventory_quantity": "0",
+            "missing_quantity": "82.2136170625",
+            "mode": "mixed",
+            "issues": [
+              "ingredient_not_mapped"
+            ],
+            "offers": [],
+            "catalogue_quote": null,
+            "confirmed_quote": null
+          },
+          {
+            "ingredient_id": "cayenne_pepper",
+            "retail_ingredient_id": null,
+            "unit": "ml",
+            "required_quantity": "0.2464460796875",
+            "inventory_quantity": "0",
+            "missing_quantity": "0.2464460796875",
+            "mode": "mixed",
+            "issues": [
+              "ingredient_not_mapped"
+            ],
+            "offers": [],
+            "catalogue_quote": null,
+            "confirmed_quote": null
+          },
+          {
+            "ingredient_id": "celery",
+            "retail_ingredient_id": null,
+            "unit": "pcs",
+            "required_quantity": "0.4",
+            "inventory_quantity": "0",
+            "missing_quantity": "0.4",
+            "mode": "mixed",
+            "issues": [
+              "ingredient_not_mapped"
+            ],
+            "offers": [],
+            "catalogue_quote": null,
+            "confirmed_quote": null
+          },
+          {
+            "ingredient_id": "chicken_breast",
+            "retail_ingredient_id": "chicken_breast",
+            "unit": "g",
+            "required_quantity": "90.718474",
+            "inventory_quantity": "0",
+            "missing_quantity": "90.718474",
+            "mode": "live",
+            "issues": [
+              "no_matching_offer"
+            ],
+            "offers": [],
+            "catalogue_quote": null,
+            "confirmed_quote": null
+          },
+          {
+            "ingredient_id": "chili_sauce",
+            "retail_ingredient_id": null,
+            "unit": "ml",
+            "required_quantity": "47.3176473",
+            "inventory_quantity": "0",
+            "missing_quantity": "47.3176473",
+            "mode": "mixed",
+            "issues": [
+              "ingredient_not_mapped"
+            ],
+            "offers": [],
+            "catalogue_quote": null,
+            "confirmed_quote": null
+          },
+          {
+            "ingredient_id": "dried_basil",
+            "retail_ingredient_id": null,
+            "unit": "ml",
+            "required_quantity": "0.98578431875",
+            "inventory_quantity": "0",
+            "missing_quantity": "0.98578431875",
+            "mode": "mixed",
+            "issues": [
+              "ingredient_not_mapped"
+            ],
+            "offers": [],
+            "catalogue_quote": null,
+            "confirmed_quote": null
+          },
+          {
+            "ingredient_id": "dried_parsley",
+            "retail_ingredient_id": null,
+            "unit": "ml",
+            "required_quantity": "0.98578431875",
+            "inventory_quantity": "0",
+            "missing_quantity": "0.98578431875",
+            "mode": "mixed",
+            "issues": [
+              "ingredient_not_mapped"
+            ],
+            "offers": [],
+            "catalogue_quote": null,
+            "confirmed_quote": null
+          },
+          {
+            "ingredient_id": "garlic",
+            "retail_ingredient_id": null,
+            "unit": "pcs",
+            "required_quantity": "0.4",
+            "inventory_quantity": "0",
+            "missing_quantity": "0.4",
+            "mode": "mixed",
+            "issues": [
+              "ingredient_not_mapped"
+            ],
+            "offers": [],
+            "catalogue_quote": null,
+            "confirmed_quote": null
+          },
+          {
+            "ingredient_id": "green_bell_pepper",
+            "retail_ingredient_id": null,
+            "unit": "pcs",
+            "required_quantity": "0.2",
+            "inventory_quantity": "0",
+            "missing_quantity": "0.2",
+            "mode": "mixed",
+            "issues": [
+              "ingredient_not_mapped"
+            ],
+            "offers": [],
+            "catalogue_quote": null,
+            "confirmed_quote": null
+          },
+          {
+            "ingredient_id": "onion",
+            "retail_ingredient_id": null,
+            "unit": "pcs",
+            "required_quantity": "0.2",
+            "inventory_quantity": "0",
+            "missing_quantity": "0.2",
+            "mode": "mixed",
+            "issues": [
+              "ingredient_not_mapped"
+            ],
+            "offers": [],
+            "catalogue_quote": null,
+            "confirmed_quote": null
+          },
+          {
+            "ingredient_id": "vegetable_oil",
+            "retail_ingredient_id": "vegetable_oil",
+            "unit": "ml",
+            "required_quantity": "2.95735295625",
+            "inventory_quantity": "0",
+            "missing_quantity": "2.95735295625",
+            "mode": "live",
+            "issues": [],
+            "offers": [
+              {
+                "offer": {
+                  "allergens_status": "unknown",
+                  "allergens": null,
+                  "retailer": "vkusvill",
+                  "product_id": "827",
+                  "ingredient_id": "vegetable_oil",
+                  "title": "Масло подсолнечное нераф-е, 1 л",
+                  "brand": null,
+                  "package_quantity": "1000.000",
+                  "package_unit": "ml",
+                  "price": "215",
+                  "currency": "RUB",
+                  "availability": "unknown",
+                  "url": "https://vkusvill.ru/goods/maslo-podsolnechnoe-neraf-e-827/",
+                  "retrieved_at": "2026-12-04T14:58:16.339639Z",
+                  "ingredients": "ООО \"ОБЪЕДИНЕНИЕ \"СОЮЗПИЩЕПРОМ\":масло подсолнечное нерафинированное;",
+                  "nutrition": {
+                    "protein_g": "0",
+                    "fat_g": "99.9",
+                    "carbohydrate_g": "0",
+                    "energy_kcal": "899.1"
+                  },
+                  "package_source": "title",
+                  "price_source": "price.current",
+                  "availability_scope": "unknown",
+                  "warnings": [
+                    "availability_not_confirmed_for_address",
+                    "allergens_not_verified"
+                  ]
+                },
+                "quote": {
+                  "product_id": "827",
+                  "required_quantity": "2.95735295625",
+                  "package_count": 1,
+                  "purchased_quantity": "1000.000",
+                  "surplus_quantity": "997.04264704375",
+                  "total": "215.00",
+                  "currency": "RUB"
+                },
+                "blockers": [
+                  "availability_unknown"
+                ]
+              }
+            ],
+            "catalogue_quote": {
+              "offer": {
+                "allergens_status": "unknown",
+                "allergens": null,
+                "retailer": "vkusvill",
+                "product_id": "827",
+                "ingredient_id": "vegetable_oil",
+                "title": "Масло подсолнечное нераф-е, 1 л",
+                "brand": null,
+                "package_quantity": "1000.000",
+                "package_unit": "ml",
+                "price": "215",
+                "currency": "RUB",
+                "availability": "unknown",
+                "url": "https://vkusvill.ru/goods/maslo-podsolnechnoe-neraf-e-827/",
+                "retrieved_at": "2026-12-04T14:58:16.339639Z",
+                "ingredients": "ООО \"ОБЪЕДИНЕНИЕ \"СОЮЗПИЩЕПРОМ\":масло подсолнечное нерафинированное;",
+                "nutrition": {
+                  "protein_g": "0",
+                  "fat_g": "99.9",
+                  "carbohydrate_g": "0",
+                  "energy_kcal": "899.1"
+                },
+                "package_source": "title",
+                "price_source": "price.current",
+                "availability_scope": "unknown",
+                "warnings": [
+                  "availability_not_confirmed_for_address",
+                  "allergens_not_verified"
+                ]
+              },
+              "quote": {
+                "product_id": "827",
+                "required_quantity": "2.95735295625",
+                "package_count": 1,
+                "purchased_quantity": "1000.000",
+                "surplus_quantity": "997.04264704375",
+                "total": "215.00",
+                "currency": "RUB"
+              },
+              "blockers": [
+                "availability_unknown"
+              ]
+            },
+            "confirmed_quote": null
+          }
+        ],
+        "catalogue_subtotal": "215.00",
+        "catalogue_total": null,
+        "confirmed_subtotal": "0",
+        "confirmed_total": null,
+        "note": "Каталожная оценка не подтверждает наличие, аллергенный состав или возможность покупки."
+      }
+    },
+    {
+      "recipe_id": "ml_pasta_caprese",
+      "title": "Цельнозерновая паста капрезе",
+      "people": 2,
+      "preview": {
+        "generated_at": "2026-12-04T14:58:16.342071Z",
+        "currency": "RUB",
+        "mode": "mixed",
+        "lines": [
+          {
+            "ingredient_id": "black_olive",
+            "retail_ingredient_id": null,
+            "unit": "pcs",
+            "required_quantity": "4",
+            "inventory_quantity": "0",
+            "missing_quantity": "4",
+            "mode": "mixed",
+            "issues": [
+              "ingredient_not_mapped"
+            ],
+            "offers": [],
+            "catalogue_quote": null,
+            "confirmed_quote": null
+          },
+          {
+            "ingredient_id": "dry_whole_wheat_spaghetti",
+            "retail_ingredient_id": null,
+            "unit": "g",
+            "required_quantity": "113.398092500",
+            "inventory_quantity": "0",
+            "missing_quantity": "113.398092500",
+            "mode": "mixed",
+            "issues": [
+              "ingredient_not_mapped"
+            ],
+            "offers": [],
+            "catalogue_quote": null,
+            "confirmed_quote": null
+          },
+          {
+            "ingredient_id": "fresh_basil",
+            "retail_ingredient_id": null,
+            "unit": "ml",
+            "required_quantity": "29.5735295625",
+            "inventory_quantity": "0",
+            "missing_quantity": "29.5735295625",
+            "mode": "mixed",
+            "issues": [
+              "ingredient_not_mapped"
+            ],
+            "offers": [],
+            "catalogue_quote": null,
+            "confirmed_quote": null
+          },
+          {
+            "ingredient_id": "mozzarella",
+            "retail_ingredient_id": "mozzarella",
+            "unit": "g",
+            "required_quantity": "42.5242846875",
+            "inventory_quantity": "0",
+            "missing_quantity": "42.5242846875",
+            "mode": "live",
+            "issues": [],
+            "offers": [
+              {
+                "offer": {
+                  "allergens_status": "unknown",
+                  "allergens": null,
+                  "retailer": "vkusvill",
+                  "product_id": "97781",
+                  "ingredient_id": "mozzarella",
+                  "title": "Сыр \"Моцарелла Фиор Ди Латте\", 180 г",
+                  "brand": null,
+                  "package_quantity": "180.000",
+                  "package_unit": "g",
+                  "price": "156",
+                  "currency": "RUB",
+                  "availability": "unknown",
+                  "url": "https://vkusvill.ru/goods/syr-motsarella-fior-di-latte-97781/",
+                  "retrieved_at": "2026-12-04T14:58:17.271345Z",
+                  "ingredients": "АО \"УНАГРАНДЕ КОМПАНИ\":сыр (молоко пастеризованное, соль пищевая, термофильная бактериальная закваска, молокосвертывающий ферментный препарат микробного происхождения), заливка (вода питьевая, соль пищевая).;",
+                  "nutrition": {
+                    "protein_g": "15",
+                    "fat_g": "16.9",
+                    "carbohydrate_g": "3",
+                    "energy_kcal": "224.1"
+                  },
+                  "package_source": "title",
+                  "price_source": "price.current",
+                  "availability_scope": "unknown",
+                  "warnings": [
+                    "availability_not_confirmed_for_address",
+                    "allergens_not_verified"
+                  ]
+                },
+                "quote": {
+                  "product_id": "97781",
+                  "required_quantity": "42.5242846875",
+                  "package_count": 1,
+                  "purchased_quantity": "180.000",
+                  "surplus_quantity": "137.4757153125",
+                  "total": "156.00",
+                  "currency": "RUB"
+                },
+                "blockers": [
+                  "availability_unknown"
+                ]
+              },
+              {
+                "offer": {
+                  "allergens_status": "unknown",
+                  "allergens": null,
+                  "retailer": "vkusvill",
+                  "product_id": "16509",
+                  "ingredient_id": "mozzarella",
+                  "title": "Сыр \"Моцарелла для пиццы\" мягкий, 250 г",
+                  "brand": null,
+                  "package_quantity": "250.000",
+                  "package_unit": "g",
+                  "price": "310",
+                  "currency": "RUB",
+                  "availability": "unknown",
+                  "url": "https://vkusvill.ru/goods/syr-motsarella-dlya-pitstsy-myagkiy-16509/",
+                  "retrieved_at": "2026-12-04T14:58:17.271345Z",
+                  "ingredients": "ООО \"СЫРОВАРНЯ \"ВОЛЖАНКА\":молоко коровье пастеризованное, соль морская пищевая, закваска термофильных культур прямого внесения, молокосвертывающий фермент животного происхождения (сычужный фермент (химозин, пепсин)).; ЗАО \"МИКЕЛЬАНДЖЕЛО\":молоко пастеризованное, молокосвертывающий ферментный препарат микробного происхождения, соль пищевая, лиофилизированная закваска прямого внесения.;",
+                  "nutrition": null,
+                  "package_source": "title",
+                  "price_source": "price.current",
+                  "availability_scope": "unknown",
+                  "warnings": [
+                    "availability_not_confirmed_for_address",
+                    "allergens_not_verified"
+                  ]
+                },
+                "quote": {
+                  "product_id": "16509",
+                  "required_quantity": "42.5242846875",
+                  "package_count": 1,
+                  "purchased_quantity": "250.000",
+                  "surplus_quantity": "207.4757153125",
+                  "total": "310.00",
+                  "currency": "RUB"
+                },
+                "blockers": [
+                  "availability_unknown"
+                ]
+              }
+            ],
+            "catalogue_quote": {
+              "offer": {
+                "allergens_status": "unknown",
+                "allergens": null,
+                "retailer": "vkusvill",
+                "product_id": "97781",
+                "ingredient_id": "mozzarella",
+                "title": "Сыр \"Моцарелла Фиор Ди Латте\", 180 г",
+                "brand": null,
+                "package_quantity": "180.000",
+                "package_unit": "g",
+                "price": "156",
+                "currency": "RUB",
+                "availability": "unknown",
+                "url": "https://vkusvill.ru/goods/syr-motsarella-fior-di-latte-97781/",
+                "retrieved_at": "2026-12-04T14:58:17.271345Z",
+                "ingredients": "АО \"УНАГРАНДЕ КОМПАНИ\":сыр (молоко пастеризованное, соль пищевая, термофильная бактериальная закваска, молокосвертывающий ферментный препарат микробного происхождения), заливка (вода питьевая, соль пищевая).;",
+                "nutrition": {
+                  "protein_g": "15",
+                  "fat_g": "16.9",
+                  "carbohydrate_g": "3",
+                  "energy_kcal": "224.1"
+                },
+                "package_source": "title",
+                "price_source": "price.current",
+                "availability_scope": "unknown",
+                "warnings": [
+                  "availability_not_confirmed_for_address",
+                  "allergens_not_verified"
+                ]
+              },
+              "quote": {
+                "product_id": "97781",
+                "required_quantity": "42.5242846875",
+                "package_count": 1,
+                "purchased_quantity": "180.000",
+                "surplus_quantity": "137.4757153125",
+                "total": "156.00",
+                "currency": "RUB"
+              },
+              "blockers": [
+                "availability_unknown"
+              ]
+            },
+            "confirmed_quote": null
+          },
+          {
+            "ingredient_id": "olive_oil",
+            "retail_ingredient_id": "olive_oil",
+            "unit": "ml",
+            "required_quantity": "7.393382390625",
+            "inventory_quantity": "0",
+            "missing_quantity": "7.393382390625",
+            "mode": "live",
+            "issues": [
+              "no_matching_offer"
+            ],
+            "offers": [],
+            "catalogue_quote": null,
+            "confirmed_quote": null
+          },
+          {
+            "ingredient_id": "tomato",
+            "retail_ingredient_id": "tomato",
+            "unit": "pcs",
+            "required_quantity": "2",
+            "inventory_quantity": "0",
+            "missing_quantity": "2",
+            "mode": "mixed",
+            "issues": [
+              "unit_conversion_unverified"
+            ],
+            "offers": [],
+            "catalogue_quote": null,
+            "confirmed_quote": null
+          },
+          {
+            "ingredient_id": "water",
+            "retail_ingredient_id": null,
+            "unit": "ml",
+            "required_quantity": "1419.529419",
+            "inventory_quantity": "0",
+            "missing_quantity": "1419.529419",
+            "mode": "mixed",
+            "issues": [
+              "ingredient_not_mapped"
+            ],
+            "offers": [],
+            "catalogue_quote": null,
+            "confirmed_quote": null
+          }
+        ],
+        "catalogue_subtotal": "156.00",
+        "catalogue_total": null,
+        "confirmed_subtotal": "0",
+        "confirmed_total": null,
+        "note": "Каталожная оценка не подтверждает наличие, аллергенный состав или возможность покупки."
+      }
+    },
+    {
+      "recipe_id": "ml_skillet_mac_and_cheese",
+      "title": "Макароны с сыром в одной сковороде",
+      "people": 2,
+      "preview": {
+        "generated_at": "2026-12-04T14:58:18.290264Z",
+        "currency": "RUB",
+        "mode": "mixed",
+        "lines": [
+          {
+            "ingredient_id": "all_purpose_flour",
+            "retail_ingredient_id": null,
+            "unit": "ml",
+            "required_quantity": "14.78676478125",
+            "inventory_quantity": "0",
+            "missing_quantity": "14.78676478125",
+            "mode": "mixed",
+            "issues": [
+              "ingredient_not_mapped"
+            ],
+            "offers": [],
+            "catalogue_quote": null,
+            "confirmed_quote": null
+          },
+          {
+            "ingredient_id": "butter",
+            "retail_ingredient_id": "butter",
+            "unit": "ml",
+            "required_quantity": "2.464460796875",
+            "inventory_quantity": "0",
+            "missing_quantity": "2.464460796875",
+            "mode": "mixed",
+            "issues": [
+              "unit_conversion_unverified"
+            ],
+            "offers": [],
+            "catalogue_quote": null,
+            "confirmed_quote": null
+          },
+          {
+            "ingredient_id": "cheddar",
+            "retail_ingredient_id": "cheddar",
+            "unit": "g",
+            "required_quantity": "70.8738078125",
+            "inventory_quantity": "0",
+            "missing_quantity": "70.8738078125",
+            "mode": "live",
+            "issues": [],
+            "offers": [
+              {
+                "offer": {
+                  "allergens_status": "unknown",
+                  "allergens": null,
+                  "retailer": "vkusvill",
+                  "product_id": "88523",
+                  "ingredient_id": "cheddar",
+                  "title": "Сыр \"Чеддер\", 200 г",
+                  "brand": null,
+                  "package_quantity": "200.000",
+                  "package_unit": "g",
+                  "price": "318",
+                  "currency": "RUB",
+                  "availability": "unknown",
+                  "url": "https://vkusvill.ru/goods/syr-chedder-88523/",
+                  "retrieved_at": "2026-12-04T14:58:19.588223Z",
+                  "ingredients": "ООО \"ГРЭЙТ ФУДЗ ИНК.\":молоко нормализованное, соль пищевая, смешанные закваски мезофильных и термофильных молочнокислых микроорганизмов, молокосвертывающий ферментный препарат микробного происхождения.;",
+                  "nutrition": {
+                    "protein_g": "26.7",
+                    "fat_g": "25.2",
+                    "energy_kcal": "333.6"
+                  },
+                  "package_source": "title",
+                  "price_source": "price.current",
+                  "availability_scope": "unknown",
+                  "warnings": [
+                    "availability_not_confirmed_for_address",
+                    "allergens_not_verified"
+                  ]
+                },
+                "quote": {
+                  "product_id": "88523",
+                  "required_quantity": "70.8738078125",
+                  "package_count": 1,
+                  "purchased_quantity": "200.000",
+                  "surplus_quantity": "129.1261921875",
+                  "total": "318.00",
+                  "currency": "RUB"
+                },
+                "blockers": [
+                  "availability_unknown"
+                ]
+              },
+              {
+                "offer": {
+                  "allergens_status": "unknown",
+                  "allergens": null,
+                  "retailer": "vkusvill",
+                  "product_id": "118101",
+                  "ingredient_id": "cheddar",
+                  "title": "Сыр \"Чеддер красный\", 200 г",
+                  "brand": null,
+                  "package_quantity": "200.000",
+                  "package_unit": "g",
+                  "price": "318",
+                  "currency": "RUB",
+                  "availability": "unknown",
+                  "url": "https://vkusvill.ru/goods/syr-chedder-krasnyy-118101/",
+                  "retrieved_at": "2026-12-04T14:58:19.588223Z",
+                  "ingredients": "ООО \"МАКААС\":молоко нормализованное пастеризованное, закваска мезофильных и термофильных молочнокислых культур, молокосвертывающий ферментный препарат микробного происхождения, соль пищевая, уплотнитель - хлорид кальция, краситель - аннато.; ООО \"УВА-МОЛОКО\":молоко нормализованное пастеризованное, соль пищевая, уплотнитель - хлорид кальция, ферментный препарат животного происхождения - лизоцим (из белка куриных яиц), молокосвертывающий ферментный препарат микробного происхождения,  краситель - аннато, закваска мезофильных и термофильных молочнокислых микроорганизмов.;",
+                  "nutrition": {
+                    "carbohydrate_g": "1"
+                  },
+                  "package_source": "title",
+                  "price_source": "price.current",
+                  "availability_scope": "unknown",
+                  "warnings": [
+                    "availability_not_confirmed_for_address",
+                    "allergens_not_verified"
+                  ]
+                },
+                "quote": {
+                  "product_id": "118101",
+                  "required_quantity": "70.8738078125",
+                  "package_count": 1,
+                  "purchased_quantity": "200.000",
+                  "surplus_quantity": "129.1261921875",
+                  "total": "318.00",
+                  "currency": "RUB"
+                },
+                "blockers": [
+                  "availability_unknown"
+                ]
+              },
+              {
+                "offer": {
+                  "allergens_status": "unknown",
+                  "allergens": null,
+                  "retailer": "vkusvill",
+                  "product_id": "44283",
+                  "ingredient_id": "cheddar",
+                  "title": "Сыр \"Чеддер\" чизбокс, 240г",
+                  "brand": null,
+                  "package_quantity": "240.000",
+                  "package_unit": "g",
+                  "price": "380",
+                  "currency": "RUB",
+                  "availability": "unknown",
+                  "url": "https://vkusvill.ru/goods/syr-chedder-chizboks-44283/",
+                  "retrieved_at": "2026-12-04T14:58:19.588223Z",
+                  "ingredients": "Сыродельный комбинат Ленинградский ЗАО:Молоко нормализованное пастеризованное, соль пищевая, уплотнитель-хлорид кальция, молочнокислые мезофильные и термофильные культуры, молокосвёртывающий ферментный препарат микробного происхождения;",
+                  "nutrition": {
+                    "protein_g": "23.5",
+                    "fat_g": "30.5",
+                    "energy_kcal": "368.5"
+                  },
+                  "package_source": "title",
+                  "price_source": "price.current",
+                  "availability_scope": "unknown",
+                  "warnings": [
+                    "availability_not_confirmed_for_address",
+                    "allergens_not_verified"
+                  ]
+                },
+                "quote": {
+                  "product_id": "44283",
+                  "required_quantity": "70.8738078125",
+                  "package_count": 1,
+                  "purchased_quantity": "240.000",
+                  "surplus_quantity": "169.1261921875",
+                  "total": "380.00",
+                  "currency": "RUB"
+                },
+                "blockers": [
+                  "availability_unknown"
+                ]
+              }
+            ],
+            "catalogue_quote": {
+              "offer": {
+                "allergens_status": "unknown",
+                "allergens": null,
+                "retailer": "vkusvill",
+                "product_id": "118101",
+                "ingredient_id": "cheddar",
+                "title": "Сыр \"Чеддер красный\", 200 г",
+                "brand": null,
+                "package_quantity": "200.000",
+                "package_unit": "g",
+                "price": "318",
+                "currency": "RUB",
+                "availability": "unknown",
+                "url": "https://vkusvill.ru/goods/syr-chedder-krasnyy-118101/",
+                "retrieved_at": "2026-12-04T14:58:19.588223Z",
+                "ingredients": "ООО \"МАКААС\":молоко нормализованное пастеризованное, закваска мезофильных и термофильных молочнокислых культур, молокосвертывающий ферментный препарат микробного происхождения, соль пищевая, уплотнитель - хлорид кальция, краситель - аннато.; ООО \"УВА-МОЛОКО\":молоко нормализованное пастеризованное, соль пищевая, уплотнитель - хлорид кальция, ферментный препарат животного происхождения - лизоцим (из белка куриных яиц), молокосвертывающий ферментный препарат микробного происхождения,  краситель - аннато, закваска мезофильных и термофильных молочнокислых микроорганизмов.;",
+                "nutrition": {
+                  "carbohydrate_g": "1"
+                },
+                "package_source": "title",
+                "price_source": "price.current",
+                "availability_scope": "unknown",
+                "warnings": [
+                  "availability_not_confirmed_for_address",
+                  "allergens_not_verified"
+                ]
+              },
+              "quote": {
+                "product_id": "118101",
+                "required_quantity": "70.8738078125",
+                "package_count": 1,
+                "purchased_quantity": "200.000",
+                "surplus_quantity": "129.1261921875",
+                "total": "318.00",
+                "currency": "RUB"
+              },
+              "blockers": [
+                "availability_unknown"
+              ]
+            },
+            "confirmed_quote": null
+          },
+          {
+            "ingredient_id": "dry_macaroni",
+            "retail_ingredient_id": null,
+            "unit": "ml",
+            "required_quantity": "177.441177375",
+            "inventory_quantity": "0",
+            "missing_quantity": "177.441177375",
+            "mode": "mixed",
+            "issues": [
+              "ingredient_not_mapped"
+            ],
+            "offers": [],
+            "catalogue_quote": null,
+            "confirmed_quote": null
+          },
+          {
+            "ingredient_id": "milk",
+            "retail_ingredient_id": "milk",
+            "unit": "ml",
+            "required_quantity": "147.8676478125",
+            "inventory_quantity": "0",
+            "missing_quantity": "147.8676478125",
+            "mode": "live",
+            "issues": [],
+            "offers": [
+              {
+                "offer": {
+                  "allergens_status": "unknown",
+                  "allergens": null,
+                  "retailer": "vkusvill",
+                  "product_id": "173",
+                  "ingredient_id": "milk",
+                  "title": "Молоко 3,2%, 1 л",
+                  "brand": null,
+                  "package_quantity": "1000.000",
+                  "package_unit": "ml",
+                  "price": "94",
+                  "currency": "RUB",
+                  "availability": "unknown",
+                  "url": "https://vkusvill.ru/goods/moloko-3-173/",
+                  "retrieved_at": "2026-12-04T14:58:10.373168Z",
+                  "ingredients": "ООО \"ЛЕБЕДЯНЬМОЛОКО\":молоко цельное, молоко обезжиренное; ООО \"КОСМОЛ\":молоко цельное, молоко обезжиренное.; ООО \"МИЛКЭКСПРЕСС\":Молоко цельное, молоко обезжиренное; ООО  \"МОЛОЧНЫЙ ЗАВОД \"ПРИВОЛЖСКИЙ\":молоко цельное, молоко обезжиренное;",
+                  "nutrition": {
+                    "protein_g": "3",
+                    "fat_g": "3.2",
+                    "carbohydrate_g": "4.7"
+                  },
+                  "package_source": "title",
+                  "price_source": "price.current",
+                  "availability_scope": "unknown",
+                  "warnings": [
+                    "availability_not_confirmed_for_address",
+                    "allergens_not_verified"
+                  ]
+                },
+                "quote": {
+                  "product_id": "173",
+                  "required_quantity": "147.8676478125",
+                  "package_count": 1,
+                  "purchased_quantity": "1000.000",
+                  "surplus_quantity": "852.1323521875",
+                  "total": "94.00",
+                  "currency": "RUB"
+                },
+                "blockers": [
+                  "availability_unknown"
+                ]
+              },
+              {
+                "offer": {
+                  "allergens_status": "unknown",
+                  "allergens": null,
+                  "retailer": "vkusvill",
+                  "product_id": "36296",
+                  "ingredient_id": "milk",
+                  "title": "Молоко 2,5% в бутылке, 900 мл",
+                  "brand": null,
+                  "package_quantity": "900.000",
+                  "package_unit": "ml",
+                  "price": "100",
+                  "currency": "RUB",
+                  "availability": "unknown",
+                  "url": "https://vkusvill.ru/goods/moloko-2-36296/",
+                  "retrieved_at": "2026-12-04T14:58:10.373168Z",
+                  "ingredients": "ООО \"КОСМОЛ\":молоко цельное, молоко обезжиренное.; ООО \"КУРСКОЕ МОЛОКО\":Молоко цельное, молоко обезжиренное; АО \"ЗМК\":молоко нормализованное ; ООО \"ЛЕБЕДЯНЬМОЛОКО\":молоко цельное, молоко обезжиренное.;",
+                  "nutrition": {
+                    "protein_g": "3",
+                    "fat_g": "2.5",
+                    "carbohydrate_g": "4.7",
+                    "energy_kcal": "53.3"
+                  },
+                  "package_source": "title",
+                  "price_source": "price.current",
+                  "availability_scope": "unknown",
+                  "warnings": [
+                    "availability_not_confirmed_for_address",
+                    "allergens_not_verified"
+                  ]
+                },
+                "quote": {
+                  "product_id": "36296",
+                  "required_quantity": "147.8676478125",
+                  "package_count": 1,
+                  "purchased_quantity": "900.000",
+                  "surplus_quantity": "752.1323521875",
+                  "total": "100.00",
+                  "currency": "RUB"
+                },
+                "blockers": [
+                  "availability_unknown"
+                ]
+              },
+              {
+                "offer": {
+                  "allergens_status": "unknown",
+                  "allergens": null,
+                  "retailer": "vkusvill",
+                  "product_id": "17736",
+                  "ingredient_id": "milk",
+                  "title": "Молоко цельное в бутылке, 900 мл",
+                  "brand": null,
+                  "package_quantity": "900.000",
+                  "package_unit": "ml",
+                  "price": "107",
+                  "currency": "RUB",
+                  "availability": "unknown",
+                  "url": "https://vkusvill.ru/goods/moloko-tselnoe-v-butylke-17736/",
+                  "retrieved_at": "2026-12-04T14:58:10.373168Z",
+                  "ingredients": "ООО \"ЛЕБЕДЯНЬМОЛОКО\":молоко коровье; Гелиос ЗАО:молоко цельное.; Молочный комбинат Пензенский ОАО:молоко цельное.; ООО \"КОСМОЛ\":молоко цельное.; ООО  \"МОЛОЧНЫЙ ЗАВОД \"ПРИВОЛЖСКИЙ\":Молоко цельное;",
+                  "nutrition": {
+                    "carbohydrate_g": "4.7"
+                  },
+                  "package_source": "title",
+                  "price_source": "price.current",
+                  "availability_scope": "unknown",
+                  "warnings": [
+                    "availability_not_confirmed_for_address",
+                    "allergens_not_verified"
+                  ]
+                },
+                "quote": {
+                  "product_id": "17736",
+                  "required_quantity": "147.8676478125",
+                  "package_count": 1,
+                  "purchased_quantity": "900.000",
+                  "surplus_quantity": "752.1323521875",
+                  "total": "107.00",
+                  "currency": "RUB"
+                },
+                "blockers": [
+                  "availability_unknown"
+                ]
+              }
+            ],
+            "catalogue_quote": {
+              "offer": {
+                "allergens_status": "unknown",
+                "allergens": null,
+                "retailer": "vkusvill",
+                "product_id": "173",
+                "ingredient_id": "milk",
+                "title": "Молоко 3,2%, 1 л",
+                "brand": null,
+                "package_quantity": "1000.000",
+                "package_unit": "ml",
+                "price": "94",
+                "currency": "RUB",
+                "availability": "unknown",
+                "url": "https://vkusvill.ru/goods/moloko-3-173/",
+                "retrieved_at": "2026-12-04T14:58:10.373168Z",
+                "ingredients": "ООО \"ЛЕБЕДЯНЬМОЛОКО\":молоко цельное, молоко обезжиренное; ООО \"КОСМОЛ\":молоко цельное, молоко обезжиренное.; ООО \"МИЛКЭКСПРЕСС\":Молоко цельное, молоко обезжиренное; ООО  \"МОЛОЧНЫЙ ЗАВОД \"ПРИВОЛЖСКИЙ\":молоко цельное, молоко обезжиренное;",
+                "nutrition": {
+                  "protein_g": "3",
+                  "fat_g": "3.2",
+                  "carbohydrate_g": "4.7"
+                },
+                "package_source": "title",
+                "price_source": "price.current",
+                "availability_scope": "unknown",
+                "warnings": [
+                  "availability_not_confirmed_for_address",
+                  "allergens_not_verified"
+                ]
+              },
+              "quote": {
+                "product_id": "173",
+                "required_quantity": "147.8676478125",
+                "package_count": 1,
+                "purchased_quantity": "1000.000",
+                "surplus_quantity": "852.1323521875",
+                "total": "94.00",
+                "currency": "RUB"
+              },
+              "blockers": [
+                "availability_unknown"
+              ]
+            },
+            "confirmed_quote": null
+          },
+          {
+            "ingredient_id": "mustard_powder",
+            "retail_ingredient_id": null,
+            "unit": "ml",
+            "required_quantity": "0.61611519921875",
+            "inventory_quantity": "0",
+            "missing_quantity": "0.61611519921875",
+            "mode": "mixed",
+            "issues": [
+              "ingredient_not_mapped"
+            ],
+            "offers": [],
+            "catalogue_quote": null,
+            "confirmed_quote": null
+          },
+          {
+            "ingredient_id": "salt",
+            "retail_ingredient_id": null,
+            "unit": "ml",
+            "required_quantity": "0.61611519921875",
+            "inventory_quantity": "0",
+            "missing_quantity": "0.61611519921875",
+            "mode": "mixed",
+            "issues": [
+              "ingredient_not_mapped"
+            ],
+            "offers": [],
+            "catalogue_quote": null,
+            "confirmed_quote": null
+          },
+          {
+            "ingredient_id": "water",
+            "retail_ingredient_id": null,
+            "unit": "ml",
+            "required_quantity": "236.5882365",
+            "inventory_quantity": "0",
+            "missing_quantity": "236.5882365",
+            "mode": "mixed",
+            "issues": [
+              "ingredient_not_mapped"
+            ],
+            "offers": [],
+            "catalogue_quote": null,
+            "confirmed_quote": null
+          }
+        ],
+        "catalogue_subtotal": "412.00",
+        "catalogue_total": null,
+        "confirmed_subtotal": "0",
+        "confirmed_total": null,
+        "note": "Каталожная оценка не подтверждает наличие, аллергенный состав или возможность покупки."
+      }
+    },
+    {
+      "recipe_id": "ml_tofu_scramble",
+      "title": "Скрамбл из тофу со шпинатом и сыром",
+      "people": 2,
+      "preview": {
+        "generated_at": "2026-12-04T14:58:19.591372Z",
+        "currency": "RUB",
+        "mode": "mixed",
+        "lines": [
+          {
+            "ingredient_id": "bell_pepper",
+            "retail_ingredient_id": null,
+            "unit": "ml",
+            "required_quantity": "94.6352946",
+            "inventory_quantity": "0",
+            "missing_quantity": "94.6352946",
+            "mode": "mixed",
+            "issues": [
+              "ingredient_not_mapped"
+            ],
+            "offers": [],
+            "catalogue_quote": null,
+            "confirmed_quote": null
+          },
+          {
+            "ingredient_id": "black_pepper",
+            "retail_ingredient_id": null,
+            "unit": "ml",
+            "required_quantity": "0.985784318750",
+            "inventory_quantity": "0",
+            "missing_quantity": "0.985784318750",
+            "mode": "mixed",
+            "issues": [
+              "ingredient_not_mapped"
+            ],
+            "offers": [],
+            "catalogue_quote": null,
+            "confirmed_quote": null
+          },
+          {
+            "ingredient_id": "cheddar",
+            "retail_ingredient_id": "cheddar",
+            "unit": "g",
+            "required_quantity": "11.339809250",
+            "inventory_quantity": "0",
+            "missing_quantity": "11.339809250",
+            "mode": "live",
+            "issues": [],
+            "offers": [
+              {
+                "offer": {
+                  "allergens_status": "unknown",
+                  "allergens": null,
+                  "retailer": "vkusvill",
+                  "product_id": "88523",
+                  "ingredient_id": "cheddar",
+                  "title": "Сыр \"Чеддер\", 200 г",
+                  "brand": null,
+                  "package_quantity": "200.000",
+                  "package_unit": "g",
+                  "price": "318",
+                  "currency": "RUB",
+                  "availability": "unknown",
+                  "url": "https://vkusvill.ru/goods/syr-chedder-88523/",
+                  "retrieved_at": "2026-12-04T14:58:19.588223Z",
+                  "ingredients": "ООО \"ГРЭЙТ ФУДЗ ИНК.\":молоко нормализованное, соль пищевая, смешанные закваски мезофильных и термофильных молочнокислых микроорганизмов, молокосвертывающий ферментный препарат микробного происхождения.;",
+                  "nutrition": {
+                    "protein_g": "26.7",
+                    "fat_g": "25.2",
+                    "energy_kcal": "333.6"
+                  },
+                  "package_source": "title",
+                  "price_source": "price.current",
+                  "availability_scope": "unknown",
+                  "warnings": [
+                    "availability_not_confirmed_for_address",
+                    "allergens_not_verified"
+                  ]
+                },
+                "quote": {
+                  "product_id": "88523",
+                  "required_quantity": "11.339809250",
+                  "package_count": 1,
+                  "purchased_quantity": "200.000",
+                  "surplus_quantity": "188.660190750",
+                  "total": "318.00",
+                  "currency": "RUB"
+                },
+                "blockers": [
+                  "availability_unknown"
+                ]
+              },
+              {
+                "offer": {
+                  "allergens_status": "unknown",
+                  "allergens": null,
+                  "retailer": "vkusvill",
+                  "product_id": "118101",
+                  "ingredient_id": "cheddar",
+                  "title": "Сыр \"Чеддер красный\", 200 г",
+                  "brand": null,
+                  "package_quantity": "200.000",
+                  "package_unit": "g",
+                  "price": "318",
+                  "currency": "RUB",
+                  "availability": "unknown",
+                  "url": "https://vkusvill.ru/goods/syr-chedder-krasnyy-118101/",
+                  "retrieved_at": "2026-12-04T14:58:19.588223Z",
+                  "ingredients": "ООО \"МАКААС\":молоко нормализованное пастеризованное, закваска мезофильных и термофильных молочнокислых культур, молокосвертывающий ферментный препарат микробного происхождения, соль пищевая, уплотнитель - хлорид кальция, краситель - аннато.; ООО \"УВА-МОЛОКО\":молоко нормализованное пастеризованное, соль пищевая, уплотнитель - хлорид кальция, ферментный препарат животного происхождения - лизоцим (из белка куриных яиц), молокосвертывающий ферментный препарат микробного происхождения,  краситель - аннато, закваска мезофильных и термофильных молочнокислых микроорганизмов.;",
+                  "nutrition": {
+                    "carbohydrate_g": "1"
+                  },
+                  "package_source": "title",
+                  "price_source": "price.current",
+                  "availability_scope": "unknown",
+                  "warnings": [
+                    "availability_not_confirmed_for_address",
+                    "allergens_not_verified"
+                  ]
+                },
+                "quote": {
+                  "product_id": "118101",
+                  "required_quantity": "11.339809250",
+                  "package_count": 1,
+                  "purchased_quantity": "200.000",
+                  "surplus_quantity": "188.660190750",
+                  "total": "318.00",
+                  "currency": "RUB"
+                },
+                "blockers": [
+                  "availability_unknown"
+                ]
+              },
+              {
+                "offer": {
+                  "allergens_status": "unknown",
+                  "allergens": null,
+                  "retailer": "vkusvill",
+                  "product_id": "44283",
+                  "ingredient_id": "cheddar",
+                  "title": "Сыр \"Чеддер\" чизбокс, 240г",
+                  "brand": null,
+                  "package_quantity": "240.000",
+                  "package_unit": "g",
+                  "price": "380",
+                  "currency": "RUB",
+                  "availability": "unknown",
+                  "url": "https://vkusvill.ru/goods/syr-chedder-chizboks-44283/",
+                  "retrieved_at": "2026-12-04T14:58:19.588223Z",
+                  "ingredients": "Сыродельный комбинат Ленинградский ЗАО:Молоко нормализованное пастеризованное, соль пищевая, уплотнитель-хлорид кальция, молочнокислые мезофильные и термофильные культуры, молокосвёртывающий ферментный препарат микробного происхождения;",
+                  "nutrition": {
+                    "protein_g": "23.5",
+                    "fat_g": "30.5",
+                    "energy_kcal": "368.5"
+                  },
+                  "package_source": "title",
+                  "price_source": "price.current",
+                  "availability_scope": "unknown",
+                  "warnings": [
+                    "availability_not_confirmed_for_address",
+                    "allergens_not_verified"
+                  ]
+                },
+                "quote": {
+                  "product_id": "44283",
+                  "required_quantity": "11.339809250",
+                  "package_count": 1,
+                  "purchased_quantity": "240.000",
+                  "surplus_quantity": "228.660190750",
+                  "total": "380.00",
+                  "currency": "RUB"
+                },
+                "blockers": [
+                  "availability_unknown"
+                ]
+              }
+            ],
+            "catalogue_quote": {
+              "offer": {
+                "allergens_status": "unknown",
+                "allergens": null,
+                "retailer": "vkusvill",
+                "product_id": "118101",
+                "ingredient_id": "cheddar",
+                "title": "Сыр \"Чеддер красный\", 200 г",
+                "brand": null,
+                "package_quantity": "200.000",
+                "package_unit": "g",
+                "price": "318",
+                "currency": "RUB",
+                "availability": "unknown",
+                "url": "https://vkusvill.ru/goods/syr-chedder-krasnyy-118101/",
+                "retrieved_at": "2026-12-04T14:58:19.588223Z",
+                "ingredients": "ООО \"МАКААС\":молоко нормализованное пастеризованное, закваска мезофильных и термофильных молочнокислых культур, молокосвертывающий ферментный препарат микробного происхождения, соль пищевая, уплотнитель - хлорид кальция, краситель - аннато.; ООО \"УВА-МОЛОКО\":молоко нормализованное пастеризованное, соль пищевая, уплотнитель - хлорид кальция, ферментный препарат животного происхождения - лизоцим (из белка куриных яиц), молокосвертывающий ферментный препарат микробного происхождения,  краситель - аннато, закваска мезофильных и термофильных молочнокислых микроорганизмов.;",
+                "nutrition": {
+                  "carbohydrate_g": "1"
+                },
+                "package_source": "title",
+                "price_source": "price.current",
+                "availability_scope": "unknown",
+                "warnings": [
+                  "availability_not_confirmed_for_address",
+                  "allergens_not_verified"
+                ]
+              },
+              "quote": {
+                "product_id": "118101",
+                "required_quantity": "11.339809250",
+                "package_count": 1,
+                "purchased_quantity": "200.000",
+                "surplus_quantity": "188.660190750",
+                "total": "318.00",
+                "currency": "RUB"
+              },
+              "blockers": [
+                "availability_unknown"
+              ]
+            },
+            "confirmed_quote": null
+          },
+          {
+            "ingredient_id": "firm_tofu",
+            "retail_ingredient_id": "firm_tofu",
+            "unit": "g",
+            "required_quantity": "158.757329500",
+            "inventory_quantity": "0",
+            "missing_quantity": "158.757329500",
+            "mode": "live",
+            "issues": [
+              "no_matching_offer"
+            ],
+            "offers": [],
+            "catalogue_quote": null,
+            "confirmed_quote": null
+          },
+          {
+            "ingredient_id": "frozen_spinach",
+            "retail_ingredient_id": null,
+            "unit": "g",
+            "required_quantity": "113.398092500",
+            "inventory_quantity": "0",
+            "missing_quantity": "113.398092500",
+            "mode": "mixed",
+            "issues": [
+              "ingredient_not_mapped"
+            ],
+            "offers": [],
+            "catalogue_quote": null,
+            "confirmed_quote": null
+          },
+          {
+            "ingredient_id": "garlic_powder",
+            "retail_ingredient_id": null,
+            "unit": "ml",
+            "required_quantity": "1.97156863750",
+            "inventory_quantity": "0",
+            "missing_quantity": "1.97156863750",
+            "mode": "mixed",
+            "issues": [
+              "ingredient_not_mapped"
+            ],
+            "offers": [],
+            "catalogue_quote": null,
+            "confirmed_quote": null
+          },
+          {
+            "ingredient_id": "onion",
+            "retail_ingredient_id": null,
+            "unit": "ml",
+            "required_quantity": "94.6352946",
+            "inventory_quantity": "0",
+            "missing_quantity": "94.6352946",
+            "mode": "mixed",
+            "issues": [
+              "ingredient_not_mapped"
+            ],
+            "offers": [],
+            "catalogue_quote": null,
+            "confirmed_quote": null
+          },
+          {
+            "ingredient_id": "salt",
+            "retail_ingredient_id": null,
+            "unit": "ml",
+            "required_quantity": "0.985784318750",
+            "inventory_quantity": "0",
+            "missing_quantity": "0.985784318750",
+            "mode": "mixed",
+            "issues": [
+              "ingredient_not_mapped"
+            ],
+            "offers": [],
+            "catalogue_quote": null,
+            "confirmed_quote": null
+          },
+          {
+            "ingredient_id": "vegetable_oil",
+            "retail_ingredient_id": "vegetable_oil",
+            "unit": "ml",
+            "required_quantity": "1.97156863750",
+            "inventory_quantity": "0",
+            "missing_quantity": "1.97156863750",
+            "mode": "live",
+            "issues": [],
+            "offers": [
+              {
+                "offer": {
+                  "allergens_status": "unknown",
+                  "allergens": null,
+                  "retailer": "vkusvill",
+                  "product_id": "827",
+                  "ingredient_id": "vegetable_oil",
+                  "title": "Масло подсолнечное нераф-е, 1 л",
+                  "brand": null,
+                  "package_quantity": "1000.000",
+                  "package_unit": "ml",
+                  "price": "215",
+                  "currency": "RUB",
+                  "availability": "unknown",
+                  "url": "https://vkusvill.ru/goods/maslo-podsolnechnoe-neraf-e-827/",
+                  "retrieved_at": "2026-12-04T14:58:16.339639Z",
+                  "ingredients": "ООО \"ОБЪЕДИНЕНИЕ \"СОЮЗПИЩЕПРОМ\":масло подсолнечное нерафинированное;",
+                  "nutrition": {
+                    "protein_g": "0",
+                    "fat_g": "99.9",
+                    "carbohydrate_g": "0",
+                    "energy_kcal": "899.1"
+                  },
+                  "package_source": "title",
+                  "price_source": "price.current",
+                  "availability_scope": "unknown",
+                  "warnings": [
+                    "availability_not_confirmed_for_address",
+                    "allergens_not_verified"
+                  ]
+                },
+                "quote": {
+                  "product_id": "827",
+                  "required_quantity": "1.97156863750",
+                  "package_count": 1,
+                  "purchased_quantity": "1000.000",
+                  "surplus_quantity": "998.02843136250",
+                  "total": "215.00",
+                  "currency": "RUB"
+                },
+                "blockers": [
+                  "availability_unknown"
+                ]
+              }
+            ],
+            "catalogue_quote": {
+              "offer": {
+                "allergens_status": "unknown",
+                "allergens": null,
+                "retailer": "vkusvill",
+                "product_id": "827",
+                "ingredient_id": "vegetable_oil",
+                "title": "Масло подсолнечное нераф-е, 1 л",
+                "brand": null,
+                "package_quantity": "1000.000",
+                "package_unit": "ml",
+                "price": "215",
+                "currency": "RUB",
+                "availability": "unknown",
+                "url": "https://vkusvill.ru/goods/maslo-podsolnechnoe-neraf-e-827/",
+                "retrieved_at": "2026-12-04T14:58:16.339639Z",
+                "ingredients": "ООО \"ОБЪЕДИНЕНИЕ \"СОЮЗПИЩЕПРОМ\":масло подсолнечное нерафинированное;",
+                "nutrition": {
+                  "protein_g": "0",
+                  "fat_g": "99.9",
+                  "carbohydrate_g": "0",
+                  "energy_kcal": "899.1"
+                },
+                "package_source": "title",
+                "price_source": "price.current",
+                "availability_scope": "unknown",
+                "warnings": [
+                  "availability_not_confirmed_for_address",
+                  "allergens_not_verified"
+                ]
+              },
+              "quote": {
+                "product_id": "827",
+                "required_quantity": "1.97156863750",
+                "package_count": 1,
+                "purchased_quantity": "1000.000",
+                "surplus_quantity": "998.02843136250",
+                "total": "215.00",
+                "currency": "RUB"
+              },
+              "blockers": [
+                "availability_unknown"
+              ]
+            },
+            "confirmed_quote": null
+          }
+        ],
+        "catalogue_subtotal": "533.00",
+        "catalogue_total": null,
+        "confirmed_subtotal": "0",
+        "confirmed_total": null,
+        "note": "Каталожная оценка не подтверждает наличие, аллергенный состав или возможность покупки."
+      }
+    },
+    {
+      "recipe_id": "ml_zucchini_pizza_boats",
+      "title": "Лодочки из кабачков с сыром",
+      "people": 2,
+      "preview": {
+        "generated_at": "2026-12-04T14:58:20.649276Z",
+        "currency": "RUB",
+        "mode": "mixed",
+        "lines": [
+          {
+            "ingredient_id": "mozzarella",
+            "retail_ingredient_id": "mozzarella",
+            "unit": "ml",
+            "required_quantity": "39.43137275",
+            "inventory_quantity": "0",
+            "missing_quantity": "39.43137275",
+            "mode": "mixed",
+            "issues": [
+              "unit_conversion_unverified"
+            ],
+            "offers": [],
+            "catalogue_quote": null,
+            "confirmed_quote": null
+          },
+          {
+            "ingredient_id": "parmesan",
+            "retail_ingredient_id": "parmesan",
+            "unit": "ml",
+            "required_quantity": "9.85784318750",
+            "inventory_quantity": "0",
+            "missing_quantity": "9.85784318750",
+            "mode": "mixed",
+            "issues": [
+              "unit_conversion_unverified"
+            ],
+            "offers": [],
+            "catalogue_quote": null,
+            "confirmed_quote": null
+          },
+          {
+            "ingredient_id": "tomato_pasta_sauce",
+            "retail_ingredient_id": null,
+            "unit": "ml",
+            "required_quantity": "39.43137275",
+            "inventory_quantity": "0",
+            "missing_quantity": "39.43137275",
+            "mode": "mixed",
+            "issues": [
+              "ingredient_not_mapped"
+            ],
+            "offers": [],
+            "catalogue_quote": null,
+            "confirmed_quote": null
+          },
+          {
+            "ingredient_id": "zucchini",
+            "retail_ingredient_id": null,
+            "unit": "pcs",
+            "required_quantity": "0.6666666666666666666666666667",
+            "inventory_quantity": "0",
+            "missing_quantity": "0.6666666666666666666666666667",
+            "mode": "mixed",
+            "issues": [
+              "ingredient_not_mapped"
+            ],
+            "offers": [],
+            "catalogue_quote": null,
+            "confirmed_quote": null
+          }
+        ],
+        "catalogue_subtotal": "0",
+        "catalogue_total": null,
+        "confirmed_subtotal": "0",
+        "confirmed_total": null,
+        "note": "Каталожная оценка не подтверждает наличие, аллергенный состав или возможность покупки."
+      }
+    }
+  ],
+  "physical_cooking_validation": "not_performed",
+  "note": "Prices from a saved response retain its original timestamp; no order or payment.",
+  "mcp_request_count": 13,
+  "live_search_responses": 11,
+  "fallback_ingredients": []
+}
