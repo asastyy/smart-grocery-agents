@@ -1,0 +1,28 @@
+{
+  "generated_at": "2026-12-04T15:32:42.944404+00:00",
+  "mode": "saved_public_catalogue_replay",
+  "mcp_request_count": 0,
+  "successful_tool_responses": 0,
+  "issue_counts": {
+    "match_rejected": 297,
+    "package_quantity_unverified": 10,
+    "variable_weight_price_not_package": 13,
+    "match_review": 14,
+    "produce_package_weight_unverified": 2
+  },
+  "identity_rules": 42,
+  "normalized_offers": 75,
+  "unique_skus": 75,
+  "ingredient_ids_with_offers": 25,
+  "composition_available": 74,
+  "allergen_label_text_available": 10,
+  "confirmed_availability": 0,
+  "confirmed_allergen_metadata": 0,
+  "matrix_summary": {
+    "unit_conversion_unverified": 36,
+    "same_dimension": 17,
+    "ingredient_not_mapped": 11
+  },
+  "recorded_tool_responses": 52,
+  "physical_cooking": "not_performed"
+}

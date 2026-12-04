@@ -1,0 +1,36 @@
+[
+  {
+    "recipe_id": "ml_baked_berry_oatmeal",
+    "title": "Запеченная овсянка с ягодами",
+    "source": "https://medlineplus.gov/recipes/baked-berry-oatmeal/",
+    "source_sha256": "913892e2a10cdf659c41ad76af46b9fcc1ffb48247a5526aae8106852fd3c76e",
+    "status": "not_performed",
+    "cooked_at": null,
+    "people": null,
+    "actual_portions": null,
+    "actual_prep_minutes": null,
+    "actual_cook_minutes": null,
+    "actual_wait_minutes": null,
+    "all_required_ingredients_checked": false,
+    "measurements": [],
+    "result_notes": null,
+    "instructions": "Заполнить только после приготовления. Измерения сохранить через интерфейс в отдельный JSON. Не отмечать аллергенную безопасность автоматически."
+  },
+  {
+    "recipe_id": "ml_one_pan_spaghetti",
+    "title": "Спагетти с мясным соусом в одной сковороде",
+    "source": "https://medlineplus.gov/recipes/one-pan-spaghetti/",
+    "source_sha256": "a0ee6281cc39567d738bbe07e093636ce696f34d04b7df912338480e314da855",
+    "status": "not_performed",
+    "cooked_at": null,
+    "people": null,
+    "actual_portions": null,
+    "actual_prep_minutes": null,
+    "actual_cook_minutes": null,
+    "actual_wait_minutes": null,
+    "all_required_ingredients_checked": false,
+    "measurements": [],
+    "result_notes": null,
+    "instructions": "Заполнить только после приготовления. Измерения сохранить через интерфейс в отдельный JSON. Не отмечать аллергенную безопасность автоматически."
+  }
+]

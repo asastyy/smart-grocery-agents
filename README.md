@@ -183,7 +183,7 @@ python scripts/check_data.py
 MOCK_LLM=true python scripts/run_foodcom.py
 ```
 
-Последняя проверка общей сборки: **334 теста локально и в контейнере**, запуск Docker, реальный цикл Gemini и контроль границ данных. [Протокол общей версии →](docs/UNIFIED_VERSION.md)
+Последняя проверка общей сборки: **371 теста локально и в контейнере**, запуск Docker, реальный цикл Gemini и контроль границ данных. [Протокол общей версии →](docs/UNIFIED_VERSION.md)
 
 Шаблон автоматических проверок: [`docs/github-tests.yml`](docs/github-tests.yml).
 GitHub Actions пока не включен: для публикации workflow нужно соответствующее
@@ -200,3 +200,5 @@ GitHub Actions пока не включен: для публикации workflo
 | [Проверка требований](docs/COURSE_REQUIREMENTS_AUDIT.md) | Соответствие реализации критериям проекта |
 | [Протокол проверки](docs/ROLE_4_VALIDATION.md) | Тесты, контейнеры и сетевой режим |
 
+
+Подробности о покрытии ценами, взвешивании и составе: [обработка ограничений](docs/RETAIL_LIMITATIONS.md).

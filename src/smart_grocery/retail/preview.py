@@ -6,6 +6,7 @@ from pydantic import Field
 
 from smart_grocery.retail.matching import SPECS, resolve_ingredient
 from smart_grocery.retail.models import PackageQuote, RetailOffer
+from smart_grocery.retail.measurements import KitchenMeasurement
 from smart_grocery.retail.purchasing import eligibility_reasons, quote_packages
 from smart_grocery.schemas.foodcom import IngredientBalance, Model
 from smart_grocery.schemas.integration import ProductOffer
@@ -21,6 +22,9 @@ class OfferQuote(Model):
 class PreviewLine(Model):
     ingredient_id: str
     retail_ingredient_id: str | None = None
+    retail_unit: str | None = None
+    retail_missing_quantity: Decimal | None = None
+    measurement: KitchenMeasurement | None = None
     unit: str
     required_quantity: Decimal
     inventory_quantity: Decimal
@@ -44,12 +48,21 @@ class PurchasePreview(Model):
     note: str = "Каталожная оценка не подтверждает наличие, аллергенный состав или возможность покупки."
 
 
-def build_purchase_preview(balances, provider, *, currency="RUB", allergies=(), mode="snapshot", now=None):
+def build_purchase_preview(balances, provider, *, currency="RUB", allergies=(), mode="snapshot", now=None, recipe_id=None, measurements=()):
     """Call once per supported identity; unknown units/food states never trigger search."""
     current = now or datetime.now(timezone.utc)
     lines = []
     cache = {}
     seen = set()
+    measures = {}
+    for raw in measurements:
+        measured = KitchenMeasurement.model_validate(raw)
+        if not recipe_id or measured.recipe_id != recipe_id:
+            raise ValueError("Measurement belongs to a different recipe")
+        key = (measured.ingredient_id, measured.source_unit)
+        if key in measures:
+            raise ValueError("Duplicate kitchen measurement")
+        measures[key] = measured
     for raw in balances:
         balance = IngredientBalance.model_validate(raw)
         key = (balance.ingredient_id, balance.unit)
@@ -69,9 +82,19 @@ def build_purchase_preview(balances, provider, *, currency="RUB", allergies=(), 
             line.issues.append("ingredient_not_mapped")
             continue
         line.retail_ingredient_id = canonical
-        if SPECS[canonical].unit != balance.unit:
-            line.issues.append("unit_conversion_unverified")
-            continue
+        retail_unit = SPECS[canonical].unit
+        missing = balance.missing_quantity
+        if retail_unit != balance.unit:
+            measured = measures.get(key)
+            if measured is None or measured.target_unit != retail_unit:
+                line.issues.append("unit_conversion_unverified")
+                continue
+            if measured.measured_at > current:
+                raise ValueError("Measurement is later than the quotation")
+            line.measurement = measured
+            missing = measured.convert(missing)
+        line.retail_unit = retail_unit
+        line.retail_missing_quantity = missing
         if canonical not in cache:
             try:
                 cache[canonical] = (provider.search_products(canonical), False)
@@ -83,11 +106,11 @@ def build_purchase_preview(balances, provider, *, currency="RUB", allergies=(), 
             line.issues.append("provider_unavailable")
         for offer in offers:
             # A provider response still must belong to this ingredient and dimension.
-            if offer.ingredient_id != canonical or offer.package_unit != balance.unit or offer.currency != currency:
+            if offer.ingredient_id != canonical or offer.package_unit != retail_unit or offer.currency != currency:
                 continue
-            blockers = eligibility_reasons(offer, unit=balance.unit, currency=currency,
+            blockers = eligibility_reasons(offer, unit=retail_unit, currency=currency,
                                            allergies=tuple(allergies), now=current)
-            quote = quote_packages(offer, balance.missing_quantity) if offer.price is not None else None
+            quote = quote_packages(offer, missing) if offer.price is not None else None
             line.offers.append(OfferQuote(offer=offer, quote=quote, blockers=blockers))
         candidates = [o for o in line.offers if o.quote is not None and o.offer.availability != "out_of_stock"]
         if candidates:

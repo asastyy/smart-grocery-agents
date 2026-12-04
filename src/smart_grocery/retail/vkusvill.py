@@ -12,10 +12,18 @@ from smart_grocery.tools.grocery_provider import CartItem, GroceryProvider, NotS
 
 
 class VkusVillProvider(GroceryProvider):
-    def __init__(self, client: MCPClient | None = None, *, enable_cart_links: bool = False, clock=None):
+    def __init__(self, client: MCPClient | None = None, *, enable_cart_links: bool = False, clock=None,
+                 enrich_details: bool = False, delivery_context_verified: bool = False, search_limit: int = 3):
         self.client = client or MCPClient()
         self.clock = clock or (lambda: datetime.now(timezone.utc))
         self.enable_cart_links = enable_cart_links
+        if search_limit not in range(1, 11):
+            raise ValueError("Search limit must be 1..10")
+        self.search_limit = search_limit
+        self.enrich_details = enrich_details
+        self.delivery_context_verified = delivery_context_verified
+        self._detail_calls = 0
+        self._detail_failed = False
         self.issues: list[NormalizationIssue] = []
         self._offers: dict[str, RetailOffer] = {}
         self._queries: dict[str, list[RetailOffer]] = {}
@@ -41,7 +49,7 @@ class VkusVillProvider(GroceryProvider):
             if timedelta(0) <= self.clock() - self._query_times[canonical] <= timedelta(minutes=5):
                 return list(cached)
         data = self.client.call_tool("vkusvill_products_search", {
-            "q": SPECS[canonical].query, "limit": 3, "page": 1, "mode": "full",
+            "q": SPECS[canonical].query, "limit": self.search_limit, "page": 1, "mode": "full",
         })
         items = data.get("items")
         if not isinstance(items, list):
@@ -50,7 +58,7 @@ class VkusVillProvider(GroceryProvider):
         offers = []
         for item in items:
             offer, issue = normalize_product(item, canonical, timestamp,
-                                            personalized=data.get("meta", {}).get("personalized") is True)
+                                            personalized=self.delivery_context_verified and data.get("meta", {}).get("personalized") is True)
             if issue:
                 self.issues.append(issue)
             if offer:
@@ -63,6 +71,26 @@ class VkusVillProvider(GroceryProvider):
                     continue
                 self._offers[offer.product_id] = offer
                 offers.append(offer)
+        if self.enrich_details:
+            enriched = []
+            for offer in offers:
+                if self._detail_calls < 10 and not self._detail_failed:
+                    self._detail_calls += 1
+                    try:
+                        detail = self.get_product_details(offer.product_id)
+                        if detail is None:
+                            continue  # Invalid/conflicting details cannot fall back to a usable offer.
+                        offer = detail
+                    except ProviderUnavailable as exc:
+                        if str(exc) == "product_id_mismatch":
+                            self._quarantine(offer.product_id)
+                            continue
+                        self._detail_failed = True
+                        self.issues.append(NormalizationIssue(product_id=offer.product_id,
+                            code="product_details_unavailable", message="Search data retained; details unavailable"))
+                if offer.product_id not in self._quarantined:
+                    enriched.append(offer)
+            offers = enriched
         self._queries[canonical] = offers
         self._query_times[canonical] = timestamp
         return list(offers)
@@ -78,8 +106,7 @@ class VkusVillProvider(GroceryProvider):
                                         personalized=prior.availability_scope == "delivery_context")
         if issue:
             self.issues.append(issue)
-            if issue.code == "conflicting_package_size":
-                self._quarantine(product_id)
+            self._quarantine(product_id)
         if offer and (offer.package_quantity, offer.package_unit) != (prior.package_quantity, prior.package_unit):
             self.issues.append(NormalizationIssue(product_id=product_id, code="conflicting_package_size", message="Search and details disagree"))
             self._quarantine(product_id)

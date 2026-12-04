@@ -13,6 +13,7 @@ class RetailOffer(ProductOffer):
     price_source: str
     availability_scope: Literal["unknown", "delivery_context"] = "unknown"
     warnings: list[str] = Field(default_factory=list)
+    allergen_declaration: str | None = None
 
 
 class MatchDecision(Model):

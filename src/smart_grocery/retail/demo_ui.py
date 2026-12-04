@@ -1,5 +1,12 @@
 """Eight source-audited dishes with editable stock in the recipe's own units."""
 from decimal import Decimal
+from datetime import datetime, timezone
+import hashlib
+import json
+
+from smart_grocery.retail.matching import SPECS, resolve_ingredient
+from smart_grocery.retail.measurements import KitchenMeasurement, load_measurements
+from smart_grocery.retail.export import UNITS
 
 import streamlit as st
 
@@ -24,11 +31,59 @@ def render_recipe_purchase_demo():
     balances = []
     with st.expander('Указать домашние запасы'):
         for item in scale_recipe(recipe, people):
-            amount = st.number_input(f'{NAMES[item.ingredient_id]} · дома, {item.unit}', min_value=0.0,
+            amount = st.number_input(f'{NAMES[item.ingredient_id]} · дома, {UNITS[item.unit]}', min_value=0.0,
                                      value=0.0, key=f'stock_{rid}_{item.ingredient_id}_{item.unit}')
             balances.append(IngredientBalance(ingredient_id=item.ingredient_id, unit=item.unit,
                             required_quantity=item.quantity, inventory_quantity=Decimal(str(amount))))
-    render_purchase_preview(balances, key='recipe_purchase')
+    measurements = []
+    with st.expander('Измерения для перевода в граммы'):
+        st.caption('Укажите массу для покупки, необходимую для исходного количества в рецепте. Потери при очистке и подготовке нужно учесть по взвешиванию, а не по среднему коэффициенту. Измерения действуют только для этого блюда.')
+        uploaded = st.file_uploader('Загрузить сохраненные измерения', type=['json'], key=f'measure_file_{rid}')
+        if uploaded is not None:
+            payload = uploaded.getvalue()
+            digest = hashlib.sha256(payload).hexdigest()
+            if st.session_state.get(f'measure_imported_{rid}') != digest:
+                try:
+                    imported = load_measurements(payload, recipe)
+                except (ValueError, TypeError):
+                    st.error('Файл измерений не подходит к этому рецепту или содержит некорректные данные.')
+                else:
+                    for entry in imported:
+                        prefix = f'measure_{rid}_{entry.ingredient_id}_{entry.source_unit}'
+                        st.session_state[prefix+'_grams'] = float(entry.target_quantity)
+                        st.session_state[prefix+'_note'] = entry.evidence
+                        st.session_state[prefix+'_checked'] = True
+                        signature = (str(entry.source_quantity), entry.source_unit, str(float(entry.target_quantity)), entry.evidence)
+                        st.session_state[prefix+'_saved'] = (signature, entry)
+                    st.session_state[f'measure_imported_{rid}'] = digest
+        for item in recipe.ingredients:
+            try:
+                target = SPECS[resolve_ingredient(item.ingredient_id)].unit
+            except ValueError:
+                continue
+            if target != 'g' or item.unit == 'g':
+                continue
+            prefix = f'measure_{rid}_{item.ingredient_id}_{item.unit}'
+            grams = st.number_input(f'{NAMES[item.ingredient_id]}: масса {item.quantity:.2f} {UNITS[item.unit]}, г',
+                                    min_value=0.0, value=0.0, key=prefix+'_grams')
+            note = st.text_input('Какой продукт и в каком виде взвешен', key=prefix+'_note')
+            checked = st.checkbox('Взвешено количество для покупки, потери подготовки учтены', key=prefix+'_checked')
+            if grams > 0 and len(note.strip()) >= 5 and checked:
+                signature = (str(item.quantity), item.unit, str(grams), note.strip())
+                saved = st.session_state.get(prefix+'_saved')
+                if saved is None or saved[0] != signature:
+                    saved = (signature, KitchenMeasurement(recipe_id=rid, ingredient_id=item.ingredient_id,
+                        source_quantity=item.quantity, source_unit=item.unit,
+                        target_quantity=Decimal(str(grams)), target_unit='g', evidence=note.strip(),
+                        measured_at=datetime.now(timezone.utc), purchase_form_confirmed=True))
+                    st.session_state[prefix+'_saved'] = saved
+                measurements.append(saved[1])
+        if measurements:
+            st.download_button('Скачать измерения отдельно',
+                json.dumps([x.model_dump(mode='json') for x in measurements], ensure_ascii=False, indent=2),
+                file_name=f'measurements-{rid}.json', mime='application/json', key=f'measure_save_{rid}')
+        st.caption('Пустое поле или неподтвержденное измерение не заменяет неизвестную массу.')
+    render_purchase_preview(balances, key='recipe_purchase', recipe_id=rid, measurements=measurements)
     with st.expander('Приготовление и источник'):
         st.caption(f'В исходнике {recipe.servings:g} порций. Время относится к исходной партии: до {recipe.cook_minutes} минут.')
         for step in recipe.instructions:

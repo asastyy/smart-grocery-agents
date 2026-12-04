@@ -6,7 +6,7 @@ import streamlit as st
 from smart_grocery.retail.matching import SPECS
 from smart_grocery.retail.mcp import MCPClient
 from smart_grocery.retail.purchasing import eligibility_reasons, quote_packages
-from smart_grocery.retail.snapshot import sprint_snapshot_provider as snapshot_provider
+from smart_grocery.retail.snapshot import expanded_snapshot_provider as snapshot_provider
 from smart_grocery.retail.vkusvill import VkusVillProvider
 from smart_grocery.tools.grocery_provider import ProviderUnavailable
 
@@ -24,14 +24,14 @@ REASONS = {"availability_unknown": "Наличие по адресу неизв�
 def render_retail_demo():
     st.subheader("Товары и упаковки")
     st.caption("ВкусВилл · реальные ответы публичного каталога. Заказы и оплата не выполняются.")
-    ingredient = st.selectbox("Ингредиент", list(SPECS), format_func=LABELS.get, key="retail_ingredient")
+    ingredient = st.selectbox("Ингредиент", list(SPECS), format_func=lambda k: LABELS.get(k, SPECS[k].query.capitalize()), key="retail_ingredient")
     unit = SPECS[ingredient].unit
     amount = st.number_input(f"Нужно докупить, {UNITS[unit]}", min_value=1.0,
                              value=4.0 if unit == "pcs" else 600.0, key=f"retail_amount_{unit}")
     peanut = st.checkbox("Исключить арахис", value=True, key="retail_peanut")
     live = st.button("Обновить предложения ВкусВилла", key="retail_refresh")
     if live:
-        provider = VkusVillProvider(MCPClient(token=os.getenv("VKUSVILL_ACCESS_TOKEN")))
+        provider = VkusVillProvider(MCPClient(token=os.getenv("VKUSVILL_ACCESS_TOKEN")), enrich_details=True, search_limit=10)
         try:
             with st.spinner("Получаем предложения…"):
                 found = provider.search_products(ingredient)

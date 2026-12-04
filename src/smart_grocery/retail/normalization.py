@@ -62,6 +62,11 @@ def _package(raw: dict, ingredient_id: str) -> tuple[Decimal, str, str]:
         if match:
             count = int(match[1]) * (10 if match[2].startswith("десят") else 1)
             return Decimal(count), "pcs", "description:explicit_package_count"
+    if ingredient_id in {"banana", "zucchini", "onion", "garlic", "bell_pepper", "green_bell_pepper",
+                          "celery", "fresh_basil", "raspberry", "tomato"}:
+        # A piece SKU's average website weight is not a guaranteed gram package.
+        # E.g. "banana, pcs" with weight=0.15 kg cannot promise 150 g per purchase.
+        raise UnusableOffer("produce_package_weight_unverified")
     weight = raw.get("weight")
     if isinstance(weight, dict):
         quantity, unit = _convert(weight.get("value"), clean_text(weight.get("unit", "")))
@@ -74,6 +79,17 @@ def _package(raw: dict, ingredient_id: str) -> tuple[Decimal, str, str]:
 def _properties(raw: dict) -> dict[str, str]:
     return {clean_text(item.get("name", "")): re.sub(r"<[^>]*>", " ", unescape(str(item.get("value", "")))).strip()
             for item in raw.get("properties", []) if isinstance(item, dict)}
+
+
+def _label_text(raw: dict, prefix: str) -> str | None:
+    # Keep every manufacturer variant and trace statement, including duplicate names.
+    values = []
+    for item in raw.get("properties", []):
+        if isinstance(item, dict) and clean_text(item.get("name", "")).startswith(prefix):
+            value = ' '.join(unescape(re.sub(r'<[^>]*>', ' ', str(item.get('value') or ''))).split())
+            if value and value not in values:
+                values.append(value)
+    return '\n'.join(values) or None
 
 
 def normalize_product(raw: dict, ingredient_id: str, retrieved_at: datetime, *,
@@ -108,7 +124,8 @@ def normalize_product(raw: dict, ingredient_id: str, retrieved_at: datetime, *,
         if availability == "unknown":
             warnings.append("availability_not_confirmed_for_address")
         properties = _properties(raw)
-        composition = properties.get("состав") or None
+        composition = _label_text(raw, "состав")
+        allergen_declaration = _label_text(raw, "аллерген")
         warnings.append("allergens_not_verified")
         nutrition_text = properties.get("пищевая и энергетическая ценность в 100 г", "")
         nutrition = {}
@@ -125,6 +142,7 @@ def normalize_product(raw: dict, ingredient_id: str, retrieved_at: datetime, *,
             nutrition=nutrition or None, allergens_status="unknown", allergens=None,
             package_source=package_source, price_source=price_source,
             availability_scope="delivery_context" if personalized else "unknown", warnings=warnings,
+            allergen_declaration=allergen_declaration,
         )
         return offer, None
     except (UnusableOffer, ValidationError, KeyError, TypeError, InvalidOperation) as exc:

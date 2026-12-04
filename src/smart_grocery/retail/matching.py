@@ -22,6 +22,7 @@ class IngredientSpec:
     unit: str
     aliases: tuple[str, ...]
     blocked: tuple[str, ...] = ()
+    allowed_processed: tuple[str, ...] = ()
 
 
 SPECS = {
@@ -34,18 +35,48 @@ SPECS = {
 }
 SPECS.update({
     "ground_beef": IngredientSpec("ground_beef", "фарш говяжий", "g", ("фарш говяжий", "говяжий фарш", "ground beef"), ("свини", "свин", "курин", "индей", "смесь", "специ")),
-    "dry_spaghetti": IngredientSpec("dry_spaghetti", "спагетти", "g", ("спагетти", "spaghetti"), ("цельнозер", "безглютен", "рисов", "греч", "готов", "с соус")),
+    "dry_spaghetti": IngredientSpec("dry_spaghetti", "спагетти", "g", ("спагетти", "spaghetti"), ("цельнозер", "безглютен", "без глют", "чечев", "нута", "ц/з", "полб", "рисов", "греч", "готов", "отвар", "том ям", "с соус")),
     "parmesan": IngredientSpec("parmesan", "сыр пармезан", "g", ("пармезан", "parmesan"), ("соус", "смесь", "плавлен")),
-    "cheddar": IngredientSpec("cheddar", "сыр чеддер", "g", ("чеддер", "cheddar"), ("соус", "плавлен", "заменител")),
-    "butter": IngredientSpec("butter", "масло сливочное", "g", ("масло сливочное", "сливочное масло", "butter"), ("спред", "раститель", "шоколад", "топлен", "гхи")),
+    "cheddar": IngredientSpec("cheddar", "сыр чеддер", "g", ("чеддер", "cheddar"), ("соус", "плавлен", "заменител", "свисс")),
+    "butter": IngredientSpec("butter", "масло сливочное", "g", ("масло сливочное", "сливочное масло", "butter"), ("спред", "раститель", "шоколад", "топлен", "гхи", "трюф", "с трав")),
     "firm_tofu": IngredientSpec("firm_tofu", "тофу твердый", "g", ("тофу", "tofu"), ("шелков", "мягк", "silken", "soft", "специ", "с трав")),
-    "vegetable_oil": IngredientSpec("vegetable_oil", "масло подсолнечное рафинированное", "ml", ("масло подсолнечное", "подсолнечное масло", "sunflower oil"), ("нерафинирован", "смесь", "спрей")),
-    "mozzarella": IngredientSpec("mozzarella", "моцарелла", "g", ("моцарелла", "моцареллы", "mozzarella"), ("рассол", "салат", "соус", "шарик")),
+    "vegetable_oil": IngredientSpec("vegetable_oil", "масло подсолнечное рафинированное", "ml", ("масло подсолнечное", "подсолнечное масло", "sunflower oil"), ("нераф", "смесь", "спрей")),
+    "mozzarella": IngredientSpec("mozzarella", "моцарелла", "g", ("моцарелла", "моцареллы", "mozzarella"), ("рассол", "салат", "соус", "шарик", "мини", "перлини", "пикколо", "фиор ди латте")),
 })
 # Identity-only aliases: never map cooked rice, cooked chicken, cloves to bulbs,
 # canned tomatoes to fresh tomatoes, or a volume of dry food to its mass.
 IDENTITY_ALIASES = {"dry_rice": "rice"}
-PROCESSED = ("соус", "салат", "суп", "каша", "мука", "лапша", "напиток", "десерт", "котлет", "паниров", "копчен", "консерв", "маринован", "хлопья", "пюре", "готов", "вялен", "с овощами", "с соусом", "шоколад", "клубнич")
+SPECS.update({
+    "salt": IngredientSpec("salt", "соль", "g", ("соль поваренная", "соль пищевая", "соль морская", "соль экстра"), ("смесь", "приправ", "ванн", "конфет", "солев")),
+    "sugar": IngredientSpec("sugar", "сахар белый", "g", ("сахар белый", "сахар-песок", "сахар песок"), ("ванил", "тростник", "коричнев", "пудра", "кусков")),
+    "brown_sugar": IngredientSpec("brown_sugar", "сахар тростниковый", "g", ("сахар тростниковый", "сахар коричневый"), ("пудра", "ванил", "кусков")),
+    "baking_powder": IngredientSpec("baking_powder", "разрыхлитель", "g", ("разрыхлитель",), ("смесь для",)),
+    "all_purpose_flour": IngredientSpec("all_purpose_flour", "мука пшеничная", "g", ("мука пшеничная", "пшеничная мука"), ("цельнозер", "блин", "самопод", "смесь", "крупчат", "макарон", "высокобел"), ("мука",)),
+    "rolled_oats": IngredientSpec("rolled_oats", "хлопья овсяные", "g", ("хлопья овсяные", "овсяные хлопья", "геркулес"), ("моменталь", "быстрого", "сахар", "смесь", "отруби", "не требующ", "медом", "мед", "хрустящ"), ("хлопья",)),
+    "cinnamon": IngredientSpec("cinnamon", "корица молотая", "g", ("корица молотая", "молотая корица"), ("сахар", "смесь", "палоч")),
+    "black_pepper": IngredientSpec("black_pepper", "перец черный молотый", "g", ("перец черный молотый", "черный молотый перец"), ("смесь", "горош")),
+    "garlic_powder": IngredientSpec("garlic_powder", "чеснок сушеный", "g", ("чеснок сушеный молотый", "чеснок молотый", "чеснок гранулированный"), ("смесь", "соль")),
+    "dried_basil": IngredientSpec("dried_basil", "базилик сушеный", "g", ("базилик сушеный",), ("смесь",)),
+    "dried_oregano": IngredientSpec("dried_oregano", "орегано", "g", ("орегано",), ("свеж", "смесь", "масло")),
+    "dried_parsley": IngredientSpec("dried_parsley", "петрушка сушеная", "g", ("петрушка сушеная",), ("смесь",)),
+    "dried_rosemary": IngredientSpec("dried_rosemary", "розмарин сушеный", "g", ("розмарин сушеный",), ("смесь",)),
+    "cayenne_pepper": IngredientSpec("cayenne_pepper", "перец кайенский", "g", ("перец кайенский", "кайенский перец"), ("смесь", "соус")),
+    "mustard_powder": IngredientSpec("mustard_powder", "горчичный порошок", "g", ("горчичный порошок", "горчица порошок"), ("смесь",)),
+    "dry_whole_wheat_spaghetti": IngredientSpec("dry_whole_wheat_spaghetti", "спагетти цельнозерновые", "g", ("спагетти цельнозерновые", "цельнозерновые спагетти"), ("готов", "рисов", "безглютен")),
+    "dry_macaroni": IngredientSpec("dry_macaroni", "макароны рожки", "g", ("макароны рожки", "рожки"), ("цельнозер", "рисов", "греч", "безглютен", "без глют", "ц/з", "полб", "готов", "соус")),
+    "frozen_spinach": IngredientSpec("frozen_spinach", "шпинат замороженный", "g", ("шпинат замороженный", "шпинат резаный замороженный", "шпинат измельченный замороженный"), ("сливк", "соус", "смесь", "пюре")),
+    "onion": IngredientSpec("onion", "лук репчатый", "g", ("лук репчатый", "репчатый лук"), ("сушен", "зелен", "жарен", "смесь", "заморож")),
+    "garlic": IngredientSpec("garlic", "чеснок", "g", ("чеснок",), ("сушен", "молот", "гранул", "порош", "смесь", "приправ", "соль", "масло")),
+    "banana": IngredientSpec("banana", "бананы", "g", ("бананы", "банан"), ("сушен", "чипс", "конфет", "смесь", "заморож")),
+    "zucchini": IngredientSpec("zucchini", "кабачки", "g", ("кабачки", "кабачок", "цукини"), ("смесь", "заморож", "икра", "жарен")),
+    "bell_pepper": IngredientSpec("bell_pepper", "перец сладкий", "g", ("перец сладкий", "сладкий перец"), ("смесь", "заморож", "фарширов")),
+    "green_bell_pepper": IngredientSpec("green_bell_pepper", "перец зеленый сладкий", "g", ("перец зеленый сладкий", "перец сладкий зеленый"), ("смесь", "заморож", "фарширов", "красн", "желт", "оранж")),
+    "fresh_basil": IngredientSpec("fresh_basil", "базилик свежий", "g", ("базилик свежий", "базилик зеленый"), ("сушен", "смесь", "масло")),
+    "raspberry": IngredientSpec("raspberry", "малина", "g", ("малина",), ("смесь", "сушен", "сублим", "варень", "джем", "заморож", "протерт", "сахар", "ассорти")),
+    "celery": IngredientSpec("celery", "сельдерей стеблевой", "g", ("сельдерей стеблевой", "стебли сельдерея"), ("корень", "смесь", "сушен")),
+    "vanilla_extract": IngredientSpec("vanilla_extract", "экстракт ванили", "ml", ("экстракт ванили", "ванильный экстракт"), ("ароматизатор", "сахар", "паста")),
+})
+PROCESSED = ("соус", "салат", "суп", "каша", "мука", "лапша", "напиток", "десерт", "котлет", "паниров", "копчен", "консерв", "маринован", "хлопья", "пюре", "готов", "вялен", "с овощами", "с соусом", "шоколад", "клубнич", "конфет", "семена ", "для ванн", "сэндвич", "чипсы", "клаб-", "по-грузин", "отварн")
 
 
 def resolve_ingredient(value: str) -> str:
@@ -63,7 +94,7 @@ def resolve_ingredient(value: str) -> str:
 def match_product(ingredient_id: str, title: str) -> MatchDecision:
     spec = SPECS[ingredient_id]
     name = clean_text(title)
-    if any(word in name for word in (*PROCESSED, *spec.blocked)):
+    if any(word in name for word in (*[w for w in PROCESSED if w not in spec.allowed_processed], *spec.blocked)):
         return MatchDecision(status="rejected", method="rule", reason="Different ingredient or processed product")
     if ingredient_id == "chicken_breast":
         # Bone-in breast is not a boneless ingredient; do not infer edible yield.
