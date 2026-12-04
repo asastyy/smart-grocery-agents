@@ -95,6 +95,8 @@ python -m streamlit run app.py
 Действие **Приготовлено — списать запасы** проверяет текущие доступные
 остатки и списывает их один раз для выбранного блюда в плане.
 
+[Проверка общей сборки перед демонстрацией](docs/DEMO_CHECKLIST.md)
+
 Файл SQLite по умолчанию находится в `outputs/state/households.sqlite3`.
 В Docker каталог `/app/state` сохраняется на отдельном томе
 `household-state`. Используйте `docker compose down` для остановки с

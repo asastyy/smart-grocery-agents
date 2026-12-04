@@ -121,3 +121,17 @@ def test_ui_demo_load_and_clear_use_same_calculator_without_hiding_unknowns(monk
     assert app.session_state['recipe_purchase_cache']['preview'].catalogue_total is None
     app.text_input(key='retail_recipe_allergies').set_value('peanut').run()
     assert any('остановлен' in x.value for x in app.warning)
+
+
+def test_ui_displays_missing_prices_when_no_purchase_lines_are_priced(monkeypatch):
+    monkeypatch.setattr(httpx.Client, 'send', lambda *args, **kwargs: pytest.fail('Offline demo used network'))
+    app = AppTest.from_file(ROOT / 'app.py', default_timeout=30).run()
+    app.radio(key='section').set_value('Товары магазинов').run()
+    app.selectbox(key='retail_recipe').set_value('ml_zucchini_pizza_boats').run()
+    app.checkbox(key='retail_recipe_references').uncheck().run()
+
+    preview = app.session_state['recipe_purchase_cache']['preview']
+    assert not app.exception
+    assert any(line.missing_quantity > 0 for line in preview.lines)
+    assert preview.catalogue_total is None and preview.confirmed_total is None
+    assert any('Каталожная сумма известных строк: нет данных' in item.value for item in app.markdown)

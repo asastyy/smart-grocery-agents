@@ -51,11 +51,14 @@ def render_purchase_preview(balances, *, allergies=(), currency='RUB', key='purc
     if preview.uses_reference_equivalents:
         st.caption('Есть справочные массы: количество упаковок и стоимость приблизительны. Взвешивание имеет приоритет.')
     needed = [line for line in preview.lines if line.missing_quantity > 0]
-    st.caption(f'Оценено строк покупки: {sum(line.catalogue_quote is not None for line in needed)} из {len(needed)}.')
+    priced_count = sum(line.catalogue_quote is not None for line in needed)
+    st.caption(f'Оценено строк покупки: {priced_count} из {len(needed)}.')
     if preview.catalogue_total is not None:
         st.write(f'Оценка всей покупки по каталогу: {preview.catalogue_total:.2f} {currency_label}')
-    else:
+    elif priced_count:
         st.write(f'Каталожная сумма известных строк: {preview.catalogue_subtotal:.2f} {currency_label}')
+    else:
+        st.write('Каталожная сумма известных строк: нет данных')
     st.write('Полная подтвержденная стоимость: неизвестна' if preview.confirmed_total is None
              else f'Подтвержденная стоимость: {preview.confirmed_total:.2f} {currency_label}')
     st.download_button('Скачать покупки CSV', preview_csv(preview), file_name='shopping-list.csv',
