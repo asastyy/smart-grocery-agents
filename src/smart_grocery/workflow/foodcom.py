@@ -23,7 +23,7 @@ def run_foodcom_workflow(request):
     return run_candidate_loop(request, candidates, assess)
 
 
-def run_candidate_loop(request, candidates, assess, *, planner=None, feedback_enricher=None, slots=("lunch", "dinner")):
+def run_candidate_loop(request, candidates, assess, *, planner=None, feedback_enricher=None, slots=("lunch", "dinner"), trace_out=None):
     """Reuse the bounded planner and feedback loop with a choice of assessment."""
     planner = plan_meals if planner is None else planner
     trace = []
@@ -32,6 +32,8 @@ def run_candidate_loop(request, candidates, assess, *, planner=None, feedback_en
         plan = planner(request, candidates, feedback, slots=slots)
         assessment = assess(plan)
         trace.append({"attempt": attempt + 1, "plan": plan, "assessment": assessment})
+        if trace_out is not None:
+            trace_out.append(trace[-1])
         if assessment["valid"]:
             break
         feedback = assessment["feedback"].splitlines()
