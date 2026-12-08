@@ -1,6 +1,7 @@
 """Relate measured deficits to catalogue quotes without changing purchase validity."""
 from datetime import datetime, timezone
 from decimal import Decimal
+from typing import Literal
 
 from pydantic import Field
 
@@ -38,8 +39,13 @@ class PreviewLine(Model):
     confirmed_quote: OfferQuote | None = None
 
 
+InventorySource = Literal["unknown", "manual_input", "synthetic_demo_fixture"]
+
+
 class PurchasePreview(Model):
     generated_at: datetime
+    recipe_id: str | None = None
+    inventory_source: InventorySource = "unknown"
     currency: str
     mode: str
     lines: list[PreviewLine]
@@ -51,7 +57,7 @@ class PurchasePreview(Model):
     note: str = "Каталожная оценка не подтверждает наличие, аллергенный состав или возможность покупки."
 
 
-def build_purchase_preview(balances, provider, *, currency="RUB", allergies=(), mode="snapshot", now=None, recipe_id=None, measurements=(), use_references=False):
+def build_purchase_preview(balances, provider, *, currency="RUB", allergies=(), mode="snapshot", now=None, recipe_id=None, measurements=(), use_references=False, inventory_source: InventorySource = "unknown"):
     """Call once per supported identity; unknown units/food states never trigger search."""
     current = now or datetime.now(timezone.utc)
     lines = []
@@ -137,7 +143,8 @@ def build_purchase_preview(balances, provider, *, currency="RUB", allergies=(), 
     safe_sum = sum((l.confirmed_quote.quote.total for l in needed if l.confirmed_quote), Decimal(0))
     units_valid = not any("inventory_unit_mismatch" in line.issues for line in lines)
     return PurchasePreview(
-        generated_at=current, currency=currency, mode=mode, lines=lines,
+        generated_at=current, recipe_id=recipe_id, inventory_source=inventory_source,
+        currency=currency, mode=mode, lines=lines,
         uses_reference_equivalents=any(l.reference_equivalent is not None for l in lines),
         catalogue_subtotal=catalog_sum,
         catalogue_total=catalog_sum if units_valid and all(l.catalogue_quote for l in needed) else None,

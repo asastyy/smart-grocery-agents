@@ -1,0 +1,100 @@
+{
+  "checked_at": "2026-12-08T11:08:49.736373+00:00",
+  "mode": "anonymous_public_read_only",
+  "ingredient_id": "milk",
+  "orders_created": 0,
+  "status": "success",
+  "offers": [
+    {
+      "allergens_status": "unknown",
+      "allergens": null,
+      "retailer": "vkusvill",
+      "product_id": "173",
+      "ingredient_id": "milk",
+      "title": "Молоко 3,2%, 1 л",
+      "brand": null,
+      "package_quantity": "1000.000",
+      "package_unit": "ml",
+      "price": "94",
+      "currency": "RUB",
+      "availability": "unknown",
+      "url": "https://vkusvill.ru/goods/moloko-3-173/",
+      "retrieved_at": "2026-12-08T11:08:53.978914Z",
+      "ingredients": "ООО \"ЛЕБЕДЯНЬМОЛОКО\":молоко цельное, молоко обезжиренное; ООО \"КОСМОЛ\":молоко цельное, молоко обезжиренное.; ООО \"МИЛКЭКСПРЕСС\":Молоко цельное, молоко обезжиренное; ООО \"МОЛОЧНЫЙ ЗАВОД \"ПРИВОЛЖСКИЙ\":молоко цельное, молоко обезжиренное;",
+      "nutrition": {
+        "protein_g": "3",
+        "fat_g": "3.2",
+        "carbohydrate_g": "4.7"
+      },
+      "package_source": "title",
+      "price_source": "price.current",
+      "availability_scope": "unknown",
+      "warnings": [
+        "availability_not_confirmed_for_address",
+        "allergens_not_verified"
+      ],
+      "allergen_declaration": "ООО \"МОЛОЧНЫЙ ЗАВОД \"ПРИВОЛЖСКИЙ\": Продукт производится на предприятии, где используются: Молоко (Лактоза); ООО \"КОСМОЛ\": Продукт производится на предприятии, где используются: Молоко (Лактоза); ООО \"МИЛКЭКСПРЕСС\": Продукт производится на предприятии, где используются: Молоко (Лактоза)"
+    },
+    {
+      "allergens_status": "unknown",
+      "allergens": null,
+      "retailer": "vkusvill",
+      "product_id": "36296",
+      "ingredient_id": "milk",
+      "title": "Молоко 2,5% в бутылке, 900 мл",
+      "brand": null,
+      "package_quantity": "900.000",
+      "package_unit": "ml",
+      "price": "100",
+      "currency": "RUB",
+      "availability": "unknown",
+      "url": "https://vkusvill.ru/goods/moloko-2-36296/",
+      "retrieved_at": "2026-12-08T11:08:54.870240Z",
+      "ingredients": "ООО \"КОСМОЛ\":молоко цельное, молоко обезжиренное.; ООО \"КУРСКОЕ МОЛОКО\":Молоко цельное, молоко обезжиренное; АО \"ЗМК\":молоко нормализованное ; ООО \"ЛЕБЕДЯНЬМОЛОКО\":молоко цельное, молоко обезжиренное.;",
+      "nutrition": {
+        "protein_g": "3",
+        "fat_g": "2.5",
+        "carbohydrate_g": "4.7",
+        "energy_kcal": "53.3"
+      },
+      "package_source": "title",
+      "price_source": "price.current",
+      "availability_scope": "unknown",
+      "warnings": [
+        "availability_not_confirmed_for_address",
+        "allergens_not_verified"
+      ],
+      "allergen_declaration": "АО \"ЗМК\": Продукт производится на предприятии, где используются: Молоко (Лактоза); ООО \"КОСМОЛ\": Продукт производится на предприятии, где используются: Молоко (Лактоза); ООО \"КУРСКОЕ МОЛОКО\": Продукт производится на предприятии, где используются: Молоко (Лактоза); ООО \"ЛЕБЕДЯНЬМОЛОКО\": Продукт производится на предприятии, где используются: Молоко (Лактоза)"
+    },
+    {
+      "allergens_status": "unknown",
+      "allergens": null,
+      "retailer": "vkusvill",
+      "product_id": "17736",
+      "ingredient_id": "milk",
+      "title": "Молоко цельное в бутылке, 900 мл",
+      "brand": null,
+      "package_quantity": "900.000",
+      "package_unit": "ml",
+      "price": "107",
+      "currency": "RUB",
+      "availability": "unknown",
+      "url": "https://vkusvill.ru/goods/moloko-tselnoe-v-butylke-17736/",
+      "retrieved_at": "2026-12-08T11:08:56.300858Z",
+      "ingredients": "ООО \"ЛЕБЕДЯНЬМОЛОКО\":молоко коровье; Гелиос ЗАО:молоко цельное.; Молочный комбинат Пензенский ОАО:молоко цельное.; ООО \"КОСМОЛ\":молоко цельное.; ООО \"МОЛОЧНЫЙ ЗАВОД \"ПРИВОЛЖСКИЙ\":Молоко цельное;",
+      "nutrition": {
+        "carbohydrate_g": "4.7"
+      },
+      "package_source": "title",
+      "price_source": "price.current",
+      "availability_scope": "unknown",
+      "warnings": [
+        "availability_not_confirmed_for_address",
+        "allergens_not_verified"
+      ],
+      "allergen_declaration": "Гелиос ЗАО: Продукт производится на предприятии, где используются: Молоко (Лактоза); Молочный комбинат Пензенский ОАО: Продукт производится на предприятии, где используются: Молоко (Лактоза); ООО \"МОЛОЧНЫЙ ЗАВОД \"ПРИВОЛЖСКИЙ\": Продукт производится на предприятии, где используются: Молоко (Лактоза); ООО \"КОСМОЛ\": Продукт производится на предприятии, где используются: Молоко (Лактоза)"
+    }
+  ],
+  "issues": [],
+  "http_requests": 6
+}

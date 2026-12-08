@@ -108,7 +108,8 @@ def render_recipe_purchase_demo():
                 json.dumps([x.model_dump(mode='json') for x in measurements], ensure_ascii=False, indent=2),
                 file_name=f'measurements-{rid}.json', mime='application/json', key=f'measure_save_{rid}')
         st.caption('Пустое поле или неподтвержденное измерение не заменяет неизвестную массу.')
-    render_purchase_preview(balances, key='recipe_purchase', recipe_id=rid, measurements=measurements, use_references=use_references)
+    render_purchase_preview(balances, key='recipe_purchase', recipe_id=rid, measurements=measurements, use_references=use_references,
+                            inventory_source='synthetic_demo_fixture' if st.session_state.get(f'demo_stock_{rid}') else 'manual_input')
     with st.expander('Приготовление и источник'):
         st.caption(f'В исходнике {recipe.servings:g} порций. Время относится к исходной партии: до {recipe.cook_minutes} минут.')
         for step in recipe.instructions:
