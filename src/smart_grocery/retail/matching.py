@@ -47,6 +47,8 @@ SPECS.update({
 # canned tomatoes to fresh tomatoes, or a volume of dry food to its mass.
 IDENTITY_ALIASES = {"dry_rice": "rice"}
 SPECS.update({
+    "dry_wholegrain_spelt_elbows": IngredientSpec("dry_wholegrain_spelt_elbows", "макароны ц/з из полбы рожки", "g", ('макароны ц/з из полбы "рожки"',), ("готов", "соус", "отвар")),
+    "prepared_dijon_mustard": IngredientSpec("prepared_dijon_mustard", "горчица дижонская", "g", ('горчица "дижонская"',), ("порош", "сух", "соус")),
     "salt": IngredientSpec("salt", "соль", "g", ("соль поваренная", "соль пищевая", "соль морская", "соль экстра", "соль йодированная сорт экстра"), ("смесь", "приправ", "для ванн", "конфет", "солев")),
     "sugar": IngredientSpec("sugar", "сахар белый", "g", ("сахар белый", "сахар-песок", "сахар песок"), ("ванил", "тростник", "коричнев", "пудра", "кусков")),
     "brown_sugar": IngredientSpec("brown_sugar", "сахар тростниковый", "g", ("сахар тростниковый", "сахар коричневый"), ("пудра", "ванил", "кусков")),

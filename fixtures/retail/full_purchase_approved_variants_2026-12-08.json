@@ -1,0 +1,129 @@
+{
+  "approved_variants": true,
+  "network_requests": 0,
+  "inventory": "empty_in_every_line",
+  "cases": [
+    {
+      "recipe_id": "ml_zucchini_pizza_boats",
+      "title": "Лодочки из кабачков с сыром — натертый пармезан",
+      "people": 2,
+      "recipe_fingerprint": "3d88a09c7c830075911706c8b778702be49174da8594ad2235b89a2c77bac82e",
+      "variant_id": "ml_zucchini_pizza_boats_reviewed_variant_v1",
+      "base_recipe_fingerprint": "aae501b942da3dbfafad7a07c7cc0a2d2607162d7412ded2c248c0e2de3102ff",
+      "inventory_scenario": "empty_no_hidden_stock",
+      "all_ingredients_priced": true,
+      "cooking_tested": false,
+      "source": "https://medlineplus.gov/recipes/zucchini-pizza-boats/",
+      "catalogue_total": "955.00",
+      "confirmed_total": null,
+      "uses_reference_equivalents": true,
+      "source_choices": [
+        "Кабачки покупаются поштучно: 2 шт в упаковке; размер овощей не подтвержден, средняя масса не используется",
+        "Выбран томатный соус для пасты с луком и чесноком; масса оценивается по соответствующей справке Health Canada",
+        "Отдельный вариант: ml_zucchini_pizza_boats_reviewed_variant_v1",
+        "Пармезан выбран в натертом виде: уточнение команды, а не буквальная форма из исходника; справка King Arthur Baking"
+      ],
+      "gaps": [],
+      "offer_coverage": [
+        {
+          "ingredient_id": "mozzarella",
+          "status": "saved_offers",
+          "catalogue_offer_count": 4,
+          "address_stock_confirmed": false
+        },
+        {
+          "ingredient_id": "parmesan",
+          "status": "saved_offers",
+          "catalogue_offer_count": 9,
+          "address_stock_confirmed": false
+        },
+        {
+          "ingredient_id": "tomato_pasta_sauce",
+          "status": "saved_offers",
+          "catalogue_offer_count": 1,
+          "address_stock_confirmed": false
+        },
+        {
+          "ingredient_id": "zucchini",
+          "status": "saved_offers",
+          "catalogue_offer_count": 1,
+          "address_stock_confirmed": false
+        }
+      ]
+    },
+    {
+      "recipe_id": "ml_skillet_mac_and_cheese",
+      "title": "Макароны с сыром в одной сковороде — цельнозерновые рожки и готовая горчица",
+      "people": 2,
+      "recipe_fingerprint": "4cb7202ae44ea675e86e4a87bb221b5c4880433f8913560063e7400cd8cdbe97",
+      "variant_id": "ml_skillet_mac_and_cheese_reviewed_variant_v1",
+      "base_recipe_fingerprint": "bddb7d148b92b61f060d4546e1dc4261e23fcd64a82f53823d202a0fdb8ea4af",
+      "inventory_scenario": "empty_no_hidden_stock",
+      "all_ingredients_priced": true,
+      "cooking_tested": false,
+      "source": "https://medlineplus.gov/recipes/skillet-mac-and-cheese/",
+      "catalogue_total": "970.00",
+      "confirmed_total": null,
+      "uses_reference_equivalents": true,
+      "source_choices": [
+        "Молоко 1%: явная альтернатива в исходном рецепте",
+        "Отдельный вариант: ml_skillet_mac_and_cheese_reviewed_variant_v1",
+        "Цельнозерновая паста разрешена исходником; выбраны сухие рожки из полбы SKU 99466; масса оценена по общей справке цельнозерновых рожков, без взвешивания этой марки",
+        "Вместо 1/4 ч. л. горчичного порошка выбрана 1 ч. л. готовой горчицы — явная альтернатива исходника; SKU 62717; масса оценена по общей справке готовой коричневой горчицы",
+        "Время из исходного рецепта служит ориентиром; готовность и время варки выбранной пасты нужно сверять по упаковке, приготовление варианта не проверено"
+      ],
+      "gaps": [],
+      "offer_coverage": [
+        {
+          "ingredient_id": "all_purpose_flour",
+          "status": "saved_offers",
+          "catalogue_offer_count": 2,
+          "address_stock_confirmed": false
+        },
+        {
+          "ingredient_id": "butter",
+          "status": "saved_offers",
+          "catalogue_offer_count": 6,
+          "address_stock_confirmed": false
+        },
+        {
+          "ingredient_id": "cheddar",
+          "status": "saved_offers",
+          "catalogue_offer_count": 4,
+          "address_stock_confirmed": false
+        },
+        {
+          "ingredient_id": "dry_wholegrain_spelt_elbows",
+          "status": "saved_offers",
+          "catalogue_offer_count": 1,
+          "address_stock_confirmed": false
+        },
+        {
+          "ingredient_id": "milk",
+          "status": "saved_offers",
+          "catalogue_offer_count": 1,
+          "address_stock_confirmed": false
+        },
+        {
+          "ingredient_id": "prepared_dijon_mustard",
+          "status": "saved_offers",
+          "catalogue_offer_count": 1,
+          "address_stock_confirmed": false
+        },
+        {
+          "ingredient_id": "salt",
+          "status": "saved_offers",
+          "catalogue_offer_count": 1,
+          "address_stock_confirmed": false
+        },
+        {
+          "ingredient_id": "water",
+          "status": "saved_offers",
+          "catalogue_offer_count": 3,
+          "address_stock_confirmed": false
+        }
+      ]
+    }
+  ],
+  "all_examples_priced": true
+}

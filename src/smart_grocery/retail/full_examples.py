@@ -6,6 +6,7 @@ import re
 
 from smart_grocery.catalog.reviewed import load_reviewed_records, scale_recipe
 from smart_grocery.retail.demo_data import demo_recipes
+from smart_grocery.retail.control_variants import full_example_recipe, variant_record
 from smart_grocery.retail.matching import clean_text, resolve_ingredient
 from smart_grocery.retail.measurements import load_measurements
 from smart_grocery.retail.equivalents import RecipeEquivalent, ReferenceEquivalent, REFERENCE_PATH
@@ -22,7 +23,8 @@ CAPTURE = ROOT/'fixtures/retail/full_purchase_capture_2026-12-08.json'
 # These are manually reviewed source identities, not arbitrary search results.
 SOURCE_PRODUCTS = {'tomato_pasta_sauce': {'65085'},
                    'water': {'79663', '373', '107572'},
-                   'zucchini': {'68894'}, 'salt': {'66801'}}
+                   'zucchini': {'68894'}, 'salt': {'66801'},
+                   'dry_wholegrain_spelt_elbows': {'99466'}, 'prepared_dijon_mustard': {'62717'}}
 
 
 class FullExampleProvider:
@@ -77,32 +79,42 @@ def full_example_provider(recipe_id):
     return FullExampleProvider(recipe_id)
 
 
-def full_example_choices(recipe_id):
-    return (["Молоко 1%: явная альтернатива в исходном рецепте"] if recipe_id == "ml_skillet_mac_and_cheese" else
+def full_example_choices(recipe_id, *, approved_variant=False):
+    choices = (["Молоко 1%: явная альтернатива в исходном рецепте"] if recipe_id == "ml_skillet_mac_and_cheese" else
             ["Кабачки покупаются поштучно: 2 шт в упаковке; размер овощей не подтвержден, средняя масса не используется",
              "Выбран томатный соус для пасты с луком и чесноком; масса оценивается по соответствующей справке Health Canada"])
+
+    if approved_variant:
+        row = variant_record(recipe_id)
+        choices += ['Отдельный вариант: ' + row['variant_id'], *row['choices']]
+    return choices
 
 
 def full_example_units(recipe_id):
     return {'zucchini': 'pcs'} if recipe_id == 'ml_zucchini_pizza_boats' else {}
 
 
-def full_example_references(recipe_id):
-    if recipe_id != 'ml_zucchini_pizza_boats':
-        return []
-    recipe = next(r for r in demo_recipes() if r.recipe_id == recipe_id)
-    source = next(i for i in recipe.ingredients if i.ingredient_id == 'tomato_pasta_sauce')
-    reference = next(ReferenceEquivalent.model_validate(row) for row in json.loads(REFERENCE_PATH.read_text())
-                     if row['reference_id'] == 'cnf_tomato_onion_garlic_sauce')
-    return [RecipeEquivalent(recipe_id=recipe_id, ingredient_id=source.ingredient_id,
-        recipe_source=recipe.source, source_quantity=source.quantity, source_unit=source.unit,
-        form_evidence='Контрольный вариант: готовый томатный соус с луком и чесноком; SKU 65085', reference=reference)]
+def full_example_references(recipe_id, *, approved_variant=False):
+    recipe = full_example_recipe(recipe_id, approved_variant=approved_variant)
+    selections = ([{'ingredient_id': 'tomato_pasta_sauce', 'reference_id': 'cnf_tomato_onion_garlic_sauce'}]
+                  if recipe_id == 'ml_zucchini_pizza_boats' else [])
+    if approved_variant:
+        selections += variant_record(recipe_id)['references']
+    refs = {r['reference_id']: ReferenceEquivalent.model_validate(r) for r in json.loads(REFERENCE_PATH.read_text())}
+    result = []
+    for selected in selections:
+        item = next(i for i in recipe.ingredients if i.ingredient_id == selected['ingredient_id'])
+        result.append(RecipeEquivalent(recipe_id=recipe_id, ingredient_id=item.ingredient_id,
+            recipe_source=recipe.source, source_quantity=item.quantity, source_unit=item.unit,
+            form_evidence='Явный выбор контрольного варианта; ' + '; '.join(full_example_choices(recipe_id, approved_variant=approved_variant)),
+            reference=refs[selected['reference_id']]))
+    return result
 
 
-def build_full_example(recipe_id, *, people=2, measurements=()):
+def build_full_example(recipe_id, *, people=2, measurements=(), approved_variant=False):
     if recipe_id not in CASE_IDS:
         raise ValueError('Not a control example')
-    recipe = next(r for r in demo_recipes() if r.recipe_id == recipe_id)
+    recipe = full_example_recipe(recipe_id, approved_variant=approved_variant)
     # Validate provenance and the exact source anchor even for programmatic callers.
     measured = load_measurements(json.dumps([m.model_dump(mode='json') for m in measurements]).encode(), recipe)
     balances = [IngredientBalance(ingredient_id=i.ingredient_id, unit=i.unit,
@@ -111,8 +123,9 @@ def build_full_example(recipe_id, *, people=2, measurements=()):
     try:
         preview = build_purchase_preview(balances, provider, recipe_id=recipe_id,
             measurements=measured, use_references=True, inventory_source='synthetic_demo_fixture',
-            calculation_context='empty_stock_control', source_choices=full_example_choices(recipe_id),
-            retail_units=full_example_units(recipe_id), reference_overrides=full_example_references(recipe_id))
+            calculation_context='empty_stock_control_approved_variant' if approved_variant else 'empty_stock_control',
+            source_choices=full_example_choices(recipe_id, approved_variant=approved_variant),
+            retail_units=full_example_units(recipe_id), reference_overrides=full_example_references(recipe_id, approved_variant=approved_variant))
         offer_coverage = []
         for item in recipe.ingredients:
             try:
@@ -127,21 +140,27 @@ def build_full_example(recipe_id, *, people=2, measurements=()):
     gaps = [{'ingredient_id':line.ingredient_id, 'quantity':str(line.required_quantity),
              'unit':line.unit, 'issues':line.issues} for line in preview.lines if not line.catalogue_quote]
     return {'recipe_id':recipe_id,'title':recipe.title,'people':people,'recipe_fingerprint':fingerprint(recipe),
+            'variant_id':variant_record(recipe_id)['variant_id'] if approved_variant else None,
+            'base_recipe_fingerprint':fingerprint(full_example_recipe(recipe_id)),
             'inventory_scenario':'empty_no_hidden_stock','all_ingredients_priced':preview.catalogue_total is not None,
             'cooking_tested':False,'source':recipe.source,
+            'catalogue_total':str(preview.catalogue_total) if preview.catalogue_total is not None else None,
+            'confirmed_total':str(preview.confirmed_total) if preview.confirmed_total is not None else None,
+            'uses_reference_equivalents':preview.uses_reference_equivalents,
             'source_choices':preview.source_choices,
             'gaps':gaps,'offer_coverage':offer_coverage,'preview':preview}
 
 
-def measurement_template(recipe_id):
+def measurement_template(recipe_id, *, approved_variant=False):
     if recipe_id not in CASE_IDS:
         raise ValueError('Not a control example')
-    recipe = next(r for r in demo_recipes() if r.recipe_id == recipe_id)
+    recipe = full_example_recipe(recipe_id, approved_variant=approved_variant)
     needs = {'ml_zucchini_pizza_boats': ('parmesan',),
              'ml_skillet_mac_and_cheese': ('dry_macaroni','mustard_powder')}
     return {'recipe_id':recipe_id,'recipe_fingerprint':fingerprint(recipe),
             'source':recipe.source,'source_servings':str(recipe.servings),
-            'status':'awaiting_real_measurements_not_an_import_file',
+            'status':'reference_estimates_not_actual_measurements' if approved_variant else 'awaiting_real_measurements_not_an_import_file',
+            'variant_id':variant_record(recipe_id)['variant_id'] if approved_variant else None,
             'measurements':[{'ingredient_id':i.ingredient_id,'source_quantity':str(i.quantity),
                 'source_unit':i.unit,'target_quantity_g':None,'evidence':None,'measured_at':None,
-                'purchase_form_confirmed':False} for i in recipe.ingredients if i.ingredient_id in needs[recipe_id]]}
+                'purchase_form_confirmed':False} for i in recipe.ingredients if not approved_variant and i.ingredient_id in needs[recipe_id]]}
