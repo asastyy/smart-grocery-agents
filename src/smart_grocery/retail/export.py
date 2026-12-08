@@ -44,6 +44,8 @@ def preview_rows(preview):
             "Ингредиент": NAMES.get(line.ingredient_id, line.ingredient_id),
             "ingredient_id": line.ingredient_id,
             "recipe_id": preview.recipe_id,
+            "Режим расчета": {"empty_stock_control": "Контрольная покупка без запасов", "default": "Обычный расчет"}.get(preview.calculation_context, preview.calculation_context),
+            "Вариант по источнику": "; ".join(preview.source_choices) or None,
             "Происхождение запасов": INVENTORY_SOURCES[preview.inventory_source],
             "Дата расчета UTC": preview.generated_at.astimezone(timezone.utc).isoformat(),
             "Нужно": str(line.required_quantity), "Дома": str(line.inventory_quantity),

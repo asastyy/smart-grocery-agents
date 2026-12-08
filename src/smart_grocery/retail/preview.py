@@ -50,6 +50,8 @@ class PurchasePreview(Model):
     generated_at: datetime
     recipe_id: str | None = None
     inventory_source: InventorySource = "unknown"
+    calculation_context: str = "default"
+    source_choices: list[str] = Field(default_factory=list)
     currency: str
     mode: str
     lines: list[PreviewLine]
@@ -61,7 +63,7 @@ class PurchasePreview(Model):
     note: str = "Каталожная оценка не подтверждает наличие, аллергенный состав или возможность покупки."
 
 
-def build_purchase_preview(balances, provider, *, currency="RUB", allergies=(), mode="snapshot", now=None, recipe_id=None, measurements=(), use_references=False, inventory_source: InventorySource = "unknown"):
+def build_purchase_preview(balances, provider, *, currency="RUB", allergies=(), mode="snapshot", now=None, recipe_id=None, measurements=(), use_references=False, inventory_source: InventorySource = "unknown", calculation_context="default", source_choices=()):
     """Call once per supported identity; unknown units/food states never trigger search."""
     current = now or datetime.now(timezone.utc)
     lines = []
@@ -163,6 +165,7 @@ def build_purchase_preview(balances, provider, *, currency="RUB", allergies=(), 
     units_valid = not any("inventory_unit_mismatch" in line.issues for line in lines)
     return PurchasePreview(
         generated_at=current, recipe_id=recipe_id, inventory_source=inventory_source,
+        calculation_context=calculation_context, source_choices=list(source_choices),
         currency=currency, mode=mode, lines=lines,
         uses_reference_equivalents=any(l.reference_equivalent is not None for l in lines),
         catalogue_subtotal=catalog_sum,

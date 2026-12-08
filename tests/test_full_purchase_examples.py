@@ -21,6 +21,11 @@ def test_empty_stock_examples_do_not_claim_completeness_without_measurements(mon
     case=build_full_example(rid)
     assert not case['all_ingredients_priced'] and not case['cooking_tested']
     assert case['gaps'] and case['inventory_scenario']=='empty_no_hidden_stock'
+    assert case['preview'].calculation_context=='empty_stock_control'
+    if rid == 'ml_skillet_mac_and_cheese':
+        from smart_grocery.retail.export import preview_csv
+        assert '1%' in preview_csv(case['preview']).decode('utf-8-sig')
+        assert case['preview'].source_choices
     assert len(case['offer_coverage'])==len(case['preview'].lines)
     assert not any(x['address_stock_confirmed'] for x in case['offer_coverage'])
     assert case['preview'].catalogue_total is None and case['preview'].confirmed_total is None

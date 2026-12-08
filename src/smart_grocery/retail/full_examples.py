@@ -1,6 +1,5 @@
 """Bounded empty-stock examples; missing measurements never become guessed data."""
 from datetime import datetime
-from decimal import Decimal
 import json
 from pathlib import Path
 import re
@@ -76,6 +75,10 @@ def full_example_provider(recipe_id):
     return FullExampleProvider(recipe_id)
 
 
+def full_example_choices(recipe_id):
+    return ["Молоко 1%: явная альтернатива в исходном рецепте"] if recipe_id == "ml_skillet_mac_and_cheese" else []
+
+
 def build_full_example(recipe_id, *, people=2, measurements=()):
     if recipe_id not in CASE_IDS:
         raise ValueError('Not a control example')
@@ -87,7 +90,8 @@ def build_full_example(recipe_id, *, people=2, measurements=()):
     provider = full_example_provider(recipe_id)
     try:
         preview = build_purchase_preview(balances, provider, recipe_id=recipe_id,
-            measurements=measured, use_references=True, inventory_source='synthetic_demo_fixture')
+            measurements=measured, use_references=True, inventory_source='synthetic_demo_fixture',
+            calculation_context='empty_stock_control', source_choices=full_example_choices(recipe_id))
         offer_coverage = []
         for item in recipe.ingredients:
             try:
@@ -104,7 +108,7 @@ def build_full_example(recipe_id, *, people=2, measurements=()):
     return {'recipe_id':recipe_id,'title':recipe.title,'people':people,'recipe_fingerprint':fingerprint(recipe),
             'inventory_scenario':'empty_no_hidden_stock','all_ingredients_priced':preview.catalogue_total is not None,
             'cooking_tested':False,'source':recipe.source,
-            'source_choices': ['Молоко 1%: явная альтернатива в исходном рецепте'] if recipe_id=='ml_skillet_mac_and_cheese' else [],
+            'source_choices':preview.source_choices,
             'gaps':gaps,'offer_coverage':offer_coverage,'preview':preview}
 
 

@@ -10,11 +10,11 @@ from smart_grocery.retail.vkusvill import VkusVillProvider
 from smart_grocery.retail.mcp import MCPClient
 
 
-def render_purchase_preview(balances, *, allergies=(), currency='RUB', key='purchase', recipe_id=None, measurements=(), use_references=False, inventory_source="unknown", snapshot_factory=None, quote_context="default"):
+def render_purchase_preview(balances, *, allergies=(), currency='RUB', key='purchase', recipe_id=None, measurements=(), use_references=False, inventory_source="unknown", snapshot_factory=None, quote_context="default", source_choices=()):
     st.markdown('#### Предложения для недостающих продуктов')
     live = st.button('Обновить предложения', key=f'{key}_refresh', disabled=snapshot_factory is not None)
     signature = (tuple((x.ingredient_id, str(x.required_quantity), str(x.inventory_quantity), x.unit, x.unit_compatible)
-                       for x in balances), tuple(allergies), currency, recipe_id, tuple(m.model_dump_json() for m in measurements), use_references, inventory_source, quote_context)
+                       for x in balances), tuple(allergies), currency, recipe_id, tuple(m.model_dump_json() for m in measurements), use_references, inventory_source, quote_context, tuple(source_choices))
     cache = st.session_state.get(f'{key}_cache')
     if live or cache is None or cache['signature'] != signature:
         provider = snapshot_factory() if snapshot_factory is not None else expanded_snapshot_provider()
@@ -24,7 +24,7 @@ def render_purchase_preview(balances, *, allergies=(), currency='RUB', key='purc
             mode = 'mixed'
         try:
             with st.spinner('Получаем предложения…'):
-                preview = build_purchase_preview(balances, provider, allergies=allergies, currency=currency, mode=mode, recipe_id=recipe_id, measurements=measurements, use_references=use_references, inventory_source=inventory_source)
+                preview = build_purchase_preview(balances, provider, allergies=allergies, currency=currency, mode=mode, recipe_id=recipe_id, measurements=measurements, use_references=use_references, inventory_source=inventory_source, calculation_context=quote_context, source_choices=source_choices)
             st.session_state[f'{key}_cache'] = {'signature': signature, 'preview': preview}
         except UnaggregatedNeeds:
             st.session_state.pop(f'{key}_cache', None)
