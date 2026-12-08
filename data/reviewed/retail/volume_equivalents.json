@@ -88,5 +88,15 @@
     "source": "https://www.kingarthurbaking.com/learn/ingredient-weight-chart",
     "retrieved_at": "2026-12-08T12:04:01.934751+00:00",
     "kind": "approximate_reference_equivalent"
+  },
+  {
+    "reference_id": "cnf_tomato_onion_garlic_sauce",
+    "ingredient_id": "tomato_pasta_sauce",
+    "volume_ml": "125",
+    "mass_g": "137.4",
+    "product_form": "Готовый томатный соус для пасты с луком и чесноком",
+    "source": "https://food-nutrition.canada.ca/cnf-fce/serving-portion?id=6322",
+    "retrieved_at": "2026-12-08T13:17:10.663068+00:00",
+    "kind": "approximate_reference_equivalent"
   }
 ]

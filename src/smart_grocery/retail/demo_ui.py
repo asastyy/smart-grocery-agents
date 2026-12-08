@@ -14,7 +14,7 @@ from smart_grocery.catalog.reviewed import scale_recipe
 from smart_grocery.catalog.reviewed_ui import NAMES
 from smart_grocery.retail.demo_data import demo_recipes
 from smart_grocery.retail.scenarios import load_scenarios
-from smart_grocery.retail.full_examples import CASE_IDS, full_example_choices, full_example_provider
+from smart_grocery.retail.full_examples import CASE_IDS, full_example_choices, full_example_provider, full_example_units, full_example_references
 from smart_grocery.retail.preview_ui import render_purchase_preview
 from smart_grocery.schemas.foodcom import IngredientBalance
 
@@ -94,7 +94,8 @@ def render_recipe_purchase_demo():
                     st.session_state[f'measure_imported_{rid}'] = digest
         for item in recipe.ingredients:
             try:
-                target = SPECS[resolve_ingredient(item.ingredient_id)].unit
+                canonical = resolve_ingredient(item.ingredient_id)
+                target = full_example_units(rid).get(canonical, SPECS[canonical].unit) if full_case else SPECS[canonical].unit
             except ValueError:
                 continue
             if target != 'g' or item.unit == 'g':
@@ -123,7 +124,9 @@ def render_recipe_purchase_demo():
                             inventory_source='synthetic_demo_fixture' if full_case or st.session_state.get(f'demo_stock_{rid}') else 'manual_input',
                             snapshot_factory=(lambda: full_example_provider(rid)) if full_case else None,
                             quote_context='empty_stock_control' if full_case else 'default',
-                            source_choices=full_example_choices(rid) if full_case else ())
+                            source_choices=full_example_choices(rid) if full_case else (),
+                            retail_units=full_example_units(rid) if full_case else None,
+                            reference_overrides=full_example_references(rid) if full_case else ())
     with st.expander('Приготовление и источник'):
         st.caption(f'В исходнике {recipe.servings:g} порций. Время относится к исходной партии: до {recipe.cook_minutes} минут.')
         for step in recipe.instructions:

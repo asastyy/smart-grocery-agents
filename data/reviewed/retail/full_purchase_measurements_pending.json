@@ -16,24 +16,6 @@
           "evidence": null,
           "measured_at": null,
           "purchase_form_confirmed": false
-        },
-        {
-          "ingredient_id": "tomato_pasta_sauce",
-          "source_quantity": "118.29411825",
-          "source_unit": "ml",
-          "target_quantity_g": null,
-          "evidence": null,
-          "measured_at": null,
-          "purchase_form_confirmed": false
-        },
-        {
-          "ingredient_id": "zucchini",
-          "source_quantity": "2",
-          "source_unit": "pcs",
-          "target_quantity_g": null,
-          "evidence": null,
-          "measured_at": null,
-          "purchase_form_confirmed": false
         }
       ]
     },

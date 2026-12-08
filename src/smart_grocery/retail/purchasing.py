@@ -48,6 +48,8 @@ def eligibility_reasons(offer: ProductOffer, *, unit: str, currency: str,
         reasons.append("unknown_price")
     if offer.availability != "in_stock":
         reasons.append("out_of_stock" if offer.availability == "out_of_stock" else "availability_unknown")
+    if "produce_size_unverified" in getattr(offer, "warnings", ()):
+        reasons.append("produce_size_unverified")
     if allergies:
         if offer.allergens_status != "confirmed" or offer.allergens is None:
             reasons.append("allergens_unknown")

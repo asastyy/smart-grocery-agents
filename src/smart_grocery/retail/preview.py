@@ -63,12 +63,23 @@ class PurchasePreview(Model):
     note: str = "Каталожная оценка не подтверждает наличие, аллергенный состав или возможность покупки."
 
 
-def build_purchase_preview(balances, provider, *, currency="RUB", allergies=(), mode="snapshot", now=None, recipe_id=None, measurements=(), use_references=False, inventory_source: InventorySource = "unknown", calculation_context="default", source_choices=()):
+def build_purchase_preview(balances, provider, *, currency="RUB", allergies=(), mode="snapshot", now=None, recipe_id=None, measurements=(), use_references=False, inventory_source: InventorySource = "unknown", calculation_context="default", source_choices=(), retail_units=None, reference_overrides=()):
     """Call once per supported identity; unknown units/food states never trigger search."""
+    retail_units = dict(retail_units or {})
+    if any(key not in SPECS or unit not in ("g", "ml", "pcs") for key, unit in retail_units.items()):
+        raise ValueError("Unknown retail identity or package dimension")
     current = now or datetime.now(timezone.utc)
     lines = []
     cache = {}
     seen = set()
+    references = {}
+    for raw in reference_overrides:
+        reference = RecipeEquivalent.model_validate(raw)
+        key = (reference.ingredient_id, reference.source_unit)
+        if (not recipe_id or reference.recipe_id != recipe_id
+                or reference.ingredient_id != reference.reference.ingredient_id or key in references):
+            raise ValueError("Reference scope or ingredient identity disagrees with recipe")
+        references[key] = reference
     measures = {}
     for raw in measurements:
         measured = KitchenMeasurement.model_validate(raw)
@@ -101,7 +112,9 @@ def build_purchase_preview(balances, provider, *, currency="RUB", allergies=(), 
             line.issues.append("ingredient_not_mapped")
             continue
         line.retail_ingredient_id = canonical
-        retail_unit = SPECS[canonical].unit
+        retail_unit = retail_units.get(canonical, SPECS[canonical].unit)
+        if retail_unit != SPECS[canonical].unit and retail_unit != balance.unit:
+            raise ValueError("A retail unit override cannot invent a conversion")
         missing = balance.missing_quantity
         if retail_unit != balance.unit:
             measured = measures.get(key)
@@ -111,7 +124,7 @@ def build_purchase_preview(balances, provider, *, currency="RUB", allergies=(), 
                 line.measurement = measured
                 missing = measured.convert(missing)
             else:
-                reference = reference_for_recipe(recipe_id, balance.ingredient_id, balance.unit) if use_references and recipe_id and retail_unit == 'g' else None
+                reference = (references.get(key) or reference_for_recipe(recipe_id, balance.ingredient_id, balance.unit)) if use_references and recipe_id and retail_unit == 'g' else None
                 if reference is None:
                     line.issues.append("unit_conversion_unverified")
                     continue

@@ -11,28 +11,15 @@
       "all_ingredients_priced": false,
       "cooking_tested": false,
       "source": "https://medlineplus.gov/recipes/zucchini-pizza-boats/",
-      "source_choices": [],
+      "source_choices": [
+        "Кабачки покупаются поштучно: 2 шт в упаковке; размер овощей не подтвержден, средняя масса не используется",
+        "Выбран томатный соус для пасты с луком и чесноком; масса оценивается по соответствующей справке Health Canada"
+      ],
       "gaps": [
         {
           "ingredient_id": "parmesan",
           "quantity": "9.85784318750",
           "unit": "ml",
-          "issues": [
-            "unit_conversion_unverified"
-          ]
-        },
-        {
-          "ingredient_id": "tomato_pasta_sauce",
-          "quantity": "39.43137275",
-          "unit": "ml",
-          "issues": [
-            "unit_conversion_unverified"
-          ]
-        },
-        {
-          "ingredient_id": "zucchini",
-          "quantity": "0.6666666666666666666666666667",
-          "unit": "pcs",
           "issues": [
             "unit_conversion_unverified"
           ]
@@ -54,7 +41,7 @@
         {
           "ingredient_id": "tomato_pasta_sauce",
           "status": "saved_offers",
-          "catalogue_offer_count": 3,
+          "catalogue_offer_count": 1,
           "address_stock_confirmed": false
         },
         {
@@ -92,14 +79,6 @@
           "unit": "ml",
           "issues": [
             "unit_conversion_unverified"
-          ]
-        },
-        {
-          "ingredient_id": "salt",
-          "quantity": "0.61611519921875",
-          "unit": "ml",
-          "issues": [
-            "reference_product_form_unverified"
           ]
         }
       ],

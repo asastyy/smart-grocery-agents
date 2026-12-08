@@ -8,6 +8,7 @@ from smart_grocery.catalog.reviewed import load_reviewed_records, scale_recipe
 from smart_grocery.retail.demo_data import demo_recipes
 from smart_grocery.retail.matching import clean_text, resolve_ingredient
 from smart_grocery.retail.measurements import load_measurements
+from smart_grocery.retail.equivalents import RecipeEquivalent, ReferenceEquivalent, REFERENCE_PATH
 from smart_grocery.retail.normalization import normalize_product
 from smart_grocery.retail.preview import build_purchase_preview
 from smart_grocery.retail.scenarios import fingerprint
@@ -19,8 +20,9 @@ ROOT = Path(__file__).resolve().parents[3]
 CASE_IDS = ('ml_zucchini_pizza_boats', 'ml_skillet_mac_and_cheese')
 CAPTURE = ROOT/'fixtures/retail/full_purchase_capture_2026-12-08.json'
 # These are manually reviewed source identities, not arbitrary search results.
-SOURCE_PRODUCTS = {'tomato_pasta_sauce': {'17676', '65085', '62854'},
-                   'water': {'79663', '373', '107572'}}
+SOURCE_PRODUCTS = {'tomato_pasta_sauce': {'65085'},
+                   'water': {'79663', '373', '107572'},
+                   'zucchini': {'68894'}, 'salt': {'66801'}}
 
 
 class FullExampleProvider:
@@ -46,7 +48,7 @@ class FullExampleProvider:
                 pid = str(raw.get('id'))
                 for ingredient, ids in SOURCE_PRODUCTS.items():
                     if pid in ids:
-                        offer, issue = normalize_product(raw, ingredient, date)
+                        offer, issue = normalize_product(raw, ingredient, date, preferred_unit='pcs' if ingredient=='zucchini' else None)
                         if offer is not None:
                             self.supplement[ingredient].append(offer)
                 title = clean_text(raw.get('name', ''))
@@ -76,7 +78,25 @@ def full_example_provider(recipe_id):
 
 
 def full_example_choices(recipe_id):
-    return ["Молоко 1%: явная альтернатива в исходном рецепте"] if recipe_id == "ml_skillet_mac_and_cheese" else []
+    return (["Молоко 1%: явная альтернатива в исходном рецепте"] if recipe_id == "ml_skillet_mac_and_cheese" else
+            ["Кабачки покупаются поштучно: 2 шт в упаковке; размер овощей не подтвержден, средняя масса не используется",
+             "Выбран томатный соус для пасты с луком и чесноком; масса оценивается по соответствующей справке Health Canada"])
+
+
+def full_example_units(recipe_id):
+    return {'zucchini': 'pcs'} if recipe_id == 'ml_zucchini_pizza_boats' else {}
+
+
+def full_example_references(recipe_id):
+    if recipe_id != 'ml_zucchini_pizza_boats':
+        return []
+    recipe = next(r for r in demo_recipes() if r.recipe_id == recipe_id)
+    source = next(i for i in recipe.ingredients if i.ingredient_id == 'tomato_pasta_sauce')
+    reference = next(ReferenceEquivalent.model_validate(row) for row in json.loads(REFERENCE_PATH.read_text())
+                     if row['reference_id'] == 'cnf_tomato_onion_garlic_sauce')
+    return [RecipeEquivalent(recipe_id=recipe_id, ingredient_id=source.ingredient_id,
+        recipe_source=recipe.source, source_quantity=source.quantity, source_unit=source.unit,
+        form_evidence='Контрольный вариант: готовый томатный соус с луком и чесноком; SKU 65085', reference=reference)]
 
 
 def build_full_example(recipe_id, *, people=2, measurements=()):
@@ -91,7 +111,8 @@ def build_full_example(recipe_id, *, people=2, measurements=()):
     try:
         preview = build_purchase_preview(balances, provider, recipe_id=recipe_id,
             measurements=measured, use_references=True, inventory_source='synthetic_demo_fixture',
-            calculation_context='empty_stock_control', source_choices=full_example_choices(recipe_id))
+            calculation_context='empty_stock_control', source_choices=full_example_choices(recipe_id),
+            retail_units=full_example_units(recipe_id), reference_overrides=full_example_references(recipe_id))
         offer_coverage = []
         for item in recipe.ingredients:
             try:
@@ -116,7 +137,7 @@ def measurement_template(recipe_id):
     if recipe_id not in CASE_IDS:
         raise ValueError('Not a control example')
     recipe = next(r for r in demo_recipes() if r.recipe_id == recipe_id)
-    needs = {'ml_zucchini_pizza_boats': ('zucchini','tomato_pasta_sauce','parmesan'),
+    needs = {'ml_zucchini_pizza_boats': ('parmesan',),
              'ml_skillet_mac_and_cheese': ('dry_macaroni','mustard_powder')}
     return {'recipe_id':recipe_id,'recipe_fingerprint':fingerprint(recipe),
             'source':recipe.source,'source_servings':str(recipe.servings),
