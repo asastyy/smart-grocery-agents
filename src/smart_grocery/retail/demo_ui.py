@@ -14,7 +14,7 @@ from smart_grocery.catalog.reviewed import scale_recipe
 from smart_grocery.catalog.reviewed_ui import NAMES
 from smart_grocery.retail.demo_data import demo_recipes
 from smart_grocery.retail.scenarios import load_scenarios
-from smart_grocery.retail.full_examples import CASE_IDS, full_example_provider
+from smart_grocery.retail.full_examples import CASE_IDS, full_example_choices, full_example_provider
 from smart_grocery.retail.preview_ui import render_purchase_preview
 from smart_grocery.schemas.foodcom import IngredientBalance
 
@@ -122,7 +122,8 @@ def render_recipe_purchase_demo():
     render_purchase_preview(balances, key='recipe_purchase', recipe_id=rid, measurements=measurements, use_references=use_references,
                             inventory_source='synthetic_demo_fixture' if full_case or st.session_state.get(f'demo_stock_{rid}') else 'manual_input',
                             snapshot_factory=(lambda: full_example_provider(rid)) if full_case else None,
-                            quote_context='full-example' if full_case else 'default')
+                            quote_context='empty_stock_control' if full_case else 'default',
+                            source_choices=full_example_choices(rid) if full_case else ())
     with st.expander('Приготовление и источник'):
         st.caption(f'В исходнике {recipe.servings:g} порций. Время относится к исходной партии: до {recipe.cook_minutes} минут.')
         for step in recipe.instructions:
