@@ -12,6 +12,7 @@ from smart_grocery.tools.grocery_provider import GroceryProvider, ProviderUnavai
 from smart_grocery.retail.models import RetailOffer
 from smart_grocery.retail.purchasing import eligibility_reasons, quote_packages
 from smart_grocery.tools.inventory import available_inventory
+from smart_grocery.tools.exclusions import expand_exclusions
 from smart_grocery.tools.personalization import personalize_recipes
 from smart_grocery.workflow.foodcom import run_candidate_loop
 
@@ -33,7 +34,7 @@ def _shop_for_ingredients(
 ) -> ShoppingList:
     lines = []
     subtotal = Decimal("0.00")
-    allergies = set(profile.allergies)
+    allergies = expand_exclusions(profile.allergies)
     for balance in balances:
         missing = balance.missing_quantity
         if not missing:
@@ -64,7 +65,7 @@ def _shop_for_ingredients(
                     or not _meets_allergy_constraint(offer, allergies)):
                 continue
             if isinstance(offer, RetailOffer) and eligibility_reasons(
-                    offer, unit=line.unit, currency=profile.currency, allergies=tuple(profile.allergies)):
+                    offer, unit=line.unit, currency=profile.currency, allergies=tuple(sorted(allergies))):
                 continue
             quote = quote_packages(offer, missing)
             count, cost = quote.package_count, quote.total
@@ -97,7 +98,12 @@ def run_integration_workflow(
     as_of: date | None = None,
     mock_planner: bool = False,
     slots: tuple[str, ...] = ("lunch", "dinner"),
+    planner_override=None,
+    use_critic_with_override: bool = False,
+    trace_out: list | None = None,
 ) -> IntegrationResult:
+    if mock_planner and planner_override is not None:
+        raise ValueError("Choose either mock_planner or planner_override")
     if not slots or len(set(slots)) != len(slots) or not set(slots) <= {"breakfast", "lunch", "dinner"}:
         raise ValueError("Invalid requested meal slots")
     today = as_of if as_of is not None else date.today()
@@ -144,7 +150,7 @@ def run_integration_workflow(
     recommendations: list[str] = []
 
     def enrich_feedback(assessment: dict) -> list[str]:
-        if mock_planner:
+        if mock_planner or (planner_override is not None and not use_critic_with_override):
             return []
         from smart_grocery.agents.critic import critique_context
         advice = critique_context(
@@ -158,9 +164,9 @@ def run_integration_workflow(
         recommendations.extend(advice)
         return advice
 
-    planner = partial(plan_meals, mock=True) if mock_planner else None
+    planner = partial(plan_meals, mock=True) if mock_planner else planner_override
     run = run_candidate_loop(request_data, candidates, assess, planner=planner,
-                             feedback_enricher=enrich_feedback, slots=slots)
+                             feedback_enricher=enrich_feedback, slots=slots, trace_out=trace_out)
     final = run["assessment"]
     return IntegrationResult(
         plan=MealPlan.model_validate({**run["plan"], "days": days, "planned_ingredients": final["planned_ingredients"]}),

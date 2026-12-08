@@ -102,6 +102,7 @@ def _plan_core(
     *,
     meal_count: int,
     mock: bool = False,
+    telemetry: list | None = None,
 ) -> PlanResponse:
     """Return only validated candidate IDs; arithmetic stays outside the LLM."""
     if meal_count < 1 or meal_count > 14:
@@ -109,6 +110,8 @@ def _plan_core(
     request_data = _as_dict(request)
     normalized = normalize_candidates(candidates)
     if mock or os.getenv("MOCK_LLM", "true").lower() == "true":
+        if telemetry is not None:
+            telemetry.append({"event": "mock"})
         return _mock_plan(normalized, meal_count)
 
     api_key = os.getenv("LLM_API_KEY")
@@ -161,6 +164,8 @@ def _plan_core(
                     raise ValueError("Planner returned an unknown recipe ID")
                 return result
             except (IndexError, TypeError, ValidationError, ValueError):
+                if telemetry is not None:
+                    telemetry.append({"event": "invalid_response", "attempt": attempt + 1})
                 if attempt == 0:
                     messages.append({
                         "role": "user",
@@ -168,6 +173,8 @@ def _plan_core(
                         "Use only candidate recipe IDs; repeats are allowed.",
                     })
     fallback = _mock_plan(normalized, meal_count)
+    if telemetry is not None:
+        telemetry.append({"event": "fallback"})
     return fallback.model_copy(update={
         "reasoning_summary": "LLM output was invalid twice; used a deterministic candidate-only fallback.",
     })
@@ -189,6 +196,7 @@ def plan_meals(
     *,
     slots: Sequence[str] = ("dinner",),
     mock: bool = False,
+    telemetry: list | None = None,
 ) -> dict[str, Any]:
     """v2 adapter for the Food.com contract without changing shared schemas yet."""
     request_data = _as_dict(request)
@@ -199,7 +207,7 @@ def plan_meals(
     if not slots or any(not isinstance(slot, str) or not slot for slot in slots):
         raise ValueError("slots must contain at least one non-empty name")
 
-    result = _plan_core(request_data, candidates, feedback, meal_count=days * len(slots), mock=mock)
+    result = _plan_core(request_data, candidates, feedback, meal_count=days * len(slots), mock=mock, telemetry=telemetry)
     servings = request_data.get("people", request_data.get("servings", 1))
     if not isinstance(servings, int) or servings < 1:
         raise ValueError("request.people or request.servings must be a positive integer")
@@ -210,3 +218,14 @@ def plan_meals(
         )
     ]
     return {"meals": meals, "reasoning_summary": result.reasoning_summary}
+
+
+def plan_meals_algorithmic(request, candidates, feedback=None, *, slots=("dinner",)):
+    """Choose the already filtered, ranked candidates without an API call.
+
+    Feedback does not change the ranking; Python validation still reports any
+    unsatisfied budget or shopping constraints.
+    """
+    result = plan_meals(request, candidates, feedback, slots=slots, mock=True)
+    result["reasoning_summary"] = "Algorithmic baseline: sequential ranked candidates; no LLM call."
+    return result

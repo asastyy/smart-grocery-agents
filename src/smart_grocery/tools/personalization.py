@@ -7,6 +7,7 @@ from smart_grocery.schemas.foodcom import Recipe
 from smart_grocery.schemas.integration import InventoryItem, UserProfile
 from smart_grocery.schemas.personalization import PersonalizationResult, RecipeDecision
 from smart_grocery.tools.inventory import available_inventory
+from smart_grocery.tools.exclusions import expand_exclusions
 
 
 def _normalise(values: Sequence[str]) -> set[str]:
@@ -23,7 +24,7 @@ def evaluate_recipe(
     """Apply safety constraints first, then score preferences and usable stock."""
     ingredient_ids = {item.ingredient_id for item in recipe.ingredients}
     hard_reasons: list[str] = []
-    allergies = set(profile.allergies)
+    allergies = expand_exclusions(profile.allergies)
 
     if allergies:
         if allergies.intersection(ingredient_ids):
@@ -32,7 +33,7 @@ def evaluate_recipe(
             hard_reasons.append("allergen_data_unknown")
         elif allergies.intersection(recipe.allergens):
             hard_reasons.append("allergen_conflict")
-    if set(profile.disliked_ingredients).intersection(ingredient_ids):
+    if expand_exclusions(profile.disliked_ingredients).intersection(ingredient_ids):
         hard_reasons.append("disliked_ingredient")
     required_diets = _normalise(profile.dietary_pattern)
     if required_diets and not required_diets.issubset(_normalise(recipe.tags)):
