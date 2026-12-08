@@ -78,5 +78,15 @@
     "source": "https://www.kingarthurbaking.com/learn/ingredient-weight-chart",
     "retrieved_at": "2026-12-04T18:56:15.889877+00:00",
     "kind": "approximate_reference_equivalent"
+  },
+  {
+    "reference_id": "kab_table_salt",
+    "ingredient_id": "salt",
+    "volume_ml": "14.78676478125",
+    "mass_g": "18",
+    "product_form": "Мелкая столовая соль, не крупная и не хлопья",
+    "source": "https://www.kingarthurbaking.com/learn/ingredient-weight-chart",
+    "retrieved_at": "2026-12-08T12:04:01.934751+00:00",
+    "kind": "approximate_reference_equivalent"
   }
 ]

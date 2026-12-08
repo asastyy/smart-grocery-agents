@@ -14,6 +14,7 @@ from smart_grocery.catalog.reviewed import scale_recipe
 from smart_grocery.catalog.reviewed_ui import NAMES
 from smart_grocery.retail.demo_data import demo_recipes
 from smart_grocery.retail.scenarios import load_scenarios
+from smart_grocery.retail.full_examples import CASE_IDS, full_example_provider
 from smart_grocery.retail.preview_ui import render_purchase_preview
 from smart_grocery.schemas.foodcom import IngredientBalance
 
@@ -44,21 +45,31 @@ def render_recipe_purchase_demo():
         st.warning('Состав рецептов не подтвержден для аллергий. Подбор товаров остановлен.')
         return
     st.caption('Данные сверены с источником; пробное приготовление не проводилось. Количества запасов вводятся в единицах рецепта.')
+    full_case = rid in CASE_IDS and st.checkbox('Контрольная покупка без домашних запасов', key=f'full_case_{rid}')
+    if full_case:
+        st.caption('Цены закреплены в сохраненных ответах. Неизвестные массы и неподходящие товары не подменяются.')
+        if rid == 'ml_skillet_mac_and_cheese':
+            st.caption('Выбран разрешенный исходником вариант с молоком 1%.')
     cases = {x['recipe_id']: x for x in load_scenarios()}
     left, right = st.columns(2)
-    if rid in cases:
+    if rid in cases and not full_case:
         left.button('Пример с запасами', key='retail_load_example', on_click=_load_example,
                     args=(cases[rid],), help='Учебные запасы на 2 порции; справочные массы включены.')
-    right.button('Очистить запасы', key='retail_clear_stock', on_click=_clear_stock, args=(recipe,))
-    if st.session_state.get(f'demo_stock_{rid}'):
+    if not full_case:
+        right.button('Очистить запасы', key='retail_clear_stock', on_click=_clear_stock, args=(recipe,))
+    if not full_case and st.session_state.get(f'demo_stock_{rid}'):
         st.caption('Запасы загружены из учебного примера, а не из данных пользователя. Их можно изменить ниже.')
     balances = []
-    with st.expander('Указать домашние запасы'):
-        for item in scale_recipe(recipe, people):
-            amount = st.number_input(f'{NAMES[item.ingredient_id]} · дома, {UNITS[item.unit]}', min_value=0.0,
-                                     value=0.0, key=f'stock_{rid}_{item.ingredient_id}_{item.unit}')
-            balances.append(IngredientBalance(ingredient_id=item.ingredient_id, unit=item.unit,
-                            required_quantity=item.quantity, inventory_quantity=Decimal(str(amount))))
+    if full_case:
+        balances = [IngredientBalance(ingredient_id=item.ingredient_id, unit=item.unit,
+                    required_quantity=item.quantity, inventory_quantity=0) for item in scale_recipe(recipe, people)]
+    else:
+        with st.expander('Указать домашние запасы'):
+            for item in scale_recipe(recipe, people):
+                amount = st.number_input(f'{NAMES[item.ingredient_id]} · дома, {UNITS[item.unit]}', min_value=0.0,
+                                         value=0.0, key=f'stock_{rid}_{item.ingredient_id}_{item.unit}')
+                balances.append(IngredientBalance(ingredient_id=item.ingredient_id, unit=item.unit,
+                                required_quantity=item.quantity, inventory_quantity=Decimal(str(amount))))
     use_references = st.checkbox('Использовать справочные массы', value=True, key='retail_recipe_references')
     measurements = []
     with st.expander('Измерения для перевода в граммы'):
@@ -109,7 +120,9 @@ def render_recipe_purchase_demo():
                 file_name=f'measurements-{rid}.json', mime='application/json', key=f'measure_save_{rid}')
         st.caption('Пустое поле или неподтвержденное измерение не заменяет неизвестную массу.')
     render_purchase_preview(balances, key='recipe_purchase', recipe_id=rid, measurements=measurements, use_references=use_references,
-                            inventory_source='synthetic_demo_fixture' if st.session_state.get(f'demo_stock_{rid}') else 'manual_input')
+                            inventory_source='synthetic_demo_fixture' if full_case or st.session_state.get(f'demo_stock_{rid}') else 'manual_input',
+                            snapshot_factory=(lambda: full_example_provider(rid)) if full_case else None,
+                            quote_context='full-example' if full_case else 'default')
     with st.expander('Приготовление и источник'):
         st.caption(f'В исходнике {recipe.servings:g} порций. Время относится к исходной партии: до {recipe.cook_minutes} минут.')
         for step in recipe.instructions:

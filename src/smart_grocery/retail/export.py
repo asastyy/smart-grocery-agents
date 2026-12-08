@@ -6,6 +6,7 @@ import io
 from smart_grocery.catalog.reviewed_ui import NAMES
 
 ISSUES = {
+    "reference_product_form_unverified": "Форма товара не подтверждена для справочного перевода массы",
     "reference_mass_estimate": "Масса и число упаковок определены приблизительно по справочнику",
     "ingredient_not_mapped": "Нет проверенного соответствия товару",
     "unit_conversion_unverified": "Нельзя перевести единицы без подтвержденных данных",

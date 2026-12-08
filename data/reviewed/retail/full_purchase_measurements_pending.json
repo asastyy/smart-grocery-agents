@@ -1,0 +1,68 @@
+{
+  "status": "pending_not_actual_measurements",
+  "cases": [
+    {
+      "recipe_id": "ml_zucchini_pizza_boats",
+      "recipe_fingerprint": "aae501b942da3dbfafad7a07c7cc0a2d2607162d7412ded2c248c0e2de3102ff",
+      "source": "https://medlineplus.gov/recipes/zucchini-pizza-boats/",
+      "source_servings": "6",
+      "status": "awaiting_real_measurements_not_an_import_file",
+      "measurements": [
+        {
+          "ingredient_id": "parmesan",
+          "source_quantity": "29.57352956250",
+          "source_unit": "ml",
+          "target_quantity_g": null,
+          "evidence": null,
+          "measured_at": null,
+          "purchase_form_confirmed": false
+        },
+        {
+          "ingredient_id": "tomato_pasta_sauce",
+          "source_quantity": "118.29411825",
+          "source_unit": "ml",
+          "target_quantity_g": null,
+          "evidence": null,
+          "measured_at": null,
+          "purchase_form_confirmed": false
+        },
+        {
+          "ingredient_id": "zucchini",
+          "source_quantity": "2",
+          "source_unit": "pcs",
+          "target_quantity_g": null,
+          "evidence": null,
+          "measured_at": null,
+          "purchase_form_confirmed": false
+        }
+      ]
+    },
+    {
+      "recipe_id": "ml_skillet_mac_and_cheese",
+      "recipe_fingerprint": "bddb7d148b92b61f060d4546e1dc4261e23fcd64a82f53823d202a0fdb8ea4af",
+      "source": "https://medlineplus.gov/recipes/skillet-mac-and-cheese/",
+      "source_servings": "4",
+      "status": "awaiting_real_measurements_not_an_import_file",
+      "measurements": [
+        {
+          "ingredient_id": "dry_macaroni",
+          "source_quantity": "354.88235475",
+          "source_unit": "ml",
+          "target_quantity_g": null,
+          "evidence": null,
+          "measured_at": null,
+          "purchase_form_confirmed": false
+        },
+        {
+          "ingredient_id": "mustard_powder",
+          "source_quantity": "1.2322303984375",
+          "source_unit": "ml",
+          "target_quantity_g": null,
+          "evidence": null,
+          "measured_at": null,
+          "purchase_form_confirmed": false
+        }
+      ]
+    }
+  ]
+}
