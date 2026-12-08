@@ -158,7 +158,7 @@ def test_reviewed_catalog_and_allergy_stop_in_streamlit(monkeypatch):
     app.radio(key='catalog_dataset').set_value('Подготовленные 50').run()
     assert not app.exception and app.dataframe
     assert any('не подтвержден' in c.value for c in app.caption)
-    app.radio(key='section').set_value('Профиль и запасы').run()
+    app.radio(key='section').set_value('Демо: профиль и запасы').run()
     app.selectbox(key='sprint_recipe_source').set_value('Рецепты с проверенными данными · 50').run()
     app.button(key='sprint_submit').click().run()
     assert not app.exception and not app.metric

@@ -8,5 +8,7 @@ services:
         required: false
     volumes:
       - catalog-cache:/app/outputs
+      - household-state:/app/state
 volumes:
   catalog-cache:
+  household-state:
