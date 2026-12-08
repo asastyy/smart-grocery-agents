@@ -1,0 +1,72 @@
+[
+  {
+    "recipe_id": "ml_zucchini_pizza_boats",
+    "variant_id": "ml_zucchini_pizza_boats_reviewed_variant_v1",
+    "base_recipe_fingerprint": "aae501b942da3dbfafad7a07c7cc0a2d2607162d7412ded2c248c0e2de3102ff",
+    "source": "https://medlineplus.gov/recipes/zucchini-pizza-boats/",
+    "title": "Лодочки из кабачков с сыром — натертый пармезан",
+    "ingredient_changes": [],
+    "instructions": [
+      "Разрежьте кабачки вдоль пополам и ложкой уберите мягкую семенную часть. Выложите половинки в форму.",
+      "Наполните соусом для пасты, посыпьте моцареллой и натертым пармезаном. Запекайте при 350 °F 25–30 минут до мягкости кабачка и румяного сыра."
+    ],
+    "choices": [
+      "Пармезан выбран в натертом виде: уточнение команды, а не буквальная форма из исходника; справка King Arthur Baking"
+    ],
+    "references": [
+      {
+        "ingredient_id": "parmesan",
+        "reference_id": "kab_grated_parmesan"
+      }
+    ],
+    "user_approved": true,
+    "physical_cooking_tested": false,
+    "nutrition_recalculated": false
+  },
+  {
+    "recipe_id": "ml_skillet_mac_and_cheese",
+    "variant_id": "ml_skillet_mac_and_cheese_reviewed_variant_v1",
+    "base_recipe_fingerprint": "bddb7d148b92b61f060d4546e1dc4261e23fcd64a82f53823d202a0fdb8ea4af",
+    "source": "https://medlineplus.gov/recipes/skillet-mac-and-cheese/",
+    "title": "Макароны с сыром в одной сковороде — цельнозерновые рожки и готовая горчица",
+    "ingredient_changes": [
+      {
+        "from_id": "dry_macaroni",
+        "to_id": "dry_wholegrain_spelt_elbows",
+        "source_quantity": "354.88235475",
+        "quantity": "354.88235475",
+        "unit": "ml"
+      },
+      {
+        "from_id": "mustard_powder",
+        "to_id": "prepared_dijon_mustard",
+        "source_quantity": "1.2322303984375",
+        "quantity": "4.92892159375",
+        "unit": "ml"
+      }
+    ],
+    "instructions": [
+      "В антипригарной сковороде доведите воду до кипения. Добавьте сухие цельнозерновые рожки из полбы и масло. Накройте и варите на слабом огне 5 минут, воду не сливайте.",
+      "Разведите муку, соль и готовую горчицу частью молока, затем добавьте остальное молоко. Доварите макароны без крышки до почти полного впитывания воды.",
+      "Вмешайте молочную смесь и сыр. Готовьте, помешивая, пока сыр не расплавится, а соус не загустеет."
+    ],
+    "choices": [
+      "Цельнозерновая паста разрешена исходником; выбраны сухие рожки из полбы SKU 99466; масса оценена по общей справке цельнозерновых рожков, без взвешивания этой марки",
+      "Вместо 1/4 ч. л. горчичного порошка выбрана 1 ч. л. готовой горчицы — явная альтернатива исходника; SKU 62717; масса оценена по общей справке готовой коричневой горчицы",
+      "Время из исходного рецепта служит ориентиром; готовность и время варки выбранной пасты нужно сверять по упаковке, приготовление варианта не проверено"
+    ],
+    "references": [
+      {
+        "ingredient_id": "dry_wholegrain_spelt_elbows",
+        "reference_id": "cnf_wholegrain_spelt_elbows_estimate"
+      },
+      {
+        "ingredient_id": "prepared_dijon_mustard",
+        "reference_id": "cnf_prepared_dijon_mustard_estimate"
+      }
+    ],
+    "user_approved": true,
+    "physical_cooking_tested": false,
+    "nutrition_recalculated": false
+  }
+]

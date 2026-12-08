@@ -98,5 +98,35 @@
     "source": "https://food-nutrition.canada.ca/cnf-fce/serving-portion?id=6322",
     "retrieved_at": "2026-12-08T13:17:10.663068+00:00",
     "kind": "approximate_reference_equivalent"
+  },
+  {
+    "reference_id": "kab_grated_parmesan",
+    "ingredient_id": "parmesan",
+    "volume_ml": "118.29411825",
+    "mass_g": "50",
+    "product_form": "Натертый пармезан; натереть перед отмериванием",
+    "source": "https://www.kingarthurbaking.com/learn/ingredient-weight-chart",
+    "retrieved_at": "2026-12-08T14:14:15.188205+00:00",
+    "kind": "approximate_reference_equivalent"
+  },
+  {
+    "reference_id": "cnf_wholegrain_spelt_elbows_estimate",
+    "ingredient_id": "dry_wholegrain_spelt_elbows",
+    "volume_ml": "250",
+    "mass_g": "110.9",
+    "product_form": "Сухие цельнозерновые рожки; общая справка для пшеницы, для полбы и конкретной марки масса приблизительная",
+    "source": "https://aliments-nutrition.canada.ca/cnf-fce/serving-portion?id=4456",
+    "retrieved_at": "2026-12-08T14:14:15.188205+00:00",
+    "kind": "approximate_reference_equivalent"
+  },
+  {
+    "reference_id": "cnf_prepared_dijon_mustard_estimate",
+    "ingredient_id": "prepared_dijon_mustard",
+    "volume_ml": "5",
+    "mass_g": "5.2",
+    "product_form": "Готовая горчица; общая справка для коричневой горчицы, для дижонской марки масса приблизительная",
+    "source": "https://food-nutrition.canada.ca/cnf-fce/serving-portion?id=1135",
+    "retrieved_at": "2026-12-08T14:14:15.188205+00:00",
+    "kind": "approximate_reference_equivalent"
   }
 ]
