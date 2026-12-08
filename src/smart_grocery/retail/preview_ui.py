@@ -4,7 +4,7 @@ from decimal import Decimal
 import streamlit as st
 
 from smart_grocery.retail.export import preview_csv, preview_rows
-from smart_grocery.retail.preview import ResilientProvider, build_purchase_preview
+from smart_grocery.retail.preview import ResilientProvider, UnaggregatedNeeds, build_purchase_preview
 from smart_grocery.retail.snapshot import expanded_snapshot_provider
 from smart_grocery.retail.vkusvill import VkusVillProvider
 from smart_grocery.retail.mcp import MCPClient
@@ -26,6 +26,10 @@ def render_purchase_preview(balances, *, allergies=(), currency='RUB', key='purc
             with st.spinner('Получаем предложения…'):
                 preview = build_purchase_preview(balances, provider, allergies=allergies, currency=currency, mode=mode, recipe_id=recipe_id, measurements=measurements, use_references=use_references, inventory_source=inventory_source)
             st.session_state[f'{key}_cache'] = {'signature': signature, 'preview': preview}
+        except UnaggregatedNeeds:
+            st.session_state.pop(f'{key}_cache', None)
+            st.error('Один продукт указан несколько раз. Расчет покупки остановлен, чтобы не учесть запасы и упаковки повторно.')
+            return
         finally:
             provider.close()
     else:

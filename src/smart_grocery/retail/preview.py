@@ -15,6 +15,10 @@ from smart_grocery.schemas.integration import ProductOffer
 from smart_grocery.tools.grocery_provider import ProviderUnavailable
 
 
+class UnaggregatedNeeds(ValueError):
+    """Stock ownership is ambiguous until identical ingredient needs are combined."""
+
+
 class OfferQuote(Model):
     offer: RetailOffer | ProductOffer
     quote: PackageQuote | None = None
@@ -75,9 +79,13 @@ def build_purchase_preview(balances, provider, *, currency="RUB", allergies=(), 
     for raw in balances:
         balance = IngredientBalance.model_validate(raw)
         key = (balance.ingredient_id, balance.unit)
-        if key in seen:
-            raise ValueError("Aggregate ingredient balances before quoting whole packages")
-        seen.add(key)
+        try:
+            identity_key = (resolve_ingredient(balance.ingredient_id), balance.unit)
+        except ValueError:
+            identity_key = key
+        if identity_key in seen:
+            raise UnaggregatedNeeds("Aggregate ingredient balances, including reviewed aliases, before quoting whole packages")
+        seen.add(identity_key)
         line = PreviewLine(**balance.model_dump(), missing_quantity=balance.missing_quantity, mode=mode)
         lines.append(line)
         if not balance.unit_compatible:
