@@ -69,29 +69,51 @@ def _list(text: str) -> list[str]:
     return [value.strip().casefold() for value in text.split(",") if value.strip()]
 
 
+def _excluded_ingredients(text: str) -> list[str]:
+    ingredient_ids = []
+    for value in _list(text):
+        matches = [
+            ingredient_id for ingredient_id, name in NAMES.items()
+            if name.casefold() == value
+        ]
+        ingredient_ids.extend(matches or [value])
+    return list(dict.fromkeys(ingredient_ids))
+
+
 def _profile_form(store: HouseholdStore, profile: UserProfile) -> None:
     st.subheader("Профиль")
     with st.form("household_profile"):
         people = st.number_input("Количество человек", min_value=1, value=profile.household_size)
         budget = st.number_input("Бюджет, ₽", min_value=0.0, value=float(profile.budget))
         minutes = st.number_input("Время на блюдо, мин", min_value=1, value=profile.max_cooking_time)
-        allergies = st.text_input("Аллергены", ", ".join(profile.allergies))
-        exclusions = st.text_input("Исключить продукты", ", ".join(profile.disliked_ingredients))
+        allergies = st.text_input(
+            "Аллергены", ", ".join(profile.allergies),
+            help="Укажите коды аллергенов через запятую. Например, peanut.",
+        )
+        exclusions = st.text_input(
+            "Исключить продукты", ", ".join(profile.disliked_ingredients),
+            help="Укажите названия из каталога или коды продуктов через запятую. Например, кабачок, mushroom.",
+        )
         with st.expander("Пищевые предпочтения"):
             diet = st.text_input("Теги диеты", ", ".join(profile.dietary_pattern))
             cuisines = st.text_input("Кухни", ", ".join(profile.preferred_cuisines))
             goals = st.text_input("Цели питания", ", ".join(profile.goals))
-        st.caption("Укажите идентификаторы через запятую, например peanut, mushroom, high_protein.")
+        st.caption("Предпочтения сопоставляются с метками рецептов. Разделяйте значения запятыми.")
         if st.form_submit_button("Сохранить профиль", key="household_save_profile"):
             try:
                 updated = UserProfile(
                     user_id=profile.user_id, household_size=people, budget=budget,
                     currency=profile.currency, max_cooking_time=minutes,
-                    allergies=_list(allergies), disliked_ingredients=_list(exclusions),
+                    allergies=_list(allergies), disliked_ingredients=_excluded_ingredients(exclusions),
                     dietary_pattern=_list(diet), preferred_cuisines=_list(cuisines), goals=_list(goals),
                 )
-            except ValidationError:
-                st.error("Проверьте значения и идентификаторы аллергенов и исключений.")
+            except ValidationError as error:
+                messages = {
+                    "allergies": "В поле «Аллергены» укажите коды аллергенов, например peanut.",
+                    "disliked_ingredients": "В поле «Исключить продукты» укажите название из каталога или код, например zucchini.",
+                }
+                for field in dict.fromkeys(issue["loc"][0] for issue in error.errors()):
+                    st.error(messages.get(field, "Проверьте значения в профиле."))
             else:
                 store.save_profile(updated)
                 st.session_state["household_notice"] = "Профиль сохранён."

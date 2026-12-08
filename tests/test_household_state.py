@@ -143,6 +143,29 @@ def test_main_screen_restores_saved_stock_and_plan(tmp_path, monkeypatch):
     assert not fresh_session.exception and not fresh_session.dataframe
 
 
+def test_profile_saves_russian_catalog_names_as_ingredient_ids(tmp_path, monkeypatch):
+    db_path = tmp_path / "app.sqlite3"
+    monkeypatch.setenv("GROCERY_STATE_DB", str(db_path))
+    monkeypatch.setenv("GROCERY_DEMO_ONLY", "false")
+    app = AppTest.from_file(ROOT / "app.py", default_timeout=30).run()
+    app.button(key="household_create").click().run()
+    user_id = app.session_state["household_id"]
+
+    next(widget for widget in app.text_input if widget.label == "Исключить продукты").set_value("Кабачок, mushroom")
+    next(widget for widget in app.text_input if widget.label == "Кухни").set_value("итальянская")
+    next(widget for widget in app.text_input if widget.label == "Цели питания").set_value("здоровье")
+    app.button(key="household_save_profile").click().run()
+
+    assert not app.exception and not app.error
+    store = HouseholdStore(db_path)
+    assert store.load(user_id).profile.disliked_ingredients == ["zucchini", "mushroom"]
+
+    next(widget for widget in app.text_input if widget.label == "Исключить продукты").set_value("неизвестный продукт")
+    app.button(key="household_save_profile").click().run()
+    assert any("Исключить продукты" in error.value for error in app.error)
+    assert store.load(user_id).profile.disliked_ingredients == ["zucchini", "mushroom"]
+
+
 def test_demo_mode_excludes_personal_profiles(tmp_path, monkeypatch):
     db_path = tmp_path / "demo.sqlite3"
     monkeypatch.setenv("GROCERY_STATE_DB", str(db_path))
