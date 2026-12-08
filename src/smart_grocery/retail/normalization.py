@@ -36,8 +36,15 @@ def _convert(value, unit: str) -> tuple[Decimal, str]:
     return (amount * factor).quantize(Decimal("0.001")), base
 
 
-def _package(raw: dict, ingredient_id: str) -> tuple[Decimal, str, str]:
+COUNT_PRODUCE = frozenset({'banana', 'zucchini', 'onion', 'garlic', 'bell_pepper', 'green_bell_pepper',
+                           'celery', 'fresh_basil', 'raspberry', 'tomato'})
+
+
+def _package(raw: dict, ingredient_id: str, preferred_unit=None) -> tuple[Decimal, str, str]:
     spec = SPECS[ingredient_id]
+    if preferred_unit is not None and not (preferred_unit == 'pcs' and ingredient_id in COUNT_PRODUCE):
+        raise UnusableOffer('unsupported_package_dimension')
+    target_unit = preferred_unit or spec.unit
     if clean_text(raw.get("unit", "")) not in ("шт", "pcs"):
         raise UnusableOffer("variable_weight_price_not_package")
     title = clean_text(raw.get("name", ""))
@@ -45,7 +52,7 @@ def _package(raw: dict, ingredient_id: str) -> tuple[Decimal, str, str]:
         raise UnusableOffer("multipack_requires_review")
     amounts = re.findall(r"(?<![\w.])(\d+(?:[.,]\d+)?)\s*(кг|kg|мл|ml|г|g|л|l|шт|pcs)(?!\w)", title)
     compatible = [_convert(value, unit) for value, unit in amounts]
-    compatible = [(value, unit) for value, unit in compatible if unit == spec.unit]
+    compatible = [(value, unit) for value, unit in compatible if unit == target_unit]
     if len(set(compatible)) > 1:
         raise UnusableOffer("ambiguous_package_size")
     if compatible:
@@ -56,7 +63,7 @@ def _package(raw: dict, ingredient_id: str) -> tuple[Decimal, str, str]:
             if weight_unit == unit and weight_quantity != quantity:
                 raise UnusableOffer("conflicting_package_size")
         return quantity, unit, "title"
-    if spec.unit == "pcs":
+    if target_unit == "pcs":
         description = clean_text(raw.get("description", ""))
         match = re.search(r"в упаковке\s+(\d+)\s*(десятк|десяток|шт)", description)
         if match:
@@ -70,7 +77,7 @@ def _package(raw: dict, ingredient_id: str) -> tuple[Decimal, str, str]:
     weight = raw.get("weight")
     if isinstance(weight, dict):
         quantity, unit = _convert(weight.get("value"), clean_text(weight.get("unit", "")))
-        if unit == spec.unit:
+        if unit == target_unit:
             return quantity, unit, "weight"
     # In particular: 0.5 kg of oil is NOT 500 ml. Unknown remains unknown.
     raise UnusableOffer("package_quantity_unverified")
@@ -93,7 +100,7 @@ def _label_text(raw: dict, prefix: str) -> str | None:
 
 
 def normalize_product(raw: dict, ingredient_id: str, retrieved_at: datetime, *,
-                      personalized: bool = False) -> tuple[RetailOffer | None, NormalizationIssue | None]:
+                      personalized: bool = False, preferred_unit: str | None = None) -> tuple[RetailOffer | None, NormalizationIssue | None]:
     if not isinstance(raw, dict):
         return None, NormalizationIssue(product_id="unknown", code="invalid_product_fields", message="Expected a product object")
     product_id = str(raw.get("id", "unknown"))
@@ -103,8 +110,10 @@ def normalize_product(raw: dict, ingredient_id: str, retrieved_at: datetime, *,
         match = match_product(ingredient_id, raw.get("name", ""))
         if match.status != "accepted":
             raise UnusableOffer("match_" + match.status)
-        quantity, unit, package_source = _package(raw, ingredient_id)
+        quantity, unit, package_source = _package(raw, ingredient_id, preferred_unit)
         warnings = []
+        if ingredient_id in COUNT_PRODUCE and unit == "pcs":
+            warnings.append("produce_size_unverified")
         price = raw.get("price")
         if not isinstance(price, dict):
             raise UnusableOffer("invalid_price_structure")

@@ -2877,6 +2877,710 @@
         }
       },
       "retrieved_at": "2026-12-08T12:06:12.788965+00:00"
+    },
+    {
+      "tool": "vkusvill_product_details",
+      "arguments": {
+        "id": 68894
+      },
+      "response": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"ok\":true,\"data\":{\"id\":68894,\"name\":\"Кабачки, 2 шт\",\"slug\":\"kabachki\",\"description\":\"Все гениальное – просто! Если нет времени и желания создавать кулинарные шедевры, простой, но очень вкусный кабачок – беспроигрышный вариант. Как этот овощ ни приготовь, его нежная текстура и мягкий вкус с травянистой ноткой будут приятно удивлять снова и снова. Его можно пожарить или потушить с ароматными специями, сделать потрясающие закуски или салаты. А самое главное – необходим минимум усилий. Калорийность у кабачков очень низкая – всего 24 кКал на 100 г. Поэтому их рекомендуют даже при самом строгом рационе.\",\"brand\":null,\"price\":{\"current\":358,\"currency\":\"RUB\",\"old\":null,\"discount_percent\":null},\"unit\":\"шт\",\"weight\":{\"value\":0.59999999999999998,\"unit\":\"кг\"},\"rating\":{\"average\":4.9000000000000004,\"count\":18079},\"url\":\"https://vkusvill.ru/goods/kabachki-68894/\",\"images\":[{\"small\":\"https://img.vkusvill.ru/pim/images/site/site_MiniWebP/146d2d16-695c-4723-96e1-ca3c6f463449.webp\",\"medium\":\"https://img.vkusvill.ru/pim/images/site/site_BigWebP/146d2d16-695c-4723-96e1-ca3c6f463449.webp\",\"large\":\"https://img.vkusvill.ru/pim/images/site/site_LargeWebP/146d2d16-695c-4723-96e1-ca3c6f463449.webp\"},{\"small\":\"https://img.vkusvill.ru/pim/images/site/site_MiniWebP/7de67a5e-1b21-40b8-917f-f21e128dc032.webp\",\"medium\":\"https://img.vkusvill.ru/pim/images/site/site_BigWebP/7de67a5e-1b21-40b8-917f-f21e128dc032.webp\",\"large\":\"https://img.vkusvill.ru/pim/images/site/site_LargeWebP/7de67a5e-1b21-40b8-917f-f21e128dc032.webp\"},{\"small\":\"https://img.vkusvill.ru/pim/images/site/site_MiniWebP/2ff35df2-e04b-4b6e-8262-bee0bc6f5a80.webp\",\"medium\":\"https://img.vkusvill.ru/pim/images/site/site_BigWebP/2ff35df2-e04b-4b6e-8262-bee0bc6f5a80.webp\",\"large\":\"https://img.vkusvill.ru/pim/images/site/site_LargeWebP/2ff35df2-e04b-4b6e-8262-bee0bc6f5a80.webp\"},{\"small\":\"https://img.vkusvill.ru/pim/images/site_MiniWebP/a6d6dd1b-87c1-4360-8b66-0b43b41ee71a.webp?1732405900.2655\",\"medium\":\"https://img.vkusvill.ru/pim/images/site_BigWebP/a6d6dd1b-87c1-4360-8b66-0b43b41ee71a.webp?1732405898.2512\",\"large\":\"https://img.vkusvill.ru/pim/images/site_LargeWebP/a6d6dd1b-87c1-4360-8b66-0b43b41ee71a.webp?1732405902.1573\"},{\"small\":\"https://img.vkusvill.ru/pim/images/site_MiniWebP/267ec1c6-6e27-47e6-bb60-c704c441378d.webp?1732405939.7057\",\"medium\":\"https://img.vkusvill.ru/pim/images/site_BigWebP/267ec1c6-6e27-47e6-bb60-c704c441378d.webp?1732405937.8168\",\"large\":\"https://img.vkusvill.ru/pim/images/site_LargeWebP/267ec1c6-6e27-47e6-bb60-c704c441378d.webp?1732405941.5473\"},{\"small\":\"https://img.vkusvill.ru/pim/images/site/site_MiniWebP/6c03e5c1-f2f1-47a8-a75f-89c75db10b1c.webp\",\"medium\":\"https://img.vkusvill.ru/pim/images/site/site_BigWebP/6c03e5c1-f2f1-47a8-a75f-89c75db10b1c.webp\",\"large\":\"https://img.vkusvill.ru/pim/images/site/site_LargeWebP/6c03e5c1-f2f1-47a8-a75f-89c75db10b1c.webp\"},{\"small\":\"https://img.vkusvill.ru/pim/images/site/site_MiniWebP/0f52f683-5834-4b57-8983-abf7a1da94db.webp\",\"medium\":\"https://img.vkusvill.ru/pim/images/site/site_BigWebP/0f52f683-5834-4b57-8983-abf7a1da94db.webp\",\"large\":\"https://img.vkusvill.ru/pim/images/site/site_LargeWebP/0f52f683-5834-4b57-8983-abf7a1da94db.webp\"}],\"category\":[{\"id\":71711,\"name\":\"Кабачки, цукини\",\"slug\":\"kabachki-tsukini\",\"url\":\"https://vkusvill.ru/goods/ovoshchi-frukty-yagody-zelen/ovoshchi/kabachki-tsukini/\"},{\"id\":71687,\"name\":\"Овощи\",\"slug\":\"ovoshchi\",\"url\":\"https://vkusvill.ru/goods/ovoshchi-frukty-yagody-zelen/ovoshchi/\"},{\"id\":71686,\"name\":\"Овощи, фрукты, ягоды, зелень\",\"slug\":\"ovoshchi-frukty-yagody-zelen\",\"url\":\"https://vkusvill.ru/goods/ovoshchi-frukty-yagody-zelen/\"}],\"properties\":[{\"name\":\"Состав\",\"value\":\"ООО ТД \\\"МАНУФАКТУРА\\\":Кабачки, 2 шт;<br>ООО \\\"ОБЛАКО\\\":Кабачки, 2 шт;<br>ООО \\\"ОПТТОРГ\\\":Кабачки, 2 шт;<br>ООО \\\"МАНГОФРЕШ\\\":Кабачки, 2 шт;<br>ООО \\\"ЭКО СТАНДАРТ\\\":Кабачки, 2 шт;<br>Капаларан Денис Сергеевич:Кабачки, 2 шт;<br>ООО \\\"МЭТТ\\\":Кабачки, 2 шт;<br>ООО \\\"АГРО-ЛИДЕР\\\":кабачки ;<br>ООО \\\"МЕГА ОВОЩИ\\\":кабачок ;<br>АО СОПФ \\\"МОРНИНГСТАР\\\".:кабачки;<br>ООО \\\"АГРО-ТЕРРА\\\":кабачки;<br>\"},{\"name\":\"Витамин C\",\"value\":\"15 мг\"},{\"name\":\"Витамин B9\",\"value\":\"29 мкг\"},{\"name\":\"Витамин B6\",\"value\":\"0,218 мг\"},{\"name\":\"Важно о витаминах\",\"value\":\"Данные о содержании витаминов носят справочный характер и могут отличаться от фактических значений\"},{\"name\":\"Срок годности\",\"value\":\"ООО \\\"ВИМФРУТ\\\": 20 Суток; ООО \\\"ФРУТ КУЛЬТ\\\": 20 Суток; ООО ТД \\\"МАНУФАКТУРА\\\": 20 Суток; ООО \\\"ОБЛАКО\\\": 20 Суток; ООО \\\"ОПТТОРГ\\\": 20 Суток; ООО \\\"МАНГОФРЕШ\\\": 20 Суток; ООО \\\"ЭКО СТАНДАРТ\\\": 20 Суток; Капаларан Денис Сергеевич: 30 Суток; ООО \\\"МЭТТ\\\": 20 Суток; ООО \\\"АГРО-ЛИДЕР\\\": 20 Суток; ООО \\\"МЕГА ОВОЩИ\\\": 20 Суток; АО СОПФ \\\"МОРНИНГСТАР\\\".: 20 Суток; ООО \\\"АГРО-ТЕРРА\\\": 30 Суток\"},{\"name\":\"Условия хранения по производителю\",\"value\":\"ООО \\\"ВИМФРУТ\\\": Хранить при температуре от 2 до 6 C° ; ООО \\\"ФРУТ КУЛЬТ\\\": Хранить при температуре от 2 до 6 C° ; ООО ТД \\\"МАНУФАКТУРА\\\": Хранить при температуре от 2 до 6 C° ; ООО \\\"ОБЛАКО\\\": Хранить при температуре от 2 до 6 C° ; ООО \\\"ОПТТОРГ\\\": Хранить при температуре от 2 до 6 C° ; ООО \\\"МАНГОФРЕШ\\\": Хранить при температуре от 2 до 6 C° ; ООО \\\"ЭКО СТАНДАРТ\\\": Хранить при температуре от 2 до 6 C° ; Капаларан Денис Сергеевич: Хранить при температуре от 2 до 6 C° ; ООО \\\"МЭТТ\\\": Хранить при температуре от 2 до 6 C° ; ООО \\\"АГРО-ЛИДЕР\\\": Хранить при температуре от 4 до 6 C° ; ООО \\\"МЕГА ОВОЩИ\\\": Хранить при температуре от 4 до 6 C° ; АО СОПФ \\\"МОРНИНГСТАР\\\".: Хранить при температуре от 4 до 6 C° ; ООО \\\"АГРО-ТЕРРА\\\": Хранить при температуре от 4 до 6 C° ;\"},{\"name\":\"Страна производства\",\"value\":\"ООО \\\"ВИМФРУТ\\\": ТУРЦИЯ; ООО \\\"ФРУТ КУЛЬТ\\\": ТУРЦИЯ; ООО ТД \\\"МАНУФАКТУРА\\\": ТУРЦИЯ; ООО \\\"ОБЛАКО\\\": ИРАН (ИСЛАМСКАЯ РЕСПУБЛИКА); ООО \\\"ОПТТОРГ\\\": ТУРЦИЯ; ООО \\\"МАНГОФРЕШ\\\": ТУРЦИЯ; ООО \\\"ЭКО СТАНДАРТ\\\": ТУРЦИЯ; Капаларан Денис Сергеевич: РОССИЯ; ООО \\\"МЭТТ\\\": РОССИЯ; ООО \\\"АГРО-ЛИДЕР\\\": ТУРЦИЯ; ООО \\\"МЕГА ОВОЩИ\\\": ТУРЦИЯ; АО СОПФ \\\"МОРНИНГСТАР\\\".: РОССИЯ; ООО \\\"АГРО-ТЕРРА\\\": РОССИЯ;\"},{\"name\":\"Информация на этикетке может незначительно отличаться\",\"value\":\"Так как у товара несколько производителей, характеристики могут отличаться. Точная информация указана на этикетке\"}]}}"
+          }
+        ],
+        "isError": false,
+        "structuredContent": {
+          "ok": true,
+          "data": {
+            "id": 68894,
+            "name": "Кабачки, 2 шт",
+            "slug": "kabachki",
+            "description": "Все гениальное – просто! Если нет времени и желания создавать кулинарные шедевры, простой, но очень вкусный кабачок – беспроигрышный вариант. Как этот овощ ни приготовь, его нежная текстура и мягкий вкус с травянистой ноткой будут приятно удивлять снова и снова. Его можно пожарить или потушить с ароматными специями, сделать потрясающие закуски или салаты. А самое главное – необходим минимум усилий. Калорийность у кабачков очень низкая – всего 24 кКал на 100 г. Поэтому их рекомендуют даже при самом строгом рационе.",
+            "brand": null,
+            "price": {
+              "current": 358,
+              "currency": "RUB",
+              "old": null,
+              "discount_percent": null
+            },
+            "unit": "шт",
+            "weight": {
+              "value": 0.6,
+              "unit": "кг"
+            },
+            "rating": {
+              "average": 4.9,
+              "count": 18079
+            },
+            "url": "https://vkusvill.ru/goods/kabachki-68894/",
+            "images": [
+              {
+                "small": "https://img.vkusvill.ru/pim/images/site/site_MiniWebP/146d2d16-695c-4723-96e1-ca3c6f463449.webp",
+                "medium": "https://img.vkusvill.ru/pim/images/site/site_BigWebP/146d2d16-695c-4723-96e1-ca3c6f463449.webp",
+                "large": "https://img.vkusvill.ru/pim/images/site/site_LargeWebP/146d2d16-695c-4723-96e1-ca3c6f463449.webp"
+              },
+              {
+                "small": "https://img.vkusvill.ru/pim/images/site/site_MiniWebP/7de67a5e-1b21-40b8-917f-f21e128dc032.webp",
+                "medium": "https://img.vkusvill.ru/pim/images/site/site_BigWebP/7de67a5e-1b21-40b8-917f-f21e128dc032.webp",
+                "large": "https://img.vkusvill.ru/pim/images/site/site_LargeWebP/7de67a5e-1b21-40b8-917f-f21e128dc032.webp"
+              },
+              {
+                "small": "https://img.vkusvill.ru/pim/images/site/site_MiniWebP/2ff35df2-e04b-4b6e-8262-bee0bc6f5a80.webp",
+                "medium": "https://img.vkusvill.ru/pim/images/site/site_BigWebP/2ff35df2-e04b-4b6e-8262-bee0bc6f5a80.webp",
+                "large": "https://img.vkusvill.ru/pim/images/site/site_LargeWebP/2ff35df2-e04b-4b6e-8262-bee0bc6f5a80.webp"
+              },
+              {
+                "small": "https://img.vkusvill.ru/pim/images/site_MiniWebP/a6d6dd1b-87c1-4360-8b66-0b43b41ee71a.webp?1732405900.2655",
+                "medium": "https://img.vkusvill.ru/pim/images/site_BigWebP/a6d6dd1b-87c1-4360-8b66-0b43b41ee71a.webp?1732405898.2512",
+                "large": "https://img.vkusvill.ru/pim/images/site_LargeWebP/a6d6dd1b-87c1-4360-8b66-0b43b41ee71a.webp?1732405902.1573"
+              },
+              {
+                "small": "https://img.vkusvill.ru/pim/images/site_MiniWebP/267ec1c6-6e27-47e6-bb60-c704c441378d.webp?1732405939.7057",
+                "medium": "https://img.vkusvill.ru/pim/images/site_BigWebP/267ec1c6-6e27-47e6-bb60-c704c441378d.webp?1732405937.8168",
+                "large": "https://img.vkusvill.ru/pim/images/site_LargeWebP/267ec1c6-6e27-47e6-bb60-c704c441378d.webp?1732405941.5473"
+              },
+              {
+                "small": "https://img.vkusvill.ru/pim/images/site/site_MiniWebP/6c03e5c1-f2f1-47a8-a75f-89c75db10b1c.webp",
+                "medium": "https://img.vkusvill.ru/pim/images/site/site_BigWebP/6c03e5c1-f2f1-47a8-a75f-89c75db10b1c.webp",
+                "large": "https://img.vkusvill.ru/pim/images/site/site_LargeWebP/6c03e5c1-f2f1-47a8-a75f-89c75db10b1c.webp"
+              },
+              {
+                "small": "https://img.vkusvill.ru/pim/images/site/site_MiniWebP/0f52f683-5834-4b57-8983-abf7a1da94db.webp",
+                "medium": "https://img.vkusvill.ru/pim/images/site/site_BigWebP/0f52f683-5834-4b57-8983-abf7a1da94db.webp",
+                "large": "https://img.vkusvill.ru/pim/images/site/site_LargeWebP/0f52f683-5834-4b57-8983-abf7a1da94db.webp"
+              }
+            ],
+            "category": [
+              {
+                "id": 71711,
+                "name": "Кабачки, цукини",
+                "slug": "kabachki-tsukini",
+                "url": "https://vkusvill.ru/goods/ovoshchi-frukty-yagody-zelen/ovoshchi/kabachki-tsukini/"
+              },
+              {
+                "id": 71687,
+                "name": "Овощи",
+                "slug": "ovoshchi",
+                "url": "https://vkusvill.ru/goods/ovoshchi-frukty-yagody-zelen/ovoshchi/"
+              },
+              {
+                "id": 71686,
+                "name": "Овощи, фрукты, ягоды, зелень",
+                "slug": "ovoshchi-frukty-yagody-zelen",
+                "url": "https://vkusvill.ru/goods/ovoshchi-frukty-yagody-zelen/"
+              }
+            ],
+            "properties": [
+              {
+                "name": "Состав",
+                "value": "ООО ТД \"МАНУФАКТУРА\":Кабачки, 2 шт;<br>ООО \"ОБЛАКО\":Кабачки, 2 шт;<br>ООО \"ОПТТОРГ\":Кабачки, 2 шт;<br>ООО \"МАНГОФРЕШ\":Кабачки, 2 шт;<br>ООО \"ЭКО СТАНДАРТ\":Кабачки, 2 шт;<br>Капаларан Денис Сергеевич:Кабачки, 2 шт;<br>ООО \"МЭТТ\":Кабачки, 2 шт;<br>ООО \"АГРО-ЛИДЕР\":кабачки ;<br>ООО \"МЕГА ОВОЩИ\":кабачок ;<br>АО СОПФ \"МОРНИНГСТАР\".:кабачки;<br>ООО \"АГРО-ТЕРРА\":кабачки;<br>"
+              },
+              {
+                "name": "Витамин C",
+                "value": "15 мг"
+              },
+              {
+                "name": "Витамин B9",
+                "value": "29 мкг"
+              },
+              {
+                "name": "Витамин B6",
+                "value": "0,218 мг"
+              },
+              {
+                "name": "Важно о витаминах",
+                "value": "Данные о содержании витаминов носят справочный характер и могут отличаться от фактических значений"
+              },
+              {
+                "name": "Срок годности",
+                "value": "ООО \"ВИМФРУТ\": 20 Суток; ООО \"ФРУТ КУЛЬТ\": 20 Суток; ООО ТД \"МАНУФАКТУРА\": 20 Суток; ООО \"ОБЛАКО\": 20 Суток; ООО \"ОПТТОРГ\": 20 Суток; ООО \"МАНГОФРЕШ\": 20 Суток; ООО \"ЭКО СТАНДАРТ\": 20 Суток; Капаларан Денис Сергеевич: 30 Суток; ООО \"МЭТТ\": 20 Суток; ООО \"АГРО-ЛИДЕР\": 20 Суток; ООО \"МЕГА ОВОЩИ\": 20 Суток; АО СОПФ \"МОРНИНГСТАР\".: 20 Суток; ООО \"АГРО-ТЕРРА\": 30 Суток"
+              },
+              {
+                "name": "Условия хранения по производителю",
+                "value": "ООО \"ВИМФРУТ\": Хранить при температуре от 2 до 6 C° ; ООО \"ФРУТ КУЛЬТ\": Хранить при температуре от 2 до 6 C° ; ООО ТД \"МАНУФАКТУРА\": Хранить при температуре от 2 до 6 C° ; ООО \"ОБЛАКО\": Хранить при температуре от 2 до 6 C° ; ООО \"ОПТТОРГ\": Хранить при температуре от 2 до 6 C° ; ООО \"МАНГОФРЕШ\": Хранить при температуре от 2 до 6 C° ; ООО \"ЭКО СТАНДАРТ\": Хранить при температуре от 2 до 6 C° ; Капаларан Денис Сергеевич: Хранить при температуре от 2 до 6 C° ; ООО \"МЭТТ\": Хранить при температуре от 2 до 6 C° ; ООО \"АГРО-ЛИДЕР\": Хранить при температуре от 4 до 6 C° ; ООО \"МЕГА ОВОЩИ\": Хранить при температуре от 4 до 6 C° ; АО СОПФ \"МОРНИНГСТАР\".: Хранить при температуре от 4 до 6 C° ; ООО \"АГРО-ТЕРРА\": Хранить при температуре от 4 до 6 C° ;"
+              },
+              {
+                "name": "Страна производства",
+                "value": "ООО \"ВИМФРУТ\": ТУРЦИЯ; ООО \"ФРУТ КУЛЬТ\": ТУРЦИЯ; ООО ТД \"МАНУФАКТУРА\": ТУРЦИЯ; ООО \"ОБЛАКО\": ИРАН (ИСЛАМСКАЯ РЕСПУБЛИКА); ООО \"ОПТТОРГ\": ТУРЦИЯ; ООО \"МАНГОФРЕШ\": ТУРЦИЯ; ООО \"ЭКО СТАНДАРТ\": ТУРЦИЯ; Капаларан Денис Сергеевич: РОССИЯ; ООО \"МЭТТ\": РОССИЯ; ООО \"АГРО-ЛИДЕР\": ТУРЦИЯ; ООО \"МЕГА ОВОЩИ\": ТУРЦИЯ; АО СОПФ \"МОРНИНГСТАР\".: РОССИЯ; ООО \"АГРО-ТЕРРА\": РОССИЯ;"
+              },
+              {
+                "name": "Информация на этикетке может незначительно отличаться",
+                "value": "Так как у товара несколько производителей, характеристики могут отличаться. Точная информация указана на этикетке"
+              }
+            ]
+          }
+        }
+      },
+      "retrieved_at": "2026-12-08T13:13:22.315589+00:00"
+    },
+    {
+      "tool": "vkusvill_product_details",
+      "arguments": {
+        "id": 62717
+      },
+      "response": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"ok\":true,\"data\":{\"id\":62717,\"name\":\"Горчица \\\"Дижонская\\\"\",\"slug\":\"gorchitsa-dizhonskaya\",\"description\":\"Эта пикантная приправа получила своё название благодаря французскому городу Дижон. Она приготовлена по рецептуре, близкой к традиционной, из жёлтых и коричневых семян горчицы, уксуса и лимонного сока с добавлением специй и пряностей. Горчица отличается насыщенным островатым вкусом со сладковато-медовыми нотками и горчинкой в послевкусии. Подходит для добавления в салатные заправки, вторые блюда и подачи с закусками.\",\"brand\":null,\"price\":{\"current\":130,\"currency\":\"RUB\",\"old\":null,\"discount_percent\":null},\"unit\":\"шт\",\"weight\":{\"value\":0.17999999999999999,\"unit\":\"кг\"},\"rating\":{\"average\":4.9000000000000004,\"count\":39086},\"url\":\"https://vkusvill.ru/goods/gorchitsa-dizhonskaya-62717/\",\"images\":[{\"small\":\"https://img.vkusvill.ru/pim/images/site_MiniWebP/4e46023a-0b7c-479b-8791-72e0bcad9542.webp?1710058497.8421\",\"medium\":\"https://img.vkusvill.ru/pim/images/site_BigWebP/4e46023a-0b7c-479b-8791-72e0bcad9542.webp?1710058496.3025\",\"large\":\"https://img.vkusvill.ru/pim/images/site_LargeWebP/4e46023a-0b7c-479b-8791-72e0bcad9542.webp?1710058499.2941\"},{\"small\":\"https://img.vkusvill.ru/pim/images/site/site_MiniWebP/846d8a97-3128-4a66-a5de-89ab264c7a9c.webp\",\"medium\":\"https://img.vkusvill.ru/pim/images/site/site_BigWebP/846d8a97-3128-4a66-a5de-89ab264c7a9c.webp\",\"large\":\"https://img.vkusvill.ru/pim/images/site/site_LargeWebP/846d8a97-3128-4a66-a5de-89ab264c7a9c.webp\"},{\"small\":\"https://img.vkusvill.ru/pim/images/site_MiniWebP/c53fd11d-f6b8-4fb5-9224-c42156f97b83.webp?1725655765.8602\",\"medium\":\"https://img.vkusvill.ru/pim/images/site_BigWebP/c53fd11d-f6b8-4fb5-9224-c42156f97b83.webp?1725655764.3125\",\"large\":\"https://img.vkusvill.ru/pim/images/site_LargeWebP/c53fd11d-f6b8-4fb5-9224-c42156f97b83.webp?1725655767.6123\"}],\"category\":[{\"id\":50320,\"name\":\"Соусы и уксус\",\"slug\":\"sousy-i-uksus\",\"url\":\"https://vkusvill.ru/goods/masla-sousy-spetsii-sakhar-i-sol/sousy-i-uksus/\"},{\"id\":50314,\"name\":\"Масла, соусы, специи, сахар и соль\",\"slug\":\"masla-sousy-spetsii-sakhar-i-sol\",\"url\":\"https://vkusvill.ru/goods/masla-sousy-spetsii-sakhar-i-sol/\"}],\"properties\":[{\"name\":\"Отличается чистым составом\",\"value\":\"Состав проверен: нет консервантов. Добавляем натуральный цветочный мёд и микс пряностей. Умеренно острая\"},{\"name\":\"Состав\",\"value\":\"ООО \\\"НАТУРОВО-ЯР\\\":вода питьевая, горчичный порошок, масло подсолнечное рафинированное дезодорированное, сахар, семена горчицы (желтые, коричневые), соль пищевая, мёд натуральный цветочный, регулятор кислотности - уксусная кислота, загуститель - камедь ксантановая, лимонный сок прямого отжима, специи и пряности (кориандр, пажитник, куркума, укроп, петрушка, майоран, лавровый лист, базилик, перец чили, перец красный молотый) ;<br>\"},{\"name\":\"Аллергены по производителям\",\"value\":\"ООО \\\"НАТУРОВО-ЯР\\\": Продукт производится на предприятии, где используются: Горчица, Соя\"},{\"name\":\"Пищевая и энергетическая ценность в 100 г\",\"value\":\"белки 5.8 г, жиры 14.3 г, углеводы 20.6 г,, в том числе сахара (общие) - 13 г, соль - 1.8 г; 234.3 ккал\"},{\"name\":\"Срок годности\",\"value\":\"ООО \\\"НАТУРОВО-ЯР\\\": 6 Месяцев\"},{\"name\":\"Условия хранения по производителю\",\"value\":\"ООО \\\"НАТУРОВО-ЯР\\\": Хранить при температуре от 0 до 20 C° ;\"},{\"name\":\"Страна производства\",\"value\":\"ООО \\\"НАТУРОВО-ЯР\\\": РОССИЯ;\"},{\"name\":\"Изготовитель\",\"value\":\"ООО \\\"НАТУРОВО-ЯР\\\":Россия, 142111, Московская обл., г. Подольск, Рязановское ш., владение 1, строение 7 \"},{\"name\":\"Информация на этикетке может незначительно отличаться\",\"value\":\"Обращайте внимание на этикетку\"}]}}"
+          }
+        ],
+        "isError": false,
+        "structuredContent": {
+          "ok": true,
+          "data": {
+            "id": 62717,
+            "name": "Горчица \"Дижонская\"",
+            "slug": "gorchitsa-dizhonskaya",
+            "description": "Эта пикантная приправа получила своё название благодаря французскому городу Дижон. Она приготовлена по рецептуре, близкой к традиционной, из жёлтых и коричневых семян горчицы, уксуса и лимонного сока с добавлением специй и пряностей. Горчица отличается насыщенным островатым вкусом со сладковато-медовыми нотками и горчинкой в послевкусии. Подходит для добавления в салатные заправки, вторые блюда и подачи с закусками.",
+            "brand": null,
+            "price": {
+              "current": 130,
+              "currency": "RUB",
+              "old": null,
+              "discount_percent": null
+            },
+            "unit": "шт",
+            "weight": {
+              "value": 0.18,
+              "unit": "кг"
+            },
+            "rating": {
+              "average": 4.9,
+              "count": 39086
+            },
+            "url": "https://vkusvill.ru/goods/gorchitsa-dizhonskaya-62717/",
+            "images": [
+              {
+                "small": "https://img.vkusvill.ru/pim/images/site_MiniWebP/4e46023a-0b7c-479b-8791-72e0bcad9542.webp?1710058497.8421",
+                "medium": "https://img.vkusvill.ru/pim/images/site_BigWebP/4e46023a-0b7c-479b-8791-72e0bcad9542.webp?1710058496.3025",
+                "large": "https://img.vkusvill.ru/pim/images/site_LargeWebP/4e46023a-0b7c-479b-8791-72e0bcad9542.webp?1710058499.2941"
+              },
+              {
+                "small": "https://img.vkusvill.ru/pim/images/site/site_MiniWebP/846d8a97-3128-4a66-a5de-89ab264c7a9c.webp",
+                "medium": "https://img.vkusvill.ru/pim/images/site/site_BigWebP/846d8a97-3128-4a66-a5de-89ab264c7a9c.webp",
+                "large": "https://img.vkusvill.ru/pim/images/site/site_LargeWebP/846d8a97-3128-4a66-a5de-89ab264c7a9c.webp"
+              },
+              {
+                "small": "https://img.vkusvill.ru/pim/images/site_MiniWebP/c53fd11d-f6b8-4fb5-9224-c42156f97b83.webp?1725655765.8602",
+                "medium": "https://img.vkusvill.ru/pim/images/site_BigWebP/c53fd11d-f6b8-4fb5-9224-c42156f97b83.webp?1725655764.3125",
+                "large": "https://img.vkusvill.ru/pim/images/site_LargeWebP/c53fd11d-f6b8-4fb5-9224-c42156f97b83.webp?1725655767.6123"
+              }
+            ],
+            "category": [
+              {
+                "id": 50320,
+                "name": "Соусы и уксус",
+                "slug": "sousy-i-uksus",
+                "url": "https://vkusvill.ru/goods/masla-sousy-spetsii-sakhar-i-sol/sousy-i-uksus/"
+              },
+              {
+                "id": 50314,
+                "name": "Масла, соусы, специи, сахар и соль",
+                "slug": "masla-sousy-spetsii-sakhar-i-sol",
+                "url": "https://vkusvill.ru/goods/masla-sousy-spetsii-sakhar-i-sol/"
+              }
+            ],
+            "properties": [
+              {
+                "name": "Отличается чистым составом",
+                "value": "Состав проверен: нет консервантов. Добавляем натуральный цветочный мёд и микс пряностей. Умеренно острая"
+              },
+              {
+                "name": "Состав",
+                "value": "ООО \"НАТУРОВО-ЯР\":вода питьевая, горчичный порошок, масло подсолнечное рафинированное дезодорированное, сахар, семена горчицы (желтые, коричневые), соль пищевая, мёд натуральный цветочный, регулятор кислотности - уксусная кислота, загуститель - камедь ксантановая, лимонный сок прямого отжима, специи и пряности (кориандр, пажитник, куркума, укроп, петрушка, майоран, лавровый лист, базилик, перец чили, перец красный молотый) ;<br>"
+              },
+              {
+                "name": "Аллергены по производителям",
+                "value": "ООО \"НАТУРОВО-ЯР\": Продукт производится на предприятии, где используются: Горчица, Соя"
+              },
+              {
+                "name": "Пищевая и энергетическая ценность в 100 г",
+                "value": "белки 5.8 г, жиры 14.3 г, углеводы 20.6 г,, в том числе сахара (общие) - 13 г, соль - 1.8 г; 234.3 ккал"
+              },
+              {
+                "name": "Срок годности",
+                "value": "ООО \"НАТУРОВО-ЯР\": 6 Месяцев"
+              },
+              {
+                "name": "Условия хранения по производителю",
+                "value": "ООО \"НАТУРОВО-ЯР\": Хранить при температуре от 0 до 20 C° ;"
+              },
+              {
+                "name": "Страна производства",
+                "value": "ООО \"НАТУРОВО-ЯР\": РОССИЯ;"
+              },
+              {
+                "name": "Изготовитель",
+                "value": "ООО \"НАТУРОВО-ЯР\":Россия, 142111, Московская обл., г. Подольск, Рязановское ш., владение 1, строение 7 "
+              },
+              {
+                "name": "Информация на этикетке может незначительно отличаться",
+                "value": "Обращайте внимание на этикетку"
+              }
+            ]
+          }
+        }
+      },
+      "retrieved_at": "2026-12-08T13:13:23.181836+00:00"
+    },
+    {
+      "tool": "vkusvill_product_details",
+      "arguments": {
+        "id": 99466
+      },
+      "response": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"ok\":true,\"data\":{\"id\":99466,\"name\":\"Макароны ц/з из полбы \\\"Рожки\\\"\",\"slug\":\"makarony-ts-z-iz-polby-rozhki\",\"description\":\"Полба — настоящий суперфуд среди круп. Она содержит много белка, обладает необычный ореховым вкусом и замечательно насыщает. Эти макароны с одинаковым успехом можно использовать для пасты, подачи на гарнир и приготовления молочных супов. Они не слипаются и держат форму, обеспечивая блюду аппетитный внешний вид при подаче. К тому же, рожки достаточно быстро варятся: понадобится 9 минут до полной готовности и всего 5 до состояния аль денте.\",\"brand\":null,\"price\":{\"current\":117,\"currency\":\"RUB\",\"old\":null,\"discount_percent\":null},\"unit\":\"шт\",\"weight\":{\"value\":0.34999999999999998,\"unit\":\"кг\"},\"rating\":{\"average\":5,\"count\":3383},\"url\":\"https://vkusvill.ru/goods/makarony-ts-z-iz-polby-rozhki-99466/\",\"images\":[{\"small\":\"https://img.vkusvill.ru/pim/images/site_MiniWebP/48054f7a-e7f6-46f0-ab96-2d28357109c8.webp?1738875781.6793\",\"medium\":\"https://img.vkusvill.ru/pim/images/site_BigWebP/48054f7a-e7f6-46f0-ab96-2d28357109c8.webp?1738875779.5438\",\"large\":\"https://img.vkusvill.ru/pim/images/site_LargeWebP/48054f7a-e7f6-46f0-ab96-2d28357109c8.webp?1738875783.9467\"},{\"small\":\"https://img.vkusvill.ru/pim/images/site_MiniWebP/0abde118-b5da-4725-89b5-0af3ba92acd2.webp?1738875744.6386\",\"medium\":\"https://img.vkusvill.ru/pim/images/site_BigWebP/0abde118-b5da-4725-89b5-0af3ba92acd2.webp?1738875742.7035\",\"large\":\"https://img.vkusvill.ru/pim/images/site_LargeWebP/0abde118-b5da-4725-89b5-0af3ba92acd2.webp?1738875746.4992\"}],\"category\":[{\"id\":57030,\"name\":\"Макароны\",\"slug\":\"makarony\",\"url\":\"https://vkusvill.ru/goods/krupy-makarony-muka/makarony/\"},{\"id\":57029,\"name\":\"Крупы, макароны, мука\",\"slug\":\"krupy-makarony-muka\",\"url\":\"https://vkusvill.ru/goods/krupy-makarony-muka/\"}],\"properties\":[{\"name\":\"Состав\",\"value\":\"Мельничный комплекс \\\"Роса\\\" ООО:Мука из полбы цельнозерновая (крупчатка), вода питьевая.;<br>\"},{\"name\":\"Аллергены по производителям\",\"value\":\"Мельничный комплекс \\\"Роса\\\" ООО: Продукт производится на предприятии, где используются: Злаки, содержащие глютен\"},{\"name\":\"Пищевая и энергетическая ценность в 100 г\",\"value\":\"белки 16.4 г, жиры 1.6 г, углеводы 69.3 г; 364.2 ккал\"},{\"name\":\"Железо\",\"value\":\"4,44 мг\"},{\"name\":\"Фосфор\",\"value\":\"401 мг\"},{\"name\":\"Витамин PP\",\"value\":\"6,843 мг\"},{\"name\":\"Важно о витаминах\",\"value\":\"Данные о содержании витаминов носят справочный характер и могут отличаться от фактических значений\"},{\"name\":\"Срок годности\",\"value\":\"Мельничный комплекс \\\"Роса\\\" ООО: 24 Месяца\"},{\"name\":\"Условия хранения по производителю\",\"value\":\"Мельничный комплекс \\\"Роса\\\" ООО: Хранить при температуре от 0 до 35 C° ;\"},{\"name\":\"Страна производства\",\"value\":\"Мельничный комплекс \\\"Роса\\\" ООО: РОССИЯ;\"},{\"name\":\"Изготовитель\",\"value\":\"Мельничный комплекс \\\"Роса\\\" ООО:Россия, 658391, Алтайский край, Шипуновский район, село Шипуново, улица Шукшина, дом 1а \"},{\"name\":\"Информация на этикетке может незначительно отличаться\",\"value\":\"Обращайте внимание на этикетку\"}]}}"
+          }
+        ],
+        "isError": false,
+        "structuredContent": {
+          "ok": true,
+          "data": {
+            "id": 99466,
+            "name": "Макароны ц/з из полбы \"Рожки\"",
+            "slug": "makarony-ts-z-iz-polby-rozhki",
+            "description": "Полба — настоящий суперфуд среди круп. Она содержит много белка, обладает необычный ореховым вкусом и замечательно насыщает. Эти макароны с одинаковым успехом можно использовать для пасты, подачи на гарнир и приготовления молочных супов. Они не слипаются и держат форму, обеспечивая блюду аппетитный внешний вид при подаче. К тому же, рожки достаточно быстро варятся: понадобится 9 минут до полной готовности и всего 5 до состояния аль денте.",
+            "brand": null,
+            "price": {
+              "current": 117,
+              "currency": "RUB",
+              "old": null,
+              "discount_percent": null
+            },
+            "unit": "шт",
+            "weight": {
+              "value": 0.35,
+              "unit": "кг"
+            },
+            "rating": {
+              "average": 5,
+              "count": 3383
+            },
+            "url": "https://vkusvill.ru/goods/makarony-ts-z-iz-polby-rozhki-99466/",
+            "images": [
+              {
+                "small": "https://img.vkusvill.ru/pim/images/site_MiniWebP/48054f7a-e7f6-46f0-ab96-2d28357109c8.webp?1738875781.6793",
+                "medium": "https://img.vkusvill.ru/pim/images/site_BigWebP/48054f7a-e7f6-46f0-ab96-2d28357109c8.webp?1738875779.5438",
+                "large": "https://img.vkusvill.ru/pim/images/site_LargeWebP/48054f7a-e7f6-46f0-ab96-2d28357109c8.webp?1738875783.9467"
+              },
+              {
+                "small": "https://img.vkusvill.ru/pim/images/site_MiniWebP/0abde118-b5da-4725-89b5-0af3ba92acd2.webp?1738875744.6386",
+                "medium": "https://img.vkusvill.ru/pim/images/site_BigWebP/0abde118-b5da-4725-89b5-0af3ba92acd2.webp?1738875742.7035",
+                "large": "https://img.vkusvill.ru/pim/images/site_LargeWebP/0abde118-b5da-4725-89b5-0af3ba92acd2.webp?1738875746.4992"
+              }
+            ],
+            "category": [
+              {
+                "id": 57030,
+                "name": "Макароны",
+                "slug": "makarony",
+                "url": "https://vkusvill.ru/goods/krupy-makarony-muka/makarony/"
+              },
+              {
+                "id": 57029,
+                "name": "Крупы, макароны, мука",
+                "slug": "krupy-makarony-muka",
+                "url": "https://vkusvill.ru/goods/krupy-makarony-muka/"
+              }
+            ],
+            "properties": [
+              {
+                "name": "Состав",
+                "value": "Мельничный комплекс \"Роса\" ООО:Мука из полбы цельнозерновая (крупчатка), вода питьевая.;<br>"
+              },
+              {
+                "name": "Аллергены по производителям",
+                "value": "Мельничный комплекс \"Роса\" ООО: Продукт производится на предприятии, где используются: Злаки, содержащие глютен"
+              },
+              {
+                "name": "Пищевая и энергетическая ценность в 100 г",
+                "value": "белки 16.4 г, жиры 1.6 г, углеводы 69.3 г; 364.2 ккал"
+              },
+              {
+                "name": "Железо",
+                "value": "4,44 мг"
+              },
+              {
+                "name": "Фосфор",
+                "value": "401 мг"
+              },
+              {
+                "name": "Витамин PP",
+                "value": "6,843 мг"
+              },
+              {
+                "name": "Важно о витаминах",
+                "value": "Данные о содержании витаминов носят справочный характер и могут отличаться от фактических значений"
+              },
+              {
+                "name": "Срок годности",
+                "value": "Мельничный комплекс \"Роса\" ООО: 24 Месяца"
+              },
+              {
+                "name": "Условия хранения по производителю",
+                "value": "Мельничный комплекс \"Роса\" ООО: Хранить при температуре от 0 до 35 C° ;"
+              },
+              {
+                "name": "Страна производства",
+                "value": "Мельничный комплекс \"Роса\" ООО: РОССИЯ;"
+              },
+              {
+                "name": "Изготовитель",
+                "value": "Мельничный комплекс \"Роса\" ООО:Россия, 658391, Алтайский край, Шипуновский район, село Шипуново, улица Шукшина, дом 1а "
+              },
+              {
+                "name": "Информация на этикетке может незначительно отличаться",
+                "value": "Обращайте внимание на этикетку"
+              }
+            ]
+          }
+        }
+      },
+      "retrieved_at": "2026-12-08T13:13:24.153211+00:00"
+    },
+    {
+      "tool": "vkusvill_products_search",
+      "arguments": {
+        "q": "соль экстра мелкая",
+        "limit": 5,
+        "page": 1,
+        "mode": "full"
+      },
+      "response": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"ok\":true,\"data\":{\"meta\":{\"q\":\"соль экстра мелкая\",\"limit\":5,\"total\":124,\"page\":1,\"pages\":25,\"has_more\":true,\"personalized\":false},\"items\":[{\"id\":66801,\"name\":\"Соль йодированная сорт экстра\",\"slug\":\"sol-yodirovannaya-sort-ekstra\",\"description\":\"Йодированная соль мелкого помола. Незаменимая приправа и отличный помощник в профилактике йододефицита! Упакована в удобную ёмкость-солонку.\",\"price\":{\"current\":85,\"currency\":\"RUB\",\"old\":null,\"discount_percent\":null,\"discount_info\":null},\"unit\":\"шт\",\"weight\":{\"value\":0.5,\"unit\":\"кг\"},\"rating\":{\"average\":4.9000000000000004,\"count\":12927},\"url\":\"https://vkusvill.ru/goods/sol-yodirovannaya-sort-ekstra-66801/\",\"images\":[{\"small\":\"https://img.vkusvill.ru/pim/images/site/site_MiniWebP/485671e9-880a-4003-8c7d-ceb2d680656f.webp\",\"medium\":\"https://img.vkusvill.ru/pim/images/site/site_BigWebP/485671e9-880a-4003-8c7d-ceb2d680656f.webp\",\"large\":\"https://img.vkusvill.ru/pim/images/site/site_LargeWebP/485671e9-880a-4003-8c7d-ceb2d680656f.webp\"},{\"small\":\"https://img.vkusvill.ru/pim/images/site/site_MiniWebP/bd206b3a-d2e7-454a-b979-27230cf4c723.webp\",\"medium\":\"https://img.vkusvill.ru/pim/images/site/site_BigWebP/bd206b3a-d2e7-454a-b979-27230cf4c723.webp\",\"large\":\"https://img.vkusvill.ru/pim/images/site/site_LargeWebP/bd206b3a-d2e7-454a-b979-27230cf4c723.webp\"},{\"small\":\"https://img.vkusvill.ru/pim/images/site/site_MiniWebP/80d4d0eb-865a-4c8c-a9f5-16d4e989aa1e.webp\",\"medium\":\"https://img.vkusvill.ru/pim/images/site/site_BigWebP/80d4d0eb-865a-4c8c-a9f5-16d4e989aa1e.webp\",\"large\":\"https://img.vkusvill.ru/pim/images/site/site_LargeWebP/80d4d0eb-865a-4c8c-a9f5-16d4e989aa1e.webp\"}],\"category\":[{\"id\":50316,\"name\":\"Соль\",\"slug\":\"sol\",\"url\":\"https://vkusvill.ru/goods/masla-sousy-spetsii-sakhar-i-sol/sol/\"},{\"id\":50314,\"name\":\"Масла, соусы, специи, сахар и соль\",\"slug\":\"masla-sousy-spetsii-sakhar-i-sol\",\"url\":\"https://vkusvill.ru/goods/masla-sousy-spetsii-sakhar-i-sol/\"}],\"properties\":[{\"name\":\"Пищевая и энергетическая ценность в 100 г\",\"value\":null},{\"name\":\"Состав\",\"value\":\"ООО ТДС:хлорид натрия (массовая доля не менее 99,7%), йодат калия (массовая доля йода 11,25-40 мкг/г), антислеживающий агент - ферроцианид калия (массовая доля до 0,001%);<br>\"}]},{\"id\":119972,\"name\":\"Соль жидкая крымская\",\"slug\":\"sol-zhidkaya-krymskaya\",\"description\":\"Раствор розовой крымской соли в необычном формате спрея. Распылитель позволяет тонким слоем распределить приправу по всем ингредиентам, благодаря чему расход и потребление соли сокращаются. Продукт удобно использовать для приготовления салатов, овощей, мяса и рыбы. Товар понравится тем, кто ценит практичные решения на кухне\",\"price\":{\"current\":208,\"currency\":\"RUB\",\"old\":null,\"discount_percent\":null,\"discount_info\":null},\"unit\":\"шт\",\"weight\":{\"value\":0.25,\"unit\":\"кг\"},\"rating\":{\"average\":4.7999999999999998,\"count\":706},\"url\":\"https://vkusvill.ru/goods/sol-zhidkaya-krymskaya-119972/\",\"images\":[{\"small\":\"https://img.vkusvill.ru/pim/images/site/site_MiniWebP/7b023d37-9aec-4f98-84d1-abb9d5407bbb.webp?1790298077\",\"medium\":\"https://img.vkusvill.ru/pim/images/site/site_BigWebP/7b023d37-9aec-4f98-84d1-abb9d5407bbb.webp?1790298078\",\"large\":\"https://img.vkusvill.ru/pim/images/site/site_LargeWebP/7b023d37-9aec-4f98-84d1-abb9d5407bbb.webp?1790298077\"},{\"small\":\"https://img.vkusvill.ru/pim/images/site/site_MiniWebP/9d89e71c-5bcb-4983-a979-9416c3cca7c8.webp?1790298084\",\"medium\":\"https://img.vkusvill.ru/pim/images/site/site_BigWebP/9d89e71c-5bcb-4983-a979-9416c3cca7c8.webp?1790298085\",\"large\":\"https://img.vkusvill.ru/pim/images/site/site_LargeWebP/9d89e71c-5bcb-4983-a979-9416c3cca7c8.webp?1790298087\"}],\"category\":[{\"id\":50316,\"name\":\"Соль\",\"slug\":\"sol\",\"url\":\"https://vkusvill.ru/goods/masla-sousy-spetsii-sakhar-i-sol/sol/\"},{\"id\":50314,\"name\":\"Масла, соусы, специи, сахар и соль\",\"slug\":\"masla-sousy-spetsii-sakhar-i-sol\",\"url\":\"https://vkusvill.ru/goods/masla-sousy-spetsii-sakhar-i-sol/\"}],\"properties\":[{\"name\":\"Пищевая и энергетическая ценность в 100 г\",\"value\":null},{\"name\":\"Состав\",\"value\":\"ООО \\\"ФЛАГМАН ПРОДУКТ\\\":вода питьевая, соль розовая пищевая;<br>\"}]},{\"id\":119987,\"name\":\"Соль-пудра крымская\",\"slug\":\"sol-pudra-krymskaya\",\"description\":\"Крымская розовая соль очень мелкого помола равномерно покрывает блюдо и быстро растворяется. Соль-пудра более концентрированная, поэтому её требуется меньше, чем обычной соли. Она хороша для приготовления салатов, закусок и готовых блюд, где нужна деликатная солёность. Банка с крышкой удобна для хранения и аккуратного дозирования\",\"price\":{\"current\":120,\"currency\":\"RUB\",\"old\":null,\"discount_percent\":null,\"discount_info\":null},\"unit\":\"шт\",\"weight\":{\"value\":0.25,\"unit\":\"кг\"},\"rating\":{\"average\":4.7000000000000002,\"count\":408},\"url\":\"https://vkusvill.ru/goods/sol-pudra-krymskaya-119987/\",\"images\":[{\"small\":\"https://img.vkusvill.ru/pim/images/site/site_MiniWebP/605e6792-3ee1-4c59-877c-ad88220e4e11.webp?1791906969\",\"medium\":\"https://img.vkusvill.ru/pim/images/site/site_BigWebP/605e6792-3ee1-4c59-877c-ad88220e4e11.webp?1791906967\",\"large\":\"https://img.vkusvill.ru/pim/images/site/site_LargeWebP/605e6792-3ee1-4c59-877c-ad88220e4e11.webp?1791906970\"},{\"small\":\"https://img.vkusvill.ru/pim/images/site/site_MiniWebP/47c95ccc-ced5-4966-9731-e812b5f9a931.webp?1791906981\",\"medium\":\"https://img.vkusvill.ru/pim/images/site/site_BigWebP/47c95ccc-ced5-4966-9731-e812b5f9a931.webp?1791906977\",\"large\":\"https://img.vkusvill.ru/pim/images/site/site_LargeWebP/47c95ccc-ced5-4966-9731-e812b5f9a931.webp?1791906981\"}],\"category\":[{\"id\":50316,\"name\":\"Соль\",\"slug\":\"sol\",\"url\":\"https://vkusvill.ru/goods/masla-sousy-spetsii-sakhar-i-sol/sol/\"},{\"id\":50314,\"name\":\"Масла, соусы, специи, сахар и соль\",\"slug\":\"masla-sousy-spetsii-sakhar-i-sol\",\"url\":\"https://vkusvill.ru/goods/masla-sousy-spetsii-sakhar-i-sol/\"}],\"properties\":[{\"name\":\"Пищевая и энергетическая ценность в 100 г\",\"value\":null},{\"name\":\"Состав\",\"value\":\"ООО \\\"ФЛАГМАН ПРОДУКТ\\\":Соль морская садочная розовая  (хлорид натрия не менее 96,9%). Высший сорт ;<br>\"}]},{\"id\":65750,\"name\":\"Соль йодированная каменная, помол № 1\",\"slug\":\"sol-yodirovannaya-kamennaya\",\"description\":\"Йодированная соль среднего помола. Незаменимая приправа и отличный помощник в профилактике йододефицита!\",\"price\":{\"current\":45,\"currency\":\"RUB\",\"old\":null,\"discount_percent\":null,\"discount_info\":null},\"unit\":\"шт\",\"weight\":{\"value\":1,\"unit\":\"кг\"},\"rating\":{\"average\":4.9000000000000004,\"count\":4649},\"url\":\"https://vkusvill.ru/goods/sol-yodirovannaya-kamennaya-65750/\",\"images\":[{\"small\":\"https://img.vkusvill.ru/pim/images/site_MiniWebP/f4bffbef-0554-4512-b7f5-c2baa96c2f40.webp?1710230032.9313\",\"medium\":\"https://img.vkusvill.ru/pim/images/site_BigWebP/f4bffbef-0554-4512-b7f5-c2baa96c2f40.webp?1710230030.4156\",\"large\":\"https://img.vkusvill.ru/pim/images/site_LargeWebP/f4bffbef-0554-4512-b7f5-c2baa96c2f40.webp?1710230037.7883\"},{\"small\":\"https://img.vkusvill.ru/pim/images/site/site_MiniWebP/0ed5e65f-4771-45b1-bd42-7502a153b97c.webp\",\"medium\":\"https://img.vkusvill.ru/pim/images/site/site_BigWebP/0ed5e65f-4771-45b1-bd42-7502a153b97c.webp\",\"large\":\"https://img.vkusvill.ru/pim/images/site/site_LargeWebP/0ed5e65f-4771-45b1-bd42-7502a153b97c.webp\"}],\"category\":[{\"id\":50316,\"name\":\"Соль\",\"slug\":\"sol\",\"url\":\"https://vkusvill.ru/goods/masla-sousy-spetsii-sakhar-i-sol/sol/\"},{\"id\":50314,\"name\":\"Масла, соусы, специи, сахар и соль\",\"slug\":\"masla-sousy-spetsii-sakhar-i-sol\",\"url\":\"https://vkusvill.ru/goods/masla-sousy-spetsii-sakhar-i-sol/\"}],\"properties\":[{\"name\":\"Пищевая и энергетическая ценность в 100 г\",\"value\":null},{\"name\":\"Состав\",\"value\":\"ООО \\\"ГРОССЕРИ\\\":хлорид натрия (массовая доля не менее 97,7%), йодат калия (массовая доля 40±15 мкг/г);<br>\"}]},{\"id\":80458,\"name\":\"Соль пищевая копченая\",\"slug\":\"sol-pishchevaya-kopchenaya\",\"description\":\"Эта необычная приправа получается в результате холодного копчения соли. Так привычная специя приобретает аппетитный дымный аромат. Соль универсальна. Её можно добавлять в салаты, супы, мясо, рыбу и гарниры. Она разнообразит вкус любого блюда, придав ему тонкую пикантность.\",\"price\":{\"current\":137,\"currency\":\"RUB\",\"old\":null,\"discount_percent\":null,\"discount_info\":null},\"unit\":\"шт\",\"weight\":{\"value\":0.10000000000000001,\"unit\":\"кг\"},\"rating\":{\"average\":4.9000000000000004,\"count\":645},\"url\":\"https://vkusvill.ru/goods/sol-pishchevaya-kopchenaya-80458/\",\"images\":[{\"small\":\"https://img.vkusvill.ru/pim/images/site_MiniWebP/e20acb8f-f0e6-4c7b-b69d-b1f45d3ae1c7.webp?1708543134.847\",\"medium\":\"https://img.vkusvill.ru/pim/images/site_BigWebP/e20acb8f-f0e6-4c7b-b69d-b1f45d3ae1c7.webp?1708543133.1412\",\"large\":\"https://img.vkusvill.ru/pim/images/site_LargeWebP/e20acb8f-f0e6-4c7b-b69d-b1f45d3ae1c7.webp?1708543136.9416\"},{\"small\":\"https://img.vkusvill.ru/pim/images/site_MiniWebP/280f8cc7-eb26-4e32-8a75-f8d8cb091296.webp?1733002703.8047\",\"medium\":\"https://img.vkusvill.ru/pim/images/site_BigWebP/280f8cc7-eb26-4e32-8a75-f8d8cb091296.webp?1733002702.0987\",\"large\":\"https://img.vkusvill.ru/pim/images/site_LargeWebP/280f8cc7-eb26-4e32-8a75-f8d8cb091296.webp?1733002705.5988\"}],\"category\":[{\"id\":50316,\"name\":\"Соль\",\"slug\":\"sol\",\"url\":\"https://vkusvill.ru/goods/masla-sousy-spetsii-sakhar-i-sol/sol/\"},{\"id\":50314,\"name\":\"Масла, соусы, специи, сахар и соль\",\"slug\":\"masla-sousy-spetsii-sakhar-i-sol\",\"url\":\"https://vkusvill.ru/goods/masla-sousy-spetsii-sakhar-i-sol/\"}],\"properties\":[{\"name\":\"Пищевая и энергетическая ценность в 100 г\",\"value\":null},{\"name\":\"Состав\",\"value\":\"ООО \\\"СПАССКИЙ И ПАРТНЕРЫ\\\":соль пищевая копченая.;<br>\"}]}],\"facets\":{\"categories\":[]}}}"
+          }
+        ],
+        "isError": false,
+        "structuredContent": {
+          "ok": true,
+          "data": {
+            "meta": {
+              "q": "соль экстра мелкая",
+              "limit": 5,
+              "total": 124,
+              "page": 1,
+              "pages": 25,
+              "has_more": true,
+              "personalized": false
+            },
+            "items": [
+              {
+                "id": 66801,
+                "name": "Соль йодированная сорт экстра",
+                "slug": "sol-yodirovannaya-sort-ekstra",
+                "description": "Йодированная соль мелкого помола. Незаменимая приправа и отличный помощник в профилактике йододефицита! Упакована в удобную ёмкость-солонку.",
+                "price": {
+                  "current": 85,
+                  "currency": "RUB",
+                  "old": null,
+                  "discount_percent": null,
+                  "discount_info": null
+                },
+                "unit": "шт",
+                "weight": {
+                  "value": 0.5,
+                  "unit": "кг"
+                },
+                "rating": {
+                  "average": 4.9,
+                  "count": 12927
+                },
+                "url": "https://vkusvill.ru/goods/sol-yodirovannaya-sort-ekstra-66801/",
+                "images": [
+                  {
+                    "small": "https://img.vkusvill.ru/pim/images/site/site_MiniWebP/485671e9-880a-4003-8c7d-ceb2d680656f.webp",
+                    "medium": "https://img.vkusvill.ru/pim/images/site/site_BigWebP/485671e9-880a-4003-8c7d-ceb2d680656f.webp",
+                    "large": "https://img.vkusvill.ru/pim/images/site/site_LargeWebP/485671e9-880a-4003-8c7d-ceb2d680656f.webp"
+                  },
+                  {
+                    "small": "https://img.vkusvill.ru/pim/images/site/site_MiniWebP/bd206b3a-d2e7-454a-b979-27230cf4c723.webp",
+                    "medium": "https://img.vkusvill.ru/pim/images/site/site_BigWebP/bd206b3a-d2e7-454a-b979-27230cf4c723.webp",
+                    "large": "https://img.vkusvill.ru/pim/images/site/site_LargeWebP/bd206b3a-d2e7-454a-b979-27230cf4c723.webp"
+                  },
+                  {
+                    "small": "https://img.vkusvill.ru/pim/images/site/site_MiniWebP/80d4d0eb-865a-4c8c-a9f5-16d4e989aa1e.webp",
+                    "medium": "https://img.vkusvill.ru/pim/images/site/site_BigWebP/80d4d0eb-865a-4c8c-a9f5-16d4e989aa1e.webp",
+                    "large": "https://img.vkusvill.ru/pim/images/site/site_LargeWebP/80d4d0eb-865a-4c8c-a9f5-16d4e989aa1e.webp"
+                  }
+                ],
+                "category": [
+                  {
+                    "id": 50316,
+                    "name": "Соль",
+                    "slug": "sol",
+                    "url": "https://vkusvill.ru/goods/masla-sousy-spetsii-sakhar-i-sol/sol/"
+                  },
+                  {
+                    "id": 50314,
+                    "name": "Масла, соусы, специи, сахар и соль",
+                    "slug": "masla-sousy-spetsii-sakhar-i-sol",
+                    "url": "https://vkusvill.ru/goods/masla-sousy-spetsii-sakhar-i-sol/"
+                  }
+                ],
+                "properties": [
+                  {
+                    "name": "Пищевая и энергетическая ценность в 100 г",
+                    "value": null
+                  },
+                  {
+                    "name": "Состав",
+                    "value": "ООО ТДС:хлорид натрия (массовая доля не менее 99,7%), йодат калия (массовая доля йода 11,25-40 мкг/г), антислеживающий агент - ферроцианид калия (массовая доля до 0,001%);<br>"
+                  }
+                ]
+              },
+              {
+                "id": 119972,
+                "name": "Соль жидкая крымская",
+                "slug": "sol-zhidkaya-krymskaya",
+                "description": "Раствор розовой крымской соли в необычном формате спрея. Распылитель позволяет тонким слоем распределить приправу по всем ингредиентам, благодаря чему расход и потребление соли сокращаются. Продукт удобно использовать для приготовления салатов, овощей, мяса и рыбы. Товар понравится тем, кто ценит практичные решения на кухне",
+                "price": {
+                  "current": 208,
+                  "currency": "RUB",
+                  "old": null,
+                  "discount_percent": null,
+                  "discount_info": null
+                },
+                "unit": "шт",
+                "weight": {
+                  "value": 0.25,
+                  "unit": "кг"
+                },
+                "rating": {
+                  "average": 4.8,
+                  "count": 706
+                },
+                "url": "https://vkusvill.ru/goods/sol-zhidkaya-krymskaya-119972/",
+                "images": [
+                  {
+                    "small": "https://img.vkusvill.ru/pim/images/site/site_MiniWebP/7b023d37-9aec-4f98-84d1-abb9d5407bbb.webp?1790298077",
+                    "medium": "https://img.vkusvill.ru/pim/images/site/site_BigWebP/7b023d37-9aec-4f98-84d1-abb9d5407bbb.webp?1790298078",
+                    "large": "https://img.vkusvill.ru/pim/images/site/site_LargeWebP/7b023d37-9aec-4f98-84d1-abb9d5407bbb.webp?1790298077"
+                  },
+                  {
+                    "small": "https://img.vkusvill.ru/pim/images/site/site_MiniWebP/9d89e71c-5bcb-4983-a979-9416c3cca7c8.webp?1790298084",
+                    "medium": "https://img.vkusvill.ru/pim/images/site/site_BigWebP/9d89e71c-5bcb-4983-a979-9416c3cca7c8.webp?1790298085",
+                    "large": "https://img.vkusvill.ru/pim/images/site/site_LargeWebP/9d89e71c-5bcb-4983-a979-9416c3cca7c8.webp?1790298087"
+                  }
+                ],
+                "category": [
+                  {
+                    "id": 50316,
+                    "name": "Соль",
+                    "slug": "sol",
+                    "url": "https://vkusvill.ru/goods/masla-sousy-spetsii-sakhar-i-sol/sol/"
+                  },
+                  {
+                    "id": 50314,
+                    "name": "Масла, соусы, специи, сахар и соль",
+                    "slug": "masla-sousy-spetsii-sakhar-i-sol",
+                    "url": "https://vkusvill.ru/goods/masla-sousy-spetsii-sakhar-i-sol/"
+                  }
+                ],
+                "properties": [
+                  {
+                    "name": "Пищевая и энергетическая ценность в 100 г",
+                    "value": null
+                  },
+                  {
+                    "name": "Состав",
+                    "value": "ООО \"ФЛАГМАН ПРОДУКТ\":вода питьевая, соль розовая пищевая;<br>"
+                  }
+                ]
+              },
+              {
+                "id": 119987,
+                "name": "Соль-пудра крымская",
+                "slug": "sol-pudra-krymskaya",
+                "description": "Крымская розовая соль очень мелкого помола равномерно покрывает блюдо и быстро растворяется. Соль-пудра более концентрированная, поэтому её требуется меньше, чем обычной соли. Она хороша для приготовления салатов, закусок и готовых блюд, где нужна деликатная солёность. Банка с крышкой удобна для хранения и аккуратного дозирования",
+                "price": {
+                  "current": 120,
+                  "currency": "RUB",
+                  "old": null,
+                  "discount_percent": null,
+                  "discount_info": null
+                },
+                "unit": "шт",
+                "weight": {
+                  "value": 0.25,
+                  "unit": "кг"
+                },
+                "rating": {
+                  "average": 4.7,
+                  "count": 408
+                },
+                "url": "https://vkusvill.ru/goods/sol-pudra-krymskaya-119987/",
+                "images": [
+                  {
+                    "small": "https://img.vkusvill.ru/pim/images/site/site_MiniWebP/605e6792-3ee1-4c59-877c-ad88220e4e11.webp?1791906969",
+                    "medium": "https://img.vkusvill.ru/pim/images/site/site_BigWebP/605e6792-3ee1-4c59-877c-ad88220e4e11.webp?1791906967",
+                    "large": "https://img.vkusvill.ru/pim/images/site/site_LargeWebP/605e6792-3ee1-4c59-877c-ad88220e4e11.webp?1791906970"
+                  },
+                  {
+                    "small": "https://img.vkusvill.ru/pim/images/site/site_MiniWebP/47c95ccc-ced5-4966-9731-e812b5f9a931.webp?1791906981",
+                    "medium": "https://img.vkusvill.ru/pim/images/site/site_BigWebP/47c95ccc-ced5-4966-9731-e812b5f9a931.webp?1791906977",
+                    "large": "https://img.vkusvill.ru/pim/images/site/site_LargeWebP/47c95ccc-ced5-4966-9731-e812b5f9a931.webp?1791906981"
+                  }
+                ],
+                "category": [
+                  {
+                    "id": 50316,
+                    "name": "Соль",
+                    "slug": "sol",
+                    "url": "https://vkusvill.ru/goods/masla-sousy-spetsii-sakhar-i-sol/sol/"
+                  },
+                  {
+                    "id": 50314,
+                    "name": "Масла, соусы, специи, сахар и соль",
+                    "slug": "masla-sousy-spetsii-sakhar-i-sol",
+                    "url": "https://vkusvill.ru/goods/masla-sousy-spetsii-sakhar-i-sol/"
+                  }
+                ],
+                "properties": [
+                  {
+                    "name": "Пищевая и энергетическая ценность в 100 г",
+                    "value": null
+                  },
+                  {
+                    "name": "Состав",
+                    "value": "ООО \"ФЛАГМАН ПРОДУКТ\":Соль морская садочная розовая  (хлорид натрия не менее 96,9%). Высший сорт ;<br>"
+                  }
+                ]
+              },
+              {
+                "id": 65750,
+                "name": "Соль йодированная каменная, помол № 1",
+                "slug": "sol-yodirovannaya-kamennaya",
+                "description": "Йодированная соль среднего помола. Незаменимая приправа и отличный помощник в профилактике йододефицита!",
+                "price": {
+                  "current": 45,
+                  "currency": "RUB",
+                  "old": null,
+                  "discount_percent": null,
+                  "discount_info": null
+                },
+                "unit": "шт",
+                "weight": {
+                  "value": 1,
+                  "unit": "кг"
+                },
+                "rating": {
+                  "average": 4.9,
+                  "count": 4649
+                },
+                "url": "https://vkusvill.ru/goods/sol-yodirovannaya-kamennaya-65750/",
+                "images": [
+                  {
+                    "small": "https://img.vkusvill.ru/pim/images/site_MiniWebP/f4bffbef-0554-4512-b7f5-c2baa96c2f40.webp?1710230032.9313",
+                    "medium": "https://img.vkusvill.ru/pim/images/site_BigWebP/f4bffbef-0554-4512-b7f5-c2baa96c2f40.webp?1710230030.4156",
+                    "large": "https://img.vkusvill.ru/pim/images/site_LargeWebP/f4bffbef-0554-4512-b7f5-c2baa96c2f40.webp?1710230037.7883"
+                  },
+                  {
+                    "small": "https://img.vkusvill.ru/pim/images/site/site_MiniWebP/0ed5e65f-4771-45b1-bd42-7502a153b97c.webp",
+                    "medium": "https://img.vkusvill.ru/pim/images/site/site_BigWebP/0ed5e65f-4771-45b1-bd42-7502a153b97c.webp",
+                    "large": "https://img.vkusvill.ru/pim/images/site/site_LargeWebP/0ed5e65f-4771-45b1-bd42-7502a153b97c.webp"
+                  }
+                ],
+                "category": [
+                  {
+                    "id": 50316,
+                    "name": "Соль",
+                    "slug": "sol",
+                    "url": "https://vkusvill.ru/goods/masla-sousy-spetsii-sakhar-i-sol/sol/"
+                  },
+                  {
+                    "id": 50314,
+                    "name": "Масла, соусы, специи, сахар и соль",
+                    "slug": "masla-sousy-spetsii-sakhar-i-sol",
+                    "url": "https://vkusvill.ru/goods/masla-sousy-spetsii-sakhar-i-sol/"
+                  }
+                ],
+                "properties": [
+                  {
+                    "name": "Пищевая и энергетическая ценность в 100 г",
+                    "value": null
+                  },
+                  {
+                    "name": "Состав",
+                    "value": "ООО \"ГРОССЕРИ\":хлорид натрия (массовая доля не менее 97,7%), йодат калия (массовая доля 40±15 мкг/г);<br>"
+                  }
+                ]
+              },
+              {
+                "id": 80458,
+                "name": "Соль пищевая копченая",
+                "slug": "sol-pishchevaya-kopchenaya",
+                "description": "Эта необычная приправа получается в результате холодного копчения соли. Так привычная специя приобретает аппетитный дымный аромат. Соль универсальна. Её можно добавлять в салаты, супы, мясо, рыбу и гарниры. Она разнообразит вкус любого блюда, придав ему тонкую пикантность.",
+                "price": {
+                  "current": 137,
+                  "currency": "RUB",
+                  "old": null,
+                  "discount_percent": null,
+                  "discount_info": null
+                },
+                "unit": "шт",
+                "weight": {
+                  "value": 0.1,
+                  "unit": "кг"
+                },
+                "rating": {
+                  "average": 4.9,
+                  "count": 645
+                },
+                "url": "https://vkusvill.ru/goods/sol-pishchevaya-kopchenaya-80458/",
+                "images": [
+                  {
+                    "small": "https://img.vkusvill.ru/pim/images/site_MiniWebP/e20acb8f-f0e6-4c7b-b69d-b1f45d3ae1c7.webp?1708543134.847",
+                    "medium": "https://img.vkusvill.ru/pim/images/site_BigWebP/e20acb8f-f0e6-4c7b-b69d-b1f45d3ae1c7.webp?1708543133.1412",
+                    "large": "https://img.vkusvill.ru/pim/images/site_LargeWebP/e20acb8f-f0e6-4c7b-b69d-b1f45d3ae1c7.webp?1708543136.9416"
+                  },
+                  {
+                    "small": "https://img.vkusvill.ru/pim/images/site_MiniWebP/280f8cc7-eb26-4e32-8a75-f8d8cb091296.webp?1733002703.8047",
+                    "medium": "https://img.vkusvill.ru/pim/images/site_BigWebP/280f8cc7-eb26-4e32-8a75-f8d8cb091296.webp?1733002702.0987",
+                    "large": "https://img.vkusvill.ru/pim/images/site_LargeWebP/280f8cc7-eb26-4e32-8a75-f8d8cb091296.webp?1733002705.5988"
+                  }
+                ],
+                "category": [
+                  {
+                    "id": 50316,
+                    "name": "Соль",
+                    "slug": "sol",
+                    "url": "https://vkusvill.ru/goods/masla-sousy-spetsii-sakhar-i-sol/sol/"
+                  },
+                  {
+                    "id": 50314,
+                    "name": "Масла, соусы, специи, сахар и соль",
+                    "slug": "masla-sousy-spetsii-sakhar-i-sol",
+                    "url": "https://vkusvill.ru/goods/masla-sousy-spetsii-sakhar-i-sol/"
+                  }
+                ],
+                "properties": [
+                  {
+                    "name": "Пищевая и энергетическая ценность в 100 г",
+                    "value": null
+                  },
+                  {
+                    "name": "Состав",
+                    "value": "ООО \"СПАССКИЙ И ПАРТНЕРЫ\":соль пищевая копченая.;<br>"
+                  }
+                ]
+              }
+            ],
+            "facets": {
+              "categories": []
+            }
+          }
+        }
+      },
+      "retrieved_at": "2026-12-08T13:13:25.129868+00:00"
     }
   ]
 }
