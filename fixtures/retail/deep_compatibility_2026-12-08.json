@@ -1,9 +1,9 @@
 {
-  "checked_at": "2026-12-08T12:23:42.677192+00:00",
-  "role3_tested_code": "1b8d1a1",
-  "combined_tested_code": "a6e04dde043e7520e92daceb4df9614867aad0db",
-  "role3_pytest_passed": 419,
-  "combined_pytest_passed": 449,
+  "checked_at": "2026-12-08T13:24:07.512100+00:00",
+  "role3_tested_code": "3122d2c",
+  "combined_tested_code": "dcfa193c73d132ad25b2cc01283e141a6a31fe1c",
+  "role3_pytest_passed": 425,
+  "combined_pytest_passed": 455,
   "acceptance": {
     "checks": 77,
     "passed": true,
@@ -13,7 +13,8 @@
     "count": 2,
     "all_priced": false,
     "physical_measurements_filled": 0,
-    "readiness_report": "full_purchase_readiness_2026-12-08.json"
+    "readiness_report": "full_purchase_readiness_2026-12-08.json",
+    "remaining_measurement_fields": 3
   },
   "not_claimed": [
     "address_stock_confirmed",
