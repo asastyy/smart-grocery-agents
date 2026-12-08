@@ -1,9 +1,9 @@
 {
-  "checked_at": "2026-12-08T13:24:07.512100+00:00",
-  "role3_tested_code": "3122d2c",
-  "combined_tested_code": "dcfa193c73d132ad25b2cc01283e141a6a31fe1c",
-  "role3_pytest_passed": 425,
-  "combined_pytest_passed": 455,
+  "checked_at": "2026-12-08T14:21:42.871662+00:00",
+  "role3_tested_code": "1d6920f",
+  "combined_tested_code": "1218e12ac19bd6b450e83c972ac5f20ad0b39b29",
+  "role3_pytest_passed": 443,
+  "combined_pytest_passed": 473,
   "acceptance": {
     "checks": 77,
     "passed": true,
@@ -14,7 +14,8 @@
     "all_priced": false,
     "physical_measurements_filled": 0,
     "readiness_report": "full_purchase_readiness_2026-12-08.json",
-    "remaining_measurement_fields": 3
+    "remaining_measurement_fields": 3,
+    "scope": "original_source_recipes"
   },
   "not_claimed": [
     "address_stock_confirmed",
@@ -23,9 +24,23 @@
     "new_live_llm_cycle"
   ],
   "primary_commands": [
-    "MOCK_LLM=true python -m pytest -q",
+    "MOCK_LLM=true python -m pytest -q -x --tb=short --capture=sys -p no:cacheprovider",
     "python scripts/check_role3_acceptance.py",
-    "python scripts/check_full_purchase_examples.py"
+    "python scripts/check_full_purchase_examples.py",
+    "python scripts/check_full_purchase_examples.py --approved-variants --output outputs/full-purchase-approved-variants"
   ],
-  "readiness_exit_code": 2
+  "readiness_exit_code": 2,
+  "approved_variants": {
+    "count": 2,
+    "all_catalogue_priced": true,
+    "readiness_exit_code": 0,
+    "physical_measurements_filled": 0,
+    "confirmed_purchase": false,
+    "totals_rub_for_two_portions": [
+      "955.00",
+      "970.00"
+    ],
+    "readiness_report": "full_purchase_approved_variants_2026-12-08.json"
+  },
+  "environment_note": "Initial run was blocked by disk exhaustion; reused an existing derived catalogue cache, then both full suites passed"
 }
