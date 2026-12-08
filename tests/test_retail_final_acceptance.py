@@ -80,11 +80,11 @@ def test_ui_distinguishes_no_price_from_free_or_stock_covered_purchase(monkeypat
     assert not app.exception
     messages = '\n'.join(item.value for item in app.markdown)
     if price is None:
-        assert 'Каталожная стоимость: нет данных' in messages
+        assert 'Каталожная сумма известных строк: нет данных' in messages
         assert 'сумма известных строк: 0.00' not in messages
     else:
         assert f'Оценка всей покупки по каталогу: {price * 2:.2f}' in messages
-        assert 'Каталожная стоимость: нет данных' not in messages
+        assert 'Каталожная сумма известных строк: нет данных' not in messages
     details = app.dataframe[1].value
     assert 'Проверка' in details and 'Единица упаковки' in details
     if price is None:

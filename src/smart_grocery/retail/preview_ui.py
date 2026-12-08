@@ -46,10 +46,12 @@ def render_purchase_preview(balances, *, allergies=(), currency='RUB', key='purc
                  column_config={"Упаковок": st.column_config.NumberColumn("Упаковок", format="%d")})
     with st.expander('Товары, даты и источники цен'):
         details = ['Ингредиент', 'Товар', 'Размер упаковки', 'Единица упаковки', 'Цена упаковки', 'Дата предложения UTC', 'Источник', 'Ссылка', 'Состав из карточки', 'Количество для магазина', 'Единица магазина', 'Основание перевода', 'Дата измерения UTC', 'Аллергены: текст карточки', 'Справочник массы', 'Дата справочника UTC', 'Справочная масса, г', 'Справочный объем, мл', 'Проверка', 'Происхождение запасов', 'product_id', 'Магазин', 'Наличие', 'Область проверки наличия']
-        detail_rows = [{key: row[key] for key in details} for row in rows]
-        for row in detail_rows:
-            if row['Размер упаковки'] is not None:
-                row['Размер упаковки'] = format(Decimal(row['Размер упаковки']).normalize(), 'f')
+        detail_rows = []
+        for row in rows:
+            detail = {column: row[column] if row[column] is not None else '—' for column in details}
+            detail['Источник'] = row['Источник'] if row['Товар'] is not None else '—'
+            detail['Ссылка'] = row['Ссылка'] or ''
+            detail_rows.append(detail)
         st.dataframe(detail_rows, hide_index=True,
                      column_config={'Ссылка': st.column_config.LinkColumn('Ссылка')})
     currency_label = '₽' if preview.currency == 'RUB' else preview.currency
@@ -62,7 +64,7 @@ def render_purchase_preview(balances, *, allergies=(), currency='RUB', key='purc
     elif any(line.catalogue_quote is not None for line in needed):
         st.write(f'Каталожная сумма известных строк: {preview.catalogue_subtotal:.2f} {currency_label}')
     else:
-        st.write('Каталожная стоимость: нет данных')
+        st.write('Каталожная сумма известных строк: нет данных')
     st.write('Полная подтвержденная стоимость: неизвестна' if preview.confirmed_total is None
              else f'Подтвержденная стоимость: {preview.confirmed_total:.2f} {currency_label}')
     st.download_button('Скачать покупки CSV', preview_csv(preview), file_name='shopping-list.csv',
