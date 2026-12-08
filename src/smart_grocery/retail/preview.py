@@ -136,7 +136,16 @@ def build_purchase_preview(balances, provider, *, currency="RUB", allergies=(), 
                                            allergies=tuple(allergies), now=current)
             if line.reference_equivalent is not None:
                 blockers.append('reference_mass_estimate')
-            quote = quote_packages(offer, missing) if offer.price is not None else None
+            form_compatible = True
+            if line.reference_equivalent is not None and line.reference_equivalent.reference.reference_id == 'kab_table_salt':
+                # Table-salt volume is not a density for unspecified rock/coarse salt.
+                from smart_grocery.retail.matching import clean_text
+                title = clean_text(offer.title)
+                form_compatible = any(word in title for word in ('экстра', 'мелкая', 'мелкого помола')) and not any(
+                    word in title for word in ('крупн', 'хлопья', 'kosher'))
+                if not form_compatible:
+                    blockers.append('reference_product_form_unverified')
+            quote = quote_packages(offer, missing) if offer.price is not None and form_compatible else None
             line.offers.append(OfferQuote(offer=offer, quote=quote, blockers=blockers))
         candidates = [o for o in line.offers if o.quote is not None and o.offer.availability != "out_of_stock"]
         if candidates:
@@ -146,6 +155,8 @@ def build_purchase_preview(balances, provider, *, currency="RUB", allergies=(), 
             line.confirmed_quote = min(safe, key=lambda o: (o.quote.total, o.quote.surplus_quantity, o.offer.product_id))
         if not line.offers:
             line.issues.append("no_matching_offer")
+        elif not candidates and any('reference_product_form_unverified' in o.blockers for o in line.offers):
+            line.issues.append('reference_product_form_unverified')
     needed = [line for line in lines if line.missing_quantity > 0]
     catalog_sum = sum((l.catalogue_quote.quote.total for l in needed if l.catalogue_quote), Decimal(0))
     safe_sum = sum((l.confirmed_quote.quote.total for l in needed if l.confirmed_quote), Decimal(0))
