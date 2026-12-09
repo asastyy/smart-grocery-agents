@@ -38,11 +38,11 @@ def render_purchase_preview(balances, *, allergies=(), currency='RUB', key='purc
     dates = [line.catalogue_quote.offer.retrieved_at for line in preview.lines if line.catalogue_quote]
     if dates:
         st.caption(f'Даты цен источника: {min(dates):%d.%m.%Y %H:%M} — {max(dates):%d.%m.%Y %H:%M} UTC.')
-    st.markdown('<span class="sg-badge sg-badge-review">требует проверки</span> Цены за целые упаковки. Снимки сохраняют исходную дату; наличие и состав требуют проверки.', unsafe_allow_html=True)
+    st.caption('Цены за целые упаковки. Снимки сохраняют исходную дату; наличие и состав требуют проверки.')
     if any('provider_unavailable' in line.issues for line in preview.lines):
         st.info('Часть свежих данных недоступна. Для доступных позиций показаны сохраненные предложения с исходной датой.')
     rows = preview_rows(preview)
-    columns = ['Ингредиент', 'Докупить', 'Товар', 'Упаковок', 'Каталожная оценка', 'Проверка']
+    columns = ['Ингредиент', 'Способ расчета массы', 'Докупить', 'Единица', 'Товар', 'Упаковок', 'Каталожная оценка', 'Проверка']
     display_rows = [{key: row[key] for key in columns} for row in rows]
     for row in display_rows:
         if 'Докупить' in row and row['Докупить'] is not None and row['Докупить'] != '—':
@@ -56,7 +56,7 @@ def render_purchase_preview(balances, *, allergies=(), currency='RUB', key='purc
                 row[k] = '—'
     st.dataframe(display_rows, hide_index=True,
                  column_config={"Упаковок": st.column_config.NumberColumn("Упаковок", format="%d")})
-    with st.expander('Паспорт товара: ссылки, даты, состав (технические данные)'):
+    with st.expander('Товары, даты и источники цен'):
         details = ['Ингредиент', 'Товар', 'Размер упаковки', 'Единица упаковки', 'Цена упаковки', 'Дата предложения UTC', 'Источник', 'Ссылка', 'Состав из карточки', 'Количество для магазина', 'Единица магазина', 'Основание перевода', 'Дата измерения UTC', 'Аллергены: текст карточки', 'Справочник массы', 'Дата справочника UTC', 'Справочная масса, г', 'Справочный объем, мл', 'Проверка', 'Происхождение запасов', 'product_id', 'Магазин', 'Наличие', 'Область проверки наличия']
         detail_rows = []
         for row in rows:
@@ -71,19 +71,14 @@ def render_purchase_preview(balances, *, allergies=(), currency='RUB', key='purc
         st.caption('Есть справочные массы: количество упаковок и стоимость приблизительны. Взвешивание имеет приоритет.')
     needed = [line for line in preview.lines if line.missing_quantity > 0]
     st.caption(f'Оценено строк покупки: {sum(line.catalogue_quote is not None for line in needed)} из {len(needed)}.')
-    badge_est = '<span class="sg-badge sg-badge-estimate">оценка</span>'
-    badge_conf = '<span class="sg-badge sg-badge-confirmed">подтверждено</span>'
     if preview.catalogue_total is not None:
-        st.markdown(f'{badge_est} Оценка всей покупки по каталогу: {preview.catalogue_total:.2f} {currency_label}', unsafe_allow_html=True)
+        st.write(f'Оценка всей покупки по каталогу: {preview.catalogue_total:.2f} {currency_label}')
     elif any(line.catalogue_quote is not None for line in needed):
-        st.markdown(f'{badge_est} Каталожная сумма известных строк: {preview.catalogue_subtotal:.2f} {currency_label}', unsafe_allow_html=True)
+        st.write(f'Каталожная сумма известных строк: {preview.catalogue_subtotal:.2f} {currency_label}')
     else:
-        st.markdown(f'{badge_est} Каталожная сумма известных строк: нет данных', unsafe_allow_html=True)
-    
-    if preview.confirmed_total is not None:
-        st.markdown(f'{badge_conf} Подтвержденная стоимость: {preview.confirmed_total:.2f} {currency_label}', unsafe_allow_html=True)
-    else:
-        st.markdown(f'{badge_est} Полная подтвержденная стоимость: неизвестна', unsafe_allow_html=True)
+        st.write('Каталожная сумма известных строк: нет данных')
+    st.write('Полная подтвержденная стоимость: неизвестна' if preview.confirmed_total is None
+             else f'Подтвержденная стоимость: {preview.confirmed_total:.2f} {currency_label}')
     st.download_button('Скачать покупки CSV', preview_csv(preview), file_name='shopping-list.csv',
                        mime='text/csv', key=f'{key}_csv')
     st.download_button('Скачать расчет JSON', preview.model_dump_json(indent=2), file_name='shopping-preview.json',
