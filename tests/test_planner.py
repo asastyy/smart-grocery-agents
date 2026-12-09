@@ -21,6 +21,18 @@ def test_normalizes_both_recipe_contracts():
     assert [item.title for item in planner.normalize_candidates(NEW_CANDIDATES)] == ["Cabbage soup", "Rice bowl"]
 
 
+def test_candidate_context_preserves_known_metadata_and_legacy_ingredients():
+    rich = {"recipe_id": "r", "title": "Rice", "cuisine": "asian", "meal_type": "main",
+            "meal_slots": ["dinner"], "ingredients": [{"ingredient_id": "rice", "quantity": 100, "unit": "g"}]}
+    candidate = planner.normalize_candidates([rich])[0]
+    assert candidate.ingredient_ids == ["rice"]
+    assert candidate.cuisine == "asian"
+    assert candidate.meal_type == "main"
+    assert candidate.meal_slots == ["dinner"]
+    old = Recipe.model_validate({**OLD_RECIPES[0].model_dump(), "ingredients": [{"item": "tomato", "qty": 1, "unit": "portion"}]})
+    assert planner.normalize_candidates([old])[0].ingredient_ids == ["tomato"]
+
+
 def test_legacy_adapter_is_offline_and_preserves_old_contract(monkeypatch):
     monkeypatch.setenv("MOCK_LLM", "true")
     request = PlanningRequest(pantry=[], budget=10, days=3, servings=1)

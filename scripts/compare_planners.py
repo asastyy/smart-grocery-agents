@@ -77,6 +77,7 @@ def run_case(name, mode, *, critic=False, max_api_calls=None):
     elapsed = round(time.perf_counter() - start, 3)
     data = result.model_dump(mode="json") if result else None
     ids = [m["recipe_id"] for m in data["plan"]["meals"]] if data and data["plan"] else []
+    ranks = {recipe["recipe_id"]: index + 1 for index, recipe in enumerate(snapshot["candidates"])}
     stock_usage = []
     if data and data["plan"]:
         req = Request(days=case.days, people=case.profile.household_size, budget=case.profile.budget,
@@ -101,6 +102,8 @@ def run_case(name, mode, *, critic=False, max_api_calls=None):
             "api_calls_by_role": {role: sum(call["role"] == role for call in calls) for role in ("planner", "critic")},
             "api_events": calls, "budget_status": budget_status,
             "trace": serialized_trace, "inventory_used": stock_usage,
+            "adjacent_recipe_repeats": sum(left == right for left, right in zip(ids, ids[1:])),
+            "mean_candidate_rank": sum(ranks[rid] for rid in ids) / len(ids) if ids else None,
             "error": error, "elapsed_seconds": elapsed,
             "unique_recipe_fraction": len(set(ids)) / len(ids) if ids else None,
             "unpriced_lines": sum(line["estimated_total"] is None for line in data["shopping_list"]["lines"]) if data and data["shopping_list"] else None}

@@ -8,6 +8,6 @@ def test_published_evidence_has_matching_inputs_and_checked_integrity():
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     summary = module.verify()
-    assert len(summary) == 4
+    assert len(summary) == 5
     assert summary[0]["rows"] == 26
     assert summary[0]["api_calls"] == 26

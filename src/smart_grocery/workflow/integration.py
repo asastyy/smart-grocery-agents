@@ -117,6 +117,10 @@ def run_integration_workflow(
     request_data.update({
         "preferred_cuisines": profile.preferred_cuisines,
         "goals": profile.goals,
+        "confirmed_expiring_ingredient_ids": sorted({
+            item.ingredient_id for item in available_inventory(inventory, as_of=today)
+            if item.expiry_date is not None and 0 <= (item.expiry_date - today).days <= 3
+        }),
         "candidate_order": "descending_personalization_score_with_diversity",
     })
     # A common candidate pool must fit every requested slot. Separate breakfast

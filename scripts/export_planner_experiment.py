@@ -8,7 +8,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 DEST = ROOT / "fixtures/evaluation/planner"
 FILES = ("planner_comparison_final.json", "planner_comparison_repeats.json",
-         "planner_comparison_critic.json", "planner_comparison_reviewed.json")
+         "planner_comparison_critic.json", "planner_comparison_reviewed.json",
+         "planner_quality_context.json")
 
 
 def export():
@@ -27,6 +28,7 @@ def export():
         compressed = gzip.compress(clean, mtime=0)
         prepared.append((target, compressed))
         manifest["files"].append({"file": target.name, "rows": len(rows),
+            "experiment_date": "2026-12-09" if name == "planner_quality_context.json" else "2026-12-06",
             "source_sha256": hashlib.sha256(raw).hexdigest(),
             "sha256": hashlib.sha256(compressed).hexdigest(),
             "api_calls": sum(row["api_calls"] for row in rows),
