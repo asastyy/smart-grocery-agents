@@ -1,0 +1,92 @@
+{
+  "reviewed_on": "2026-12-09",
+  "common_base": "41a9582e518845eb280b3cee7e7f2de659e8365d",
+  "matching_pr14_head": "dc86bf472fa7ed7562a9cbadb943360ef138a0d0",
+  "execution": "offline replay and Streamlit AppTest; not a public-server or live-LLM check",
+  "acceptance_checks": 77,
+  "all_checks_passed": true,
+  "network_requests": 0,
+  "six_purchase_examples": [
+    {
+      "recipe_id": "ml_baked_berry_oatmeal",
+      "catalogue_total": "1180.00",
+      "confirmed_total": null,
+      "source_dates_utc": [
+        "2026-12-04T15:26:44.665234+00:00",
+        "2026-12-04T15:26:48.556048+00:00",
+        "2026-12-04T15:27:01.654978+00:00",
+        "2026-12-04T15:27:04.070226+00:00",
+        "2026-12-04T15:27:23.335332+00:00"
+      ],
+      "csv_dates_match_sources": true,
+      "inventory": "synthetic_demo_fixture"
+    },
+    {
+      "recipe_id": "ml_one_pan_spaghetti",
+      "catalogue_total": "915.00",
+      "confirmed_total": null,
+      "source_dates_utc": [
+        "2026-12-04T15:26:51.117445+00:00",
+        "2026-12-04T15:26:51.935916+00:00",
+        "2026-12-04T15:26:53.061644+00:00",
+        "2026-12-04T15:27:00.404651+00:00"
+      ],
+      "csv_dates_match_sources": true,
+      "inventory": "synthetic_demo_fixture"
+    },
+    {
+      "recipe_id": "ml_chicken_creole",
+      "catalogue_total": "373.00",
+      "confirmed_total": null,
+      "source_dates_utc": [
+        "2026-12-04T15:26:47.230868+00:00"
+      ],
+      "csv_dates_match_sources": true,
+      "inventory": "synthetic_demo_fixture"
+    },
+    {
+      "recipe_id": "ml_pasta_caprese",
+      "catalogue_total": "228.00",
+      "confirmed_total": null,
+      "source_dates_utc": [
+        "2026-12-04T15:26:58.212853+00:00"
+      ],
+      "csv_dates_match_sources": true,
+      "inventory": "synthetic_demo_fixture"
+    },
+    {
+      "recipe_id": "ml_skillet_mac_and_cheese",
+      "catalogue_total": "572.00",
+      "confirmed_total": null,
+      "source_dates_utc": [
+        "2026-12-04T15:26:48.556048+00:00",
+        "2026-12-04T15:26:54.551678+00:00",
+        "2026-12-04T15:26:55.566154+00:00",
+        "2026-12-04T15:27:03.153415+00:00"
+      ],
+      "csv_dates_match_sources": true,
+      "inventory": "synthetic_demo_fixture"
+    },
+    {
+      "recipe_id": "ml_tofu_scramble",
+      "catalogue_total": "245.00",
+      "confirmed_total": null,
+      "source_dates_utc": [
+        "2026-12-04T15:26:54.551678+00:00"
+      ],
+      "csv_dates_match_sources": true,
+      "inventory": "synthetic_demo_fixture"
+    }
+  ],
+  "pending": [
+    "public_https_url",
+    "actual_server_provider_and_model_check",
+    "Rita_sanitized_live_experiment_files",
+    "15_distinct_human_reviewed_labels",
+    "accepted_design_and_responsive_screenshots"
+  ],
+  "physical_cooking_tested": false,
+  "pytest_passed": 489,
+  "new_evaluation_tests_passed": 15,
+  "matching_code_sha256": "793a8f990848d6a6aebd6397a07873d5c9b1771f6579cba88ffc4fdafdef4c42"
+}
