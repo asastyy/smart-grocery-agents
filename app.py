@@ -36,6 +36,14 @@ section = st.radio(
     "Раздел", sections,
     horizontal=True, key="section", label_visibility="collapsed",
 )
+st.markdown(
+    '<div class="sg-flow">'
+    '<span class="sg-flow-step"><strong>1</strong>Профиль и запасы</span><span class="sg-flow-arrow">→</span>'
+    '<span class="sg-flow-step"><strong>2</strong>Меню</span><span class="sg-flow-arrow">→</span>'
+    '<span class="sg-flow-step"><strong>3</strong>Покупки</span><span class="sg-flow-arrow">→</span>'
+    '<span class="sg-flow-step"><strong>4</strong>Приготовление</span>'
+    '</div>', unsafe_allow_html=True,
+)
 if section == "Мой план":
     from smart_grocery.household_ui import render_household
     render_household()
