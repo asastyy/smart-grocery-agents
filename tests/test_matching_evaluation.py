@@ -107,3 +107,21 @@ def test_review_evidence_does_not_supply_human_answers(tmp_path):
     assert all(r['source_url'].startswith('https://vkusvill.ru/') and r['retrieved_at'] for r in rows)
     assert all(not r['reviewer_expected'] and not r['reviewer_basis'] for r in rows)
     assert not {'expected','initial_expected','predicted'}.intersection(rows[0])
+
+
+def test_source_evidence_cannot_inject_a_spreadsheet_formula(tmp_path):
+    import subprocess
+    import sys
+    data=json.loads((ROOT/'fixtures/retail/vkusvill_capture_expanded.json').read_text())
+    for record in data['records']:
+        for part in record.get('response',{}).get('content',[]):
+            if part.get('type')!='text':continue
+            payload=json.loads(part['text'])
+            for item in payload.get('data',{}).get('items',[]):
+                if str(item['id'])=='15544':item['name']='=1+1'
+            part['text']=json.dumps(payload)
+    capture=tmp_path/'capture.json';capture.write_text(json.dumps(data))
+    output=tmp_path/'review.csv'
+    subprocess.run([sys.executable,str(ROOT/'scripts/prepare_matching_review.py'),'--capture',str(capture),'--output',str(output)],check=True,capture_output=True)
+    with output.open() as f:rows=list(csv.DictReader(f))
+    assert next(row for row in rows if row['product_id']=='15544')['source_title']=="'=1+1"

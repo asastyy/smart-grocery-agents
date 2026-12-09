@@ -37,7 +37,9 @@ def prepare(template, capture, output):
     if len(rows)<15:raise ValueError('At least 15 distinct review pairs are required')
     output.parent.mkdir(parents=True,exist_ok=True)
     with output.open('w',newline='',encoding='utf-8') as f:
-        writer=csv.DictWriter(f,fieldnames=list(rows[0]));writer.writeheader();writer.writerows(rows)
+        writer=csv.DictWriter(f,fieldnames=list(rows[0]),lineterminator="\n");writer.writeheader()
+        writer.writerows({key: ("'"+str(value) if str(value).lstrip().startswith(('=', '+', '-', '@')) else value)
+                          for key,value in row.items()} for row in rows)
     return {'pairs':len(rows),'labels_filled':0,'predictions_included':False,
         'capture_sha256':hashlib.sha256(capture.read_bytes()).hexdigest(),
         'template_sha256':hashlib.sha256(template.read_bytes()).hexdigest()}
