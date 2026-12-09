@@ -1,0 +1,591 @@
+{
+  "provenance": "Extracted parsed result; full HTTP request and response were not captured",
+  "experiment_date": "2026-12-06",
+  "model": "gemini-3.5-flash-lite",
+  "input": {
+    "scenario": "ordinary",
+    "as_of": "2026-11-19",
+    "slots": [
+      "lunch",
+      "dinner"
+    ],
+    "input": {
+      "days": 5,
+      "profile": {
+        "user_id": "golden-demo",
+        "household_size": 2,
+        "allergies": [
+          "peanut"
+        ],
+        "dietary_pattern": [],
+        "disliked_ingredients": [
+          "cilantro"
+        ],
+        "preferred_cuisines": [
+          "asian",
+          "mediterranean"
+        ],
+        "goals": [
+          "high_protein"
+        ],
+        "budget": "5000",
+        "currency": "RUB",
+        "max_cooking_time": 30
+      },
+      "inventory": [
+        {
+          "ingredient_id": "rice",
+          "quantity": "500",
+          "unit": "g",
+          "inventory_item_id": null,
+          "display_name": "Рис",
+          "expiry_date": null,
+          "opened": null,
+          "status": "available",
+          "source": "manual",
+          "confidence": "1"
+        },
+        {
+          "ingredient_id": "egg",
+          "quantity": "6",
+          "unit": "pcs",
+          "inventory_item_id": null,
+          "display_name": "Яйца",
+          "expiry_date": null,
+          "opened": null,
+          "status": "available",
+          "source": "manual",
+          "confidence": "1"
+        },
+        {
+          "ingredient_id": "chicken_breast",
+          "quantity": "400",
+          "unit": "g",
+          "inventory_item_id": null,
+          "display_name": "Куриная грудка",
+          "expiry_date": null,
+          "opened": null,
+          "status": "available",
+          "source": "manual",
+          "confidence": "1"
+        },
+        {
+          "ingredient_id": "milk",
+          "quantity": "1000",
+          "unit": "ml",
+          "inventory_item_id": null,
+          "display_name": "Молоко",
+          "expiry_date": null,
+          "opened": null,
+          "status": "available",
+          "source": "manual",
+          "confidence": "1"
+        },
+        {
+          "ingredient_id": "tomato",
+          "quantity": "300",
+          "unit": "g",
+          "inventory_item_id": null,
+          "display_name": "Помидоры",
+          "expiry_date": null,
+          "opened": null,
+          "status": "available",
+          "source": "manual",
+          "confidence": "1"
+        }
+      ],
+      "recipes": [
+        {
+          "allergens_status": "confirmed",
+          "allergens": [
+            "egg"
+          ],
+          "recipe_id": "golden-rice",
+          "title": "Курица с рисом и яйцом",
+          "servings": "2",
+          "cook_minutes": 25,
+          "tags": [
+            "high_protein"
+          ],
+          "ingredients": [
+            {
+              "ingredient_id": "rice",
+              "quantity": "220",
+              "unit": "g"
+            },
+            {
+              "ingredient_id": "chicken_breast",
+              "quantity": "140",
+              "unit": "g"
+            },
+            {
+              "ingredient_id": "egg",
+              "quantity": "2",
+              "unit": "pcs"
+            }
+          ],
+          "instructions": null,
+          "cuisine": "asian",
+          "meal_type": null,
+          "meal_slots": [],
+          "nutrition": null,
+          "source": "golden_fixture"
+        },
+        {
+          "allergens_status": "confirmed",
+          "allergens": [
+            "milk"
+          ],
+          "recipe_id": "golden-chicken",
+          "title": "Курица с помидорами в молочном соусе",
+          "servings": "2",
+          "cook_minutes": 25,
+          "tags": [
+            "high_protein"
+          ],
+          "ingredients": [
+            {
+              "ingredient_id": "chicken_breast",
+              "quantity": "120",
+              "unit": "g"
+            },
+            {
+              "ingredient_id": "tomato",
+              "quantity": "125",
+              "unit": "g"
+            },
+            {
+              "ingredient_id": "milk",
+              "quantity": "120",
+              "unit": "ml"
+            },
+            {
+              "ingredient_id": "olive_oil",
+              "quantity": "20",
+              "unit": "ml"
+            }
+          ],
+          "instructions": null,
+          "cuisine": "mediterranean",
+          "meal_type": null,
+          "meal_slots": [],
+          "nutrition": null,
+          "source": "golden_fixture"
+        },
+        {
+          "allergens_status": "confirmed",
+          "allergens": [
+            "peanut"
+          ],
+          "recipe_id": "golden-peanut",
+          "title": "Рис с арахисовым соусом",
+          "servings": "2",
+          "cook_minutes": 25,
+          "tags": [],
+          "ingredients": [
+            {
+              "ingredient_id": "rice",
+              "quantity": "200",
+              "unit": "g"
+            },
+            {
+              "ingredient_id": "peanut_butter",
+              "quantity": "90",
+              "unit": "g"
+            }
+          ],
+          "instructions": null,
+          "cuisine": "asian",
+          "meal_type": null,
+          "meal_slots": [],
+          "nutrition": null,
+          "source": "golden_fixture"
+        },
+        {
+          "allergens_status": "confirmed",
+          "allergens": [],
+          "recipe_id": "golden-cilantro",
+          "title": "Рис с кинзой",
+          "servings": "2",
+          "cook_minutes": 25,
+          "tags": [],
+          "ingredients": [
+            {
+              "ingredient_id": "rice",
+              "quantity": "200",
+              "unit": "g"
+            },
+            {
+              "ingredient_id": "cilantro",
+              "quantity": "20",
+              "unit": "g"
+            }
+          ],
+          "instructions": null,
+          "cuisine": "asian",
+          "meal_type": null,
+          "meal_slots": [],
+          "nutrition": null,
+          "source": "golden_fixture"
+        },
+        {
+          "allergens_status": "unknown",
+          "allergens": null,
+          "recipe_id": "golden-unknown",
+          "title": "Курица в готовом соусе",
+          "servings": "2",
+          "cook_minutes": 25,
+          "tags": [
+            "high_protein"
+          ],
+          "ingredients": [
+            {
+              "ingredient_id": "chicken_breast",
+              "quantity": "200",
+              "unit": "g"
+            },
+            {
+              "ingredient_id": "sauce",
+              "quantity": "120",
+              "unit": "g"
+            }
+          ],
+          "instructions": null,
+          "cuisine": "asian",
+          "meal_type": null,
+          "meal_slots": [],
+          "nutrition": null,
+          "source": "golden_fixture"
+        }
+      ]
+    },
+    "offers": [
+      {
+        "allergens_status": "confirmed",
+        "allergens": [],
+        "retailer": "mock",
+        "product_id": "rice-400",
+        "ingredient_id": "rice",
+        "title": "Рис 400 г",
+        "brand": null,
+        "package_quantity": "400",
+        "package_unit": "g",
+        "price": "120",
+        "currency": "RUB",
+        "availability": "in_stock",
+        "url": null,
+        "retrieved_at": "2026-11-19T09:00:00Z",
+        "ingredients": null,
+        "nutrition": null
+      },
+      {
+        "allergens_status": "confirmed",
+        "allergens": [],
+        "retailer": "mock",
+        "product_id": "rice-600",
+        "ingredient_id": "rice",
+        "title": "Рис 600 г",
+        "brand": null,
+        "package_quantity": "600",
+        "package_unit": "g",
+        "price": "260",
+        "currency": "RUB",
+        "availability": "in_stock",
+        "url": null,
+        "retrieved_at": "2026-11-19T09:00:00Z",
+        "ingredients": null,
+        "nutrition": null
+      },
+      {
+        "allergens_status": "confirmed",
+        "allergens": [],
+        "retailer": "mock",
+        "product_id": "rice-750-sold-out",
+        "ingredient_id": "rice",
+        "title": "Рис 750 г",
+        "brand": null,
+        "package_quantity": "750",
+        "package_unit": "g",
+        "price": "90",
+        "currency": "RUB",
+        "availability": "out_of_stock",
+        "url": null,
+        "retrieved_at": "2026-11-19T09:00:00Z",
+        "ingredients": null,
+        "nutrition": null
+      },
+      {
+        "allergens_status": "confirmed",
+        "allergens": [],
+        "retailer": "mock",
+        "product_id": "chicken-400",
+        "ingredient_id": "chicken_breast",
+        "title": "Куриная грудка 400 г",
+        "brand": null,
+        "package_quantity": "400",
+        "package_unit": "g",
+        "price": "310",
+        "currency": "RUB",
+        "availability": "in_stock",
+        "url": null,
+        "retrieved_at": "2026-11-19T09:00:00Z",
+        "ingredients": null,
+        "nutrition": null
+      },
+      {
+        "allergens_status": "confirmed",
+        "allergens": [],
+        "retailer": "mock",
+        "product_id": "chicken-1000",
+        "ingredient_id": "chicken_breast",
+        "title": "Куриная грудка 1 кг",
+        "brand": null,
+        "package_quantity": "1000",
+        "package_unit": "g",
+        "price": "960",
+        "currency": "RUB",
+        "availability": "in_stock",
+        "url": null,
+        "retrieved_at": "2026-11-19T09:00:00Z",
+        "ingredients": null,
+        "nutrition": null
+      },
+      {
+        "allergens_status": "confirmed",
+        "allergens": [
+          "egg"
+        ],
+        "retailer": "mock",
+        "product_id": "eggs-6",
+        "ingredient_id": "egg",
+        "title": "Яйца 6 шт.",
+        "brand": null,
+        "package_quantity": "6",
+        "package_unit": "pcs",
+        "price": "110",
+        "currency": "RUB",
+        "availability": "in_stock",
+        "url": null,
+        "retrieved_at": "2026-11-19T09:00:00Z",
+        "ingredients": null,
+        "nutrition": null
+      },
+      {
+        "allergens_status": "confirmed",
+        "allergens": [],
+        "retailer": "mock",
+        "product_id": "tomato-250",
+        "ingredient_id": "tomato",
+        "title": "Помидоры 250 г",
+        "brand": null,
+        "package_quantity": "250",
+        "package_unit": "g",
+        "price": "95",
+        "currency": "RUB",
+        "availability": "in_stock",
+        "url": null,
+        "retrieved_at": "2026-11-19T09:00:00Z",
+        "ingredients": null,
+        "nutrition": null
+      },
+      {
+        "allergens_status": "confirmed",
+        "allergens": [],
+        "retailer": "mock",
+        "product_id": "oil-250",
+        "ingredient_id": "olive_oil",
+        "title": "Оливковое масло 250 мл",
+        "brand": null,
+        "package_quantity": "250",
+        "package_unit": "ml",
+        "price": "240",
+        "currency": "RUB",
+        "availability": "in_stock",
+        "url": null,
+        "retrieved_at": "2026-11-19T09:00:00Z",
+        "ingredients": null,
+        "nutrition": null
+      }
+    ],
+    "candidates": [
+      {
+        "allergens_status": "confirmed",
+        "allergens": [
+          "egg"
+        ],
+        "recipe_id": "golden-rice",
+        "title": "Курица с рисом и яйцом",
+        "servings": "2",
+        "cook_minutes": 25,
+        "tags": [
+          "high_protein"
+        ],
+        "ingredients": [
+          {
+            "ingredient_id": "rice",
+            "quantity": "220",
+            "unit": "g"
+          },
+          {
+            "ingredient_id": "chicken_breast",
+            "quantity": "140",
+            "unit": "g"
+          },
+          {
+            "ingredient_id": "egg",
+            "quantity": "2",
+            "unit": "pcs"
+          }
+        ],
+        "instructions": null,
+        "cuisine": "asian",
+        "meal_type": null,
+        "meal_slots": [],
+        "nutrition": null,
+        "source": "golden_fixture"
+      },
+      {
+        "allergens_status": "confirmed",
+        "allergens": [
+          "milk"
+        ],
+        "recipe_id": "golden-chicken",
+        "title": "Курица с помидорами в молочном соусе",
+        "servings": "2",
+        "cook_minutes": 25,
+        "tags": [
+          "high_protein"
+        ],
+        "ingredients": [
+          {
+            "ingredient_id": "chicken_breast",
+            "quantity": "120",
+            "unit": "g"
+          },
+          {
+            "ingredient_id": "tomato",
+            "quantity": "125",
+            "unit": "g"
+          },
+          {
+            "ingredient_id": "milk",
+            "quantity": "120",
+            "unit": "ml"
+          },
+          {
+            "ingredient_id": "olive_oil",
+            "quantity": "20",
+            "unit": "ml"
+          }
+        ],
+        "instructions": null,
+        "cuisine": "mediterranean",
+        "meal_type": null,
+        "meal_slots": [],
+        "nutrition": null,
+        "source": "golden_fixture"
+      }
+    ]
+  },
+  "output": {
+    "meals": [
+      {
+        "day": 1,
+        "slot": "lunch",
+        "recipe_id": "golden-rice",
+        "servings": "2"
+      },
+      {
+        "day": 1,
+        "slot": "dinner",
+        "recipe_id": "golden-chicken",
+        "servings": "2"
+      },
+      {
+        "day": 2,
+        "slot": "lunch",
+        "recipe_id": "golden-rice",
+        "servings": "2"
+      },
+      {
+        "day": 2,
+        "slot": "dinner",
+        "recipe_id": "golden-chicken",
+        "servings": "2"
+      },
+      {
+        "day": 3,
+        "slot": "lunch",
+        "recipe_id": "golden-rice",
+        "servings": "2"
+      },
+      {
+        "day": 3,
+        "slot": "dinner",
+        "recipe_id": "golden-chicken",
+        "servings": "2"
+      },
+      {
+        "day": 4,
+        "slot": "lunch",
+        "recipe_id": "golden-rice",
+        "servings": "2"
+      },
+      {
+        "day": 4,
+        "slot": "dinner",
+        "recipe_id": "golden-chicken",
+        "servings": "2"
+      },
+      {
+        "day": 5,
+        "slot": "lunch",
+        "recipe_id": "golden-rice",
+        "servings": "2"
+      },
+      {
+        "day": 5,
+        "slot": "dinner",
+        "recipe_id": "golden-chicken",
+        "servings": "2"
+      }
+    ],
+    "days": 5,
+    "planned_ingredients": [
+      {
+        "ingredient_id": "chicken_breast",
+        "quantity": "1300",
+        "unit": "g"
+      },
+      {
+        "ingredient_id": "egg",
+        "quantity": "10",
+        "unit": "pcs"
+      },
+      {
+        "ingredient_id": "milk",
+        "quantity": "600",
+        "unit": "ml"
+      },
+      {
+        "ingredient_id": "olive_oil",
+        "quantity": "100",
+        "unit": "ml"
+      },
+      {
+        "ingredient_id": "rice",
+        "quantity": "1100",
+        "unit": "g"
+      },
+      {
+        "ingredient_id": "tomato",
+        "quantity": "625",
+        "unit": "g"
+      }
+    ],
+    "reasoning_summary": "Selected high protein recipes from candidates prioritizing variety and matching the 10 slots requirement."
+  },
+  "api_calls": 1,
+  "fallback": false,
+  "error": null
+}

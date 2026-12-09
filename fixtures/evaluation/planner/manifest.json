@@ -1,0 +1,39 @@
+{
+  "experiment_date": "2026-12-06",
+  "data_kind": "synthetic_profiles_and_stock",
+  "model": "gemini-3.5-flash-lite",
+  "files": [
+    {
+      "file": "planner_comparison_final.json.gz",
+      "rows": 26,
+      "source_sha256": "4a9fcd642b80a4dbb91eadcc88d35d3480da01e07ebb467f70116bea345a6a05",
+      "sha256": "129c74f43e7a624149635dd6dc2e7429a396655e902919236288b401cc9a9087",
+      "api_calls": 26,
+      "errors": 0
+    },
+    {
+      "file": "planner_comparison_repeats.json.gz",
+      "rows": 6,
+      "source_sha256": "357cd08df3e4404a7400f14a7ace3d0a8c5083fc102801e377a3e12eb050d1e6",
+      "sha256": "58f6b12b3381a52f43db3d4718604c3755246afb6300011df9924016cac8ca59",
+      "api_calls": 5,
+      "errors": 1
+    },
+    {
+      "file": "planner_comparison_critic.json.gz",
+      "rows": 20,
+      "source_sha256": "354c7c61448087775a9e72ded12978872696565962ef670104507962eed1791d",
+      "sha256": "0b80e92f776c020bfaa17d5e48b498284a613c13b6eeb981f9a51bd01d701677",
+      "api_calls": 17,
+      "errors": 0
+    },
+    {
+      "file": "planner_comparison_reviewed.json.gz",
+      "rows": 6,
+      "source_sha256": "b81ce452a6d3b1a10dd58626dd6a12bd5483eb2d81408950dfb8aab52470b7b9",
+      "sha256": "0db5d73aa4a60a10d86b819d96c4d988a5188813daafefc511406f3d202fd37b",
+      "api_calls": 7,
+      "errors": 0
+    }
+  ]
+}
