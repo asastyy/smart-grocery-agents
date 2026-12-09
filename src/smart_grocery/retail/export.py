@@ -6,6 +6,8 @@ import io
 from smart_grocery.catalog.reviewed_ui import NAMES
 
 ISSUES = {
+    "produce_size_unverified": "Количество штук известно, размер овощей не подтвержден",
+    "reference_product_form_unverified": "Форма товара не подтверждена для справочного перевода массы",
     "reference_mass_estimate": "Масса и число упаковок определены приблизительно по справочнику",
     "ingredient_not_mapped": "Нет проверенного соответствия товару",
     "unit_conversion_unverified": "Нельзя перевести единицы без подтвержденных данных",
@@ -25,6 +27,13 @@ UNITS = {"g": "г", "ml": "мл", "pcs": "шт."}
 MODES = {"snapshot": "Снимок", "live": "Свежий запрос", "mixed": "Свежие данные и снимки"}
 
 
+INVENTORY_SOURCES = {
+    "unknown": "Происхождение запасов не указано",
+    "manual_input": "Ручной ввод пользователя, без независимой проверки",
+    "synthetic_demo_fixture": "Учебный пример, возможно измененный вручную",
+}
+
+
 def preview_rows(preview):
     rows = []
     for line in preview.lines:
@@ -35,6 +44,11 @@ def preview_rows(preview):
         rows.append({
             "Ингредиент": NAMES.get(line.ingredient_id, line.ingredient_id),
             "ingredient_id": line.ingredient_id,
+            "recipe_id": preview.recipe_id,
+            "Режим расчета": {"empty_stock_control_approved_variant": "Согласованный вариант: покупка без запасов", "empty_stock_control": "Контрольная покупка без запасов", "default": "Обычный расчет"}.get(preview.calculation_context, preview.calculation_context),
+            "Вариант по источнику": "; ".join(preview.source_choices) or None,
+            "Происхождение запасов": INVENTORY_SOURCES[preview.inventory_source],
+            "Дата расчета UTC": preview.generated_at.astimezone(timezone.utc).isoformat(),
             "Нужно": str(line.required_quantity), "Дома": str(line.inventory_quantity),
             "Докупить": str(line.missing_quantity), "Единица": UNITS[line.unit],
             "Количество для магазина": str(line.retail_missing_quantity) if line.retail_missing_quantity is not None else None,
@@ -54,7 +68,14 @@ def preview_rows(preview):
             "Товар": offer.title if offer else None,
             "Состав из карточки": offer.ingredients if offer else None,
             "Аллергены: текст карточки": getattr(offer, "allergen_declaration", None),
-            "Размер упаковки": str(offer.package_quantity) if offer else None,
+            "product_id": offer.product_id if offer else None,
+            "Магазин": offer.retailer if offer else None,
+            "Размер упаковки": format(offer.package_quantity.normalize(), "f") if offer else None,
+            "Единица упаковки": UNITS.get(offer.package_unit) if offer else None,
+            "Наличие": offer.availability if offer else None,
+            "Область проверки наличия": getattr(offer, "availability_scope", "unknown") if offer else None,
+            "Источник цены": getattr(offer, "price_source", None),
+            "Источник размера упаковки": getattr(offer, "package_source", None),
             "Цена упаковки": str(offer.price) if offer and offer.price is not None else None,
             "Упаковок": quote.package_count if quote else None,
             "Излишек": str(quote.surplus_quantity) if quote else None,

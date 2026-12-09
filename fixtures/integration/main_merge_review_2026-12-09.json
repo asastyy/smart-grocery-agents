@@ -1,0 +1,60 @@
+{
+  "review_date": "2026-12-09",
+  "initial_main": "607866bec1d66ae08bca93009fba2810440ade42",
+  "reviewed_source_chain": [
+    {
+      "pr": 9,
+      "head": "6995cb76c9c558028b05842efcce1fbb5892c5f5",
+      "already_in_initial_main": true
+    },
+    {
+      "pr": 10,
+      "head": "7ed901f2a61117e154118a2c3bed73ed4a30569a"
+    },
+    {
+      "pr": 11,
+      "head": "b2f6d8e5ceeffce9a91056934e86b3be6fc2f980"
+    },
+    {
+      "pr": 12,
+      "head": "41a9582e518845eb280b3cee7e7f2de659e8365d"
+    },
+    {
+      "pr": 14,
+      "head": "dc86bf472fa7ed7562a9cbadb943360ef138a0d0"
+    },
+    {
+      "pr": 15,
+      "head": "e58f4b64667984924f60709b9bc76212dc7dcbe7"
+    }
+  ],
+  "pytest_passed": 496,
+  "offline_purchase_checks_passed": 77,
+  "algorithm_scenarios": 13,
+  "live_api_requests": 0,
+  "approved_variant_totals_rub": [
+    "955.00",
+    "970.00"
+  ],
+  "compose_config_valid": true,
+  "docker_engine_running": false,
+  "fresh_docker_build": false,
+  "changes_during_review": [
+    "Gemini diagnostic preserves configured model, performs one request without retries or planner fallback, does not print raw provider errors",
+    "Review evidence CSV escapes spreadsheet formulas and uses consistent newlines"
+  ],
+  "remaining_product_tasks": [
+    "public_hosting",
+    "server_provider_and_model_verification",
+    "Rita_sanitized_live_experiment_results",
+    "15_human_reviewed_labels",
+    "accepted_design_and_responsive_screenshots"
+  ],
+  "tested_code_sha256": {
+    "scripts/check_gemini_connection.py": "876ac6239d90db83ecf69128260715c087edc68425290d8dd637d22a8de4ce50",
+    "scripts/prepare_matching_review.py": "b435811e870997c9647c458c041e902cb1a5bc74366ecf377c3067cfe2a3ff36",
+    "scripts/evaluate_matching.py": "793a8f990848d6a6aebd6397a07873d5c9b1771f6579cba88ffc4fdafdef4c42",
+    "src/smart_grocery/state.py": "110387cc31f79a6eb64e1fb996bdf366a2b9c5c6bdcb555419ea64c6ce9ecaa1",
+    "src/smart_grocery/household_ui.py": "23c02e94120d095a98ecd174be1c7ba4c8a11632eb19c8e38ad645aa6ef36a8d"
+  }
+}

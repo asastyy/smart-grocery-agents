@@ -1,0 +1,138 @@
+{
+  "network_requests": 0,
+  "inventory": "empty_in_every_line",
+  "cases": [
+    {
+      "recipe_id": "ml_zucchini_pizza_boats",
+      "title": "Лодочки из кабачков с сыром",
+      "people": 2,
+      "recipe_fingerprint": "aae501b942da3dbfafad7a07c7cc0a2d2607162d7412ded2c248c0e2de3102ff",
+      "inventory_scenario": "empty_no_hidden_stock",
+      "all_ingredients_priced": false,
+      "cooking_tested": false,
+      "source": "https://medlineplus.gov/recipes/zucchini-pizza-boats/",
+      "source_choices": [
+        "Кабачки покупаются поштучно: 2 шт в упаковке; размер овощей не подтвержден, средняя масса не используется",
+        "Выбран томатный соус для пасты с луком и чесноком; масса оценивается по соответствующей справке Health Canada"
+      ],
+      "gaps": [
+        {
+          "ingredient_id": "parmesan",
+          "quantity": "9.85784318750",
+          "unit": "ml",
+          "issues": [
+            "unit_conversion_unverified"
+          ]
+        }
+      ],
+      "offer_coverage": [
+        {
+          "ingredient_id": "mozzarella",
+          "status": "saved_offers",
+          "catalogue_offer_count": 4,
+          "address_stock_confirmed": false
+        },
+        {
+          "ingredient_id": "parmesan",
+          "status": "saved_offers",
+          "catalogue_offer_count": 9,
+          "address_stock_confirmed": false
+        },
+        {
+          "ingredient_id": "tomato_pasta_sauce",
+          "status": "saved_offers",
+          "catalogue_offer_count": 1,
+          "address_stock_confirmed": false
+        },
+        {
+          "ingredient_id": "zucchini",
+          "status": "saved_offers",
+          "catalogue_offer_count": 1,
+          "address_stock_confirmed": false
+        }
+      ]
+    },
+    {
+      "recipe_id": "ml_skillet_mac_and_cheese",
+      "title": "Макароны с сыром в одной сковороде",
+      "people": 2,
+      "recipe_fingerprint": "bddb7d148b92b61f060d4546e1dc4261e23fcd64a82f53823d202a0fdb8ea4af",
+      "inventory_scenario": "empty_no_hidden_stock",
+      "all_ingredients_priced": false,
+      "cooking_tested": false,
+      "source": "https://medlineplus.gov/recipes/skillet-mac-and-cheese/",
+      "source_choices": [
+        "Молоко 1%: явная альтернатива в исходном рецепте"
+      ],
+      "gaps": [
+        {
+          "ingredient_id": "dry_macaroni",
+          "quantity": "177.441177375",
+          "unit": "ml",
+          "issues": [
+            "unit_conversion_unverified"
+          ]
+        },
+        {
+          "ingredient_id": "mustard_powder",
+          "quantity": "0.61611519921875",
+          "unit": "ml",
+          "issues": [
+            "unit_conversion_unverified"
+          ]
+        }
+      ],
+      "offer_coverage": [
+        {
+          "ingredient_id": "all_purpose_flour",
+          "status": "saved_offers",
+          "catalogue_offer_count": 2,
+          "address_stock_confirmed": false
+        },
+        {
+          "ingredient_id": "butter",
+          "status": "saved_offers",
+          "catalogue_offer_count": 6,
+          "address_stock_confirmed": false
+        },
+        {
+          "ingredient_id": "cheddar",
+          "status": "saved_offers",
+          "catalogue_offer_count": 4,
+          "address_stock_confirmed": false
+        },
+        {
+          "ingredient_id": "dry_macaroni",
+          "status": "no_reviewed_offer",
+          "catalogue_offer_count": 0,
+          "address_stock_confirmed": false
+        },
+        {
+          "ingredient_id": "milk",
+          "status": "saved_offers",
+          "catalogue_offer_count": 1,
+          "address_stock_confirmed": false
+        },
+        {
+          "ingredient_id": "mustard_powder",
+          "status": "no_reviewed_offer",
+          "catalogue_offer_count": 0,
+          "address_stock_confirmed": false
+        },
+        {
+          "ingredient_id": "salt",
+          "status": "saved_offers",
+          "catalogue_offer_count": 1,
+          "address_stock_confirmed": false
+        },
+        {
+          "ingredient_id": "water",
+          "status": "saved_offers",
+          "catalogue_offer_count": 3,
+          "address_stock_confirmed": false
+        }
+      ]
+    }
+  ],
+  "all_examples_priced": false
+}

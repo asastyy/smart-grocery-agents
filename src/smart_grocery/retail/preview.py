@@ -1,6 +1,7 @@
 """Relate measured deficits to catalogue quotes without changing purchase validity."""
 from datetime import datetime, timezone
 from decimal import Decimal
+from typing import Literal
 
 from pydantic import Field
 
@@ -12,6 +13,10 @@ from smart_grocery.retail.purchasing import eligibility_reasons, quote_packages
 from smart_grocery.schemas.foodcom import IngredientBalance, Model
 from smart_grocery.schemas.integration import ProductOffer
 from smart_grocery.tools.grocery_provider import ProviderUnavailable
+
+
+class UnaggregatedNeeds(ValueError):
+    """Stock ownership is ambiguous until identical ingredient needs are combined."""
 
 
 class OfferQuote(Model):
@@ -38,8 +43,15 @@ class PreviewLine(Model):
     confirmed_quote: OfferQuote | None = None
 
 
+InventorySource = Literal["unknown", "manual_input", "synthetic_demo_fixture"]
+
+
 class PurchasePreview(Model):
     generated_at: datetime
+    recipe_id: str | None = None
+    inventory_source: InventorySource = "unknown"
+    calculation_context: str = "default"
+    source_choices: list[str] = Field(default_factory=list)
     currency: str
     mode: str
     lines: list[PreviewLine]
@@ -51,12 +63,23 @@ class PurchasePreview(Model):
     note: str = "Каталожная оценка не подтверждает наличие, аллергенный состав или возможность покупки."
 
 
-def build_purchase_preview(balances, provider, *, currency="RUB", allergies=(), mode="snapshot", now=None, recipe_id=None, measurements=(), use_references=False):
+def build_purchase_preview(balances, provider, *, currency="RUB", allergies=(), mode="snapshot", now=None, recipe_id=None, measurements=(), use_references=False, inventory_source: InventorySource = "unknown", calculation_context="default", source_choices=(), retail_units=None, reference_overrides=()):
     """Call once per supported identity; unknown units/food states never trigger search."""
+    retail_units = dict(retail_units or {})
+    if any(key not in SPECS or unit not in ("g", "ml", "pcs") for key, unit in retail_units.items()):
+        raise ValueError("Unknown retail identity or package dimension")
     current = now or datetime.now(timezone.utc)
     lines = []
     cache = {}
     seen = set()
+    references = {}
+    for raw in reference_overrides:
+        reference = RecipeEquivalent.model_validate(raw)
+        key = (reference.ingredient_id, reference.source_unit)
+        if (not recipe_id or reference.recipe_id != recipe_id
+                or reference.ingredient_id != reference.reference.ingredient_id or key in references):
+            raise ValueError("Reference scope or ingredient identity disagrees with recipe")
+        references[key] = reference
     measures = {}
     for raw in measurements:
         measured = KitchenMeasurement.model_validate(raw)
@@ -69,9 +92,13 @@ def build_purchase_preview(balances, provider, *, currency="RUB", allergies=(), 
     for raw in balances:
         balance = IngredientBalance.model_validate(raw)
         key = (balance.ingredient_id, balance.unit)
-        if key in seen:
-            raise ValueError("Aggregate ingredient balances before quoting whole packages")
-        seen.add(key)
+        try:
+            identity_key = (resolve_ingredient(balance.ingredient_id), balance.unit)
+        except ValueError:
+            identity_key = key
+        if identity_key in seen:
+            raise UnaggregatedNeeds("Aggregate ingredient balances, including reviewed aliases, before quoting whole packages")
+        seen.add(identity_key)
         line = PreviewLine(**balance.model_dump(), missing_quantity=balance.missing_quantity, mode=mode)
         lines.append(line)
         if not balance.unit_compatible:
@@ -85,7 +112,9 @@ def build_purchase_preview(balances, provider, *, currency="RUB", allergies=(), 
             line.issues.append("ingredient_not_mapped")
             continue
         line.retail_ingredient_id = canonical
-        retail_unit = SPECS[canonical].unit
+        retail_unit = retail_units.get(canonical, SPECS[canonical].unit)
+        if retail_unit != SPECS[canonical].unit and retail_unit != balance.unit:
+            raise ValueError("A retail unit override cannot invent a conversion")
         missing = balance.missing_quantity
         if retail_unit != balance.unit:
             measured = measures.get(key)
@@ -95,7 +124,7 @@ def build_purchase_preview(balances, provider, *, currency="RUB", allergies=(), 
                 line.measurement = measured
                 missing = measured.convert(missing)
             else:
-                reference = reference_for_recipe(recipe_id, balance.ingredient_id, balance.unit) if use_references and recipe_id and retail_unit == 'g' else None
+                reference = (references.get(key) or reference_for_recipe(recipe_id, balance.ingredient_id, balance.unit)) if use_references and recipe_id and retail_unit == 'g' else None
                 if reference is None:
                     line.issues.append("unit_conversion_unverified")
                     continue
@@ -122,7 +151,16 @@ def build_purchase_preview(balances, provider, *, currency="RUB", allergies=(), 
                                            allergies=tuple(allergies), now=current)
             if line.reference_equivalent is not None:
                 blockers.append('reference_mass_estimate')
-            quote = quote_packages(offer, missing) if offer.price is not None else None
+            form_compatible = True
+            if line.reference_equivalent is not None and line.reference_equivalent.reference.reference_id == 'kab_table_salt':
+                # Table-salt volume is not a density for unspecified rock/coarse salt.
+                from smart_grocery.retail.matching import clean_text
+                title = clean_text(offer.title)
+                form_compatible = any(word in title for word in ('экстра', 'мелкая', 'мелкого помола')) and not any(
+                    word in title for word in ('крупн', 'хлопья', 'kosher'))
+                if not form_compatible:
+                    blockers.append('reference_product_form_unverified')
+            quote = quote_packages(offer, missing) if offer.price is not None and form_compatible else None
             line.offers.append(OfferQuote(offer=offer, quote=quote, blockers=blockers))
         candidates = [o for o in line.offers if o.quote is not None and o.offer.availability != "out_of_stock"]
         if candidates:
@@ -132,12 +170,16 @@ def build_purchase_preview(balances, provider, *, currency="RUB", allergies=(), 
             line.confirmed_quote = min(safe, key=lambda o: (o.quote.total, o.quote.surplus_quantity, o.offer.product_id))
         if not line.offers:
             line.issues.append("no_matching_offer")
+        elif not candidates and any('reference_product_form_unverified' in o.blockers for o in line.offers):
+            line.issues.append('reference_product_form_unverified')
     needed = [line for line in lines if line.missing_quantity > 0]
     catalog_sum = sum((l.catalogue_quote.quote.total for l in needed if l.catalogue_quote), Decimal(0))
     safe_sum = sum((l.confirmed_quote.quote.total for l in needed if l.confirmed_quote), Decimal(0))
     units_valid = not any("inventory_unit_mismatch" in line.issues for line in lines)
     return PurchasePreview(
-        generated_at=current, currency=currency, mode=mode, lines=lines,
+        generated_at=current, recipe_id=recipe_id, inventory_source=inventory_source,
+        calculation_context=calculation_context, source_choices=list(source_choices),
+        currency=currency, mode=mode, lines=lines,
         uses_reference_equivalents=any(l.reference_equivalent is not None for l in lines),
         catalogue_subtotal=catalog_sum,
         catalogue_total=catalog_sum if units_valid and all(l.catalogue_quote for l in needed) else None,

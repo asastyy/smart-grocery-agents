@@ -38,7 +38,7 @@ def test_retail_snapshot_never_becomes_a_complete_golden_basket(monkeypatch):
 def test_source_change_clears_previous_test_total(monkeypatch):
     monkeypatch.setenv("MOCK_LLM", "true")
     app = AppTest.from_file(ROOT / "app.py", default_timeout=30).run()
-    app.radio(key="section").set_value("Профиль и запасы").run()
+    app.radio(key="section").set_value("Демо: профиль и запасы").run()
     app.button(key="sprint_submit").click().run()
     assert app.metric[0].value == "1710.00 ₽"
     app.selectbox(key="sprint_store_source").set_value("ВкусВилл: сохраненный снимок").run()

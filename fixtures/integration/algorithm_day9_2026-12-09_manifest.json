@@ -1,0 +1,102 @@
+{
+  "date": "2026-12-09",
+  "type": "algorithm_only_not_a_live_model_experiment",
+  "network_api_calls": 0,
+  "source_sha256": "8758f298fb73cdae21c3ba7c3eb44f1f6f5a20723d6343acc997717c8fcb00e4",
+  "source_code_base": "41a9582e518845eb280b3cee7e7f2de659e8365d",
+  "scenarios": [
+    {
+      "scenario": "ordinary",
+      "error": null,
+      "budget_status": "within_budget",
+      "api_calls": 0,
+      "elapsed_seconds": 0.001
+    },
+    {
+      "scenario": "small_budget",
+      "error": null,
+      "budget_status": "over_budget",
+      "api_calls": 0,
+      "elapsed_seconds": 0.001
+    },
+    {
+      "scenario": "confirmed_stock",
+      "error": null,
+      "budget_status": "within_budget",
+      "api_calls": 0,
+      "elapsed_seconds": 0.0
+    },
+    {
+      "scenario": "expired_stock",
+      "error": null,
+      "budget_status": "within_budget",
+      "api_calls": 0,
+      "elapsed_seconds": 0.0
+    },
+    {
+      "scenario": "unconfirmed_stock",
+      "error": null,
+      "budget_status": "within_budget",
+      "api_calls": 0,
+      "elapsed_seconds": 0.0
+    },
+    {
+      "scenario": "excluded_ingredient",
+      "error": null,
+      "budget_status": "unknown",
+      "api_calls": 0,
+      "elapsed_seconds": 0.0
+    },
+    {
+      "scenario": "unit_mismatch",
+      "error": null,
+      "budget_status": "unknown",
+      "api_calls": 0,
+      "elapsed_seconds": 0.0
+    },
+    {
+      "scenario": "unknown_price",
+      "error": null,
+      "budget_status": "unknown",
+      "api_calls": 0,
+      "elapsed_seconds": 0.0
+    },
+    {
+      "scenario": "breakfast",
+      "error": null,
+      "budget_status": "within_budget",
+      "api_calls": 0,
+      "elapsed_seconds": 0.0
+    },
+    {
+      "scenario": "strict_allergy",
+      "error": null,
+      "budget_status": "unknown",
+      "api_calls": 0,
+      "elapsed_seconds": 0.0
+    },
+    {
+      "scenario": "reviewed_breakfast",
+      "error": null,
+      "budget_status": "unknown",
+      "api_calls": 0,
+      "elapsed_seconds": 0.001
+    },
+    {
+      "scenario": "reviewed_main_meals",
+      "error": null,
+      "budget_status": "unknown",
+      "api_calls": 0,
+      "elapsed_seconds": 0.002
+    },
+    {
+      "scenario": "reviewed_strict_allergy",
+      "error": null,
+      "budget_status": "unknown",
+      "api_calls": 0,
+      "elapsed_seconds": 0.0
+    }
+  ],
+  "command": "MOCK_LLM=true python scripts/compare_planners.py --all-cases --output outputs/day9/planner_algorithm_13.json",
+  "missing_live_results_owner": "marritau"
+}

@@ -4,6 +4,8 @@ import streamlit as st
 from smart_grocery.catalog.reviewed import load_reviewed_records, reviewed_planning_recipes, scale_recipe
 
 NAMES = {
+    "dry_wholegrain_spelt_elbows": "Сухие цельнозерновые рожки из полбы",
+    "prepared_dijon_mustard": "Готовая дижонская горчица",
     "banana": "Банан", "oat_cereal": "Овсяные хлопья для завтрака", "vanilla_yogurt": "Ванильный йогурт",
     "asparagus": "Спаржа", "squash_blossom": "Цветок кабачка", "serrano_pepper": "Перец серрано", "epazote_leaf": "Лист эпазота",
     "rolled_oats": "Овсяные хлопья", "steel_cut_oats": "Дробленый овес", "baking_powder": "Разрыхлитель",

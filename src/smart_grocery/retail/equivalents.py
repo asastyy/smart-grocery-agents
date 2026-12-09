@@ -55,6 +55,7 @@ def reference_for_recipe(recipe_id: str, ingredient_id: str, unit: str) -> Recip
     # Only explicitly reviewed forms. Counts, edible yields, prepared sauces and
     # generically named oats/cheese are outside this bounded reference layer.
     form_checks = {
+        'salt': 'salt' in text and not any(w in source_text for w in ('kosher', 'coarse', 'flake', 'sea salt')),
         'rolled_oats': 'old fashioned rolled oats' in text,
         'brown_sugar': 'packed brown sugar' in text,
         'all_purpose_flour': 'flour' in text and not any(w in text for w in ('whole', 'self-rising', 'bread')),

@@ -1,0 +1,46 @@
+{
+  "checked_at": "2026-12-08T11:14:34.580950+00:00",
+  "role3_head": "f31956f",
+  "integration_code_head": "542eff3",
+  "storage_head": "7ce7828",
+  "planner_head": "7ed901f",
+  "role3_pytest": {
+    "passed": 395,
+    "seconds": 12.45
+  },
+  "combined_pytest": {
+    "passed": 425,
+    "seconds": 16.21
+  },
+  "combined_acceptance": {
+    "passed": true,
+    "checks": 77,
+    "primary_scenarios": 6,
+    "network_requests": 0
+  },
+  "source_recipe_check": {
+    "recipes": 50,
+    "scaling_and_missing_cases": 200,
+    "portion_sizes": [
+      1,
+      2,
+      4,
+      7
+    ],
+    "allergy_profiles_blocked": 6
+  },
+  "live_probe": {
+    "fixture": "public_milk_probe_2026-12-08.json",
+    "offers": 3,
+    "http_requests": 6,
+    "authenticated": false,
+    "orders_created": 0
+  },
+  "not_checked": [
+    "server_deployment",
+    "new_live_llm_cycle",
+    "address_specific_availability",
+    "physical_cooking"
+  ],
+  "conflict_resolution": "retail/preview_ui.py retains absent-offer reasons, whole package display, source provenance and explicit unknown price"
+}

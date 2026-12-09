@@ -23,11 +23,11 @@ class OfflineFailure:
         pass
 
 
-def _preview(balances, *, recipe_id=None, use_references=True, now=None):
+def _preview(balances, *, recipe_id=None, use_references=True, now=None, inventory_source="unknown"):
     provider = expanded_snapshot_provider()
     try:
         return build_purchase_preview(balances, provider, recipe_id=recipe_id,
-                                      use_references=use_references, now=now)
+                                      use_references=use_references, now=now, inventory_source=inventory_source)
     finally:
         provider.close()
 
@@ -43,6 +43,16 @@ def build_acceptance_report():
 
     reviewed = load_reviewed_records()
     check('source_integrity', len(reviewed)==50, 'Pinned HTML, all ingredient lists, instructions and source quantities verified by source audit loader')
+    for recipe in reviewed_planning_recipes():
+        base = {(i.ingredient_id, i.unit): i.quantity for i in recipe.ingredients}
+        valid = True
+        for people in (1, 2, 4, 7):
+            scaled = {(i.ingredient_id, i.unit): i.quantity for i in scale_recipe(recipe, people)}
+            valid = valid and scaled.keys() == base.keys() and all(
+                abs(scaled[key] - base[key] * Decimal(people) / recipe.servings) < Decimal("1e-20")
+                for key in base)
+        check("reviewed_scaling_" + recipe.recipe_id, valid,
+              "All source identities and units preserved at 1, 2, 4 and 7 servings; compared to source serving quantities")
     for recipe in demo_recipes():
         original = { (i.ingredient_id,i.unit):i.quantity for i in recipe.ingredients }
         one = {(i.ingredient_id,i.unit):i.quantity for i in scale_recipe(recipe,1)}
@@ -61,7 +71,7 @@ def build_acceptance_report():
              'preview':estimated.model_dump(mode='json')})
 
     for case in load_scenarios():
-        result = _preview(scenario_balances(case),recipe_id=case['recipe_id'],now=current)
+        result = _preview(scenario_balances(case),recipe_id=case['recipe_id'],now=current, inventory_source='synthetic_demo_fixture')
         needed = [l for l in result.lines if l.missing_quantity>0]
         valid = (result.catalogue_total==Decimal(case['expected_catalogue_total'])
                  and result.confirmed_total is None
@@ -70,7 +80,16 @@ def build_acceptance_report():
         check('catalogue_example_'+case['recipe_id'],valid,'All missing lines quoted; saved real prices, synthetic stock, source date retained; address availability unknown')
         roundtrip = PurchasePreview.model_validate_json(result.model_dump_json())
         csv_rows=list(csv.DictReader(io.StringIO(preview_csv(result).decode('utf-8-sig')),delimiter=';'))
-        exported = len(csv_rows)==len(result.lines) and all(row['Подтвержденная стоимость']=='' for row in csv_rows)
+        exported = (len(csv_rows)==len(result.lines)
+                    and all(row['Подтвержденная стоимость']==''
+                            and row['recipe_id']==case['recipe_id']
+                            and 'Учебный пример' in row['Происхождение запасов']
+                            for row in csv_rows)
+                    and all(Decimal(row['Нужно']) == line.required_quantity
+                            and Decimal(row['Дома']) == line.inventory_quantity
+                            and Decimal(row['Докупить']) == line.missing_quantity
+                            and row['ingredient_id'] == line.ingredient_id
+                            for row, line in zip(csv_rows, result.lines)))
         check('export_'+case['recipe_id'],roundtrip==result and exported,'Decimal/metadata survive JSON; unknown confirmed cost stays empty in CSV')
         report['primary_scenarios'].append({'recipe_id':case['recipe_id'],'people':case['people'],
             'inventory':case['inventory'],'expected_catalogue_total':case['expected_catalogue_total'],
