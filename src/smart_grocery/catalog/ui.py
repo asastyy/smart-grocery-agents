@@ -36,17 +36,15 @@ def render_catalog():
     path=ensure_database()
     report=database_report(path)
     totals=report['by_source']
-    a,b,c=st.columns(3)
-    a.metric('В каталоге',f"{report['catalog_records']:,}".replace(',',' '))
-    b.metric('С инструкциями',f"{sum(x['has_instructions'] for x in totals.values()):,}".replace(',',' '))
-    c.metric('Без структурных блокеров',sum(x['planning_ready'] for x in totals.values()))
+    st.caption(f"В каталоге: {report['catalog_records']:,} рецептов".replace(',',' '))
     st.caption('Food.com и Wikibooks · импортированные рецепты. Безопасность при аллергиях не подтверждена.')
     if 'sample' in report['source_scope'].casefold():
         st.caption('Загружена автономная выборка Food.com. Полный каталог: python scripts/build_catalog_db.py --download')
     query=st.text_input('Поиск по названию или ингредиенту',key='catalog_query')
-    left,right=st.columns(2)
-    source=left.selectbox('Источник',['Все источники',*sorted(totals)])
-    mode=right.selectbox('Полнота данных',list(MODES))
+    with st.expander('Фильтры каталога'):
+        left,right=st.columns(2)
+        source=left.selectbox('Источник',['Все источники',*sorted(totals)])
+        mode=right.selectbox('Полнота данных',list(MODES))
     signature=(query,source,mode)
     if st.session_state.get('catalog_signature')!=signature:
         st.session_state.catalog_page=1;st.session_state.catalog_signature=signature
@@ -70,7 +68,8 @@ def render_catalog():
     servings=recipe['servings'] or 'не указаны'
     minutes=f"{recipe['cook_minutes']} мин" if recipe['cook_minutes'] is not None else 'не указано'
     st.caption(f'Порции: {servings} · Время по источнику: {minutes}')
-    if recipe['quality']['issues']:st.warning(' · '.join(ISSUES.get(x,x) for x in recipe['quality']['issues']))
+    if recipe['quality']['issues']:
+        st.markdown('<span class="sg-badge sg-badge-review">требует проверки</span> ' + ' · '.join(ISSUES.get(x,x) for x in recipe['quality']['issues']), unsafe_allow_html=True)
     if recipe['provenance']['provider']=='Food.com':
         st.caption('В исходной выгрузке многие количества не имеют единиц. Число без единицы не считается штуками.')
     st.markdown('#### Ингредиенты')

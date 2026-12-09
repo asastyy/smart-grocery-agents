@@ -53,7 +53,7 @@ def render_integration_demo() -> None:
     with profile_col, st.form("sprint_profile"):
         days = st.slider("Дни", 1, 7, case.days, key="sprint_days")
         people = st.number_input("Люди", min_value=1, value=profile.household_size, key="sprint_people")
-        budget = st.number_input("Бюджет, ₽", min_value=0.0, value=float(profile.budget), key="sprint_budget")
+        budget = st.number_input("Бюджет, ₽", min_value=0.0, value=float(profile.budget), step=None, key="sprint_budget")
         minutes = st.number_input("Время приготовления, минут", min_value=1, value=profile.max_cooking_time)
         allergies = st.text_input("Аллергены", ", ".join(profile.allergies))
         excluded = st.text_input("Исключить ингредиенты", ", ".join(profile.disliked_ingredients))
@@ -116,8 +116,12 @@ def render_integration_demo() -> None:
         with st.expander("Рекомендации критика"):
             for recommendation in result.recommendations:
                 st.write(recommendation)
+    seen_warnings = set()
     for issue in result.violations:
-        st.warning(VIOLATIONS.get(issue.code, issue.message))
+        msg = VIOLATIONS.get(issue.code, issue.message)
+        if msg not in seen_warnings:
+            st.warning(msg)
+            seen_warnings.add(msg)
     if result.plan is None or result.shopping_list is None:
         return
 

@@ -84,8 +84,8 @@ def _profile_form(store: HouseholdStore, profile: UserProfile) -> None:
     st.subheader("Профиль")
     with st.form("household_profile"):
         people = st.number_input("Количество человек", min_value=1, value=profile.household_size)
-        budget = st.number_input("Бюджет, ₽", min_value=0.0, value=float(profile.budget))
-        minutes = st.number_input("Время на блюдо, мин", min_value=1, value=profile.max_cooking_time)
+        budget = st.number_input("Бюджет, ₽", min_value=0.0, value=float(profile.budget), step=None)
+        minutes = st.number_input("Время на блюдо, мин", min_value=1, value=profile.max_cooking_time, step=None)
         allergies = st.text_input(
             "Аллергены", ", ".join(profile.allergies),
             help="Укажите коды аллергенов через запятую. Например, peanut.",
@@ -208,11 +208,17 @@ def _inventory_form(
 
 def _calculate_menu(store: HouseholdStore, household: Household, recipes: list[Recipe]) -> None:
     st.subheader("Планирование")
-    st.caption("Рецепты сверены с источниками. При активной аллергии подбор из этого набора блокируется.")
+    
     last = household.latest_plan
     last_plan = last.result.plan if last else None
     breakfast = last_plan and any(meal.slot == "breakfast" for meal in last_plan.meals)
-    days = st.slider("Дней", 1, 7, last_plan.days if last_plan else 3, key="household_days")
+    days = st.radio(
+        "На сколько дней составить меню?",
+        options=[1, 2, 3, 4, 5, 6, 7],
+        index=(last_plan.days - 1) if last_plan else 2,
+        horizontal=True,
+        key="household_days",
+    )
     meal_mode = st.selectbox(
         "Приёмы пищи", ["Обед и ужин", "Только завтрак"], index=int(bool(breakfast)), key="household_slots",
     )
@@ -252,65 +258,99 @@ def _calculate_menu(store: HouseholdStore, household: Household, recipes: list[R
     st.rerun()
 
 
-def _show_plan(store: HouseholdStore, household: Household) -> None:
+
+def render_profile_and_pantry() -> None:
+    store = _store(os.getenv("GROCERY_STATE_DB", str(_DEFAULT_DB)))
+    user_id = _sign_in(store)
+    if user_id is None:
+        return
+    if notice := st.session_state.pop("household_notice", None):
+        st.success(notice)
+    household = store.load(user_id)
+    recipes = reviewed_planning_recipes()
+    ingredient_units: dict[str, set[str]] = {}
+    for recipe in recipes:
+        for item in recipe.ingredients:
+            ingredient_units.setdefault(item.ingredient_id, set()).add(item.unit)
+    
+    profile_col, inventory_col = st.columns(2)
+    with profile_col:
+        _profile_form(store, household.profile)
+    with inventory_col:
+        _inventory_form(store, household, ingredient_units)
+
+def render_menu() -> None:
+    store = _store(os.getenv("GROCERY_STATE_DB", str(_DEFAULT_DB)))
+    user_id = st.session_state.get("household_id")
+    if not user_id:
+        st.warning("Сначала создайте профиль на вкладке «1. Профиль и запасы».")
+        return
+    household = store.load(user_id)
+    recipes = reviewed_planning_recipes()
+    
+    _calculate_menu(store, household, recipes)
+    
     saved = household.latest_plan
-    if saved is None or saved.result.plan is None:
+    if saved and saved.result.plan:
+        st.subheader("Ваше меню на неделю")
+        st.caption(f"Сохранено {saved.saved_at:%d.%m.%Y %H:%M} UTC")
+        seen_warnings = set()
+        for issue in saved.result.violations:
+            if issue.code not in {"no_compatible_offer", "provider_unavailable"}:
+                msg = VIOLATIONS.get(issue.code, issue.message)
+                if msg not in seen_warnings:
+                    st.warning(msg)
+                    seen_warnings.add(msg)
+        
+        meals = {(meal.day, meal.slot): meal for meal in saved.result.plan.meals}
+        day_numbers = sorted({meal.day for meal in saved.result.plan.meals})
+        
+        for day, tab in zip(day_numbers, st.tabs([f"День {day}" for day in day_numbers])):
+            with tab:
+                day_meals = [m for k, m in meals.items() if k[0] == day]
+                cols = st.columns(2)
+                for idx, meal in enumerate(day_meals):
+                    recipe = saved.recipes[meal.recipe_id]
+                    slot_name = _SLOTS.get(meal.slot, meal.slot)
+                    with cols[idx % 2]:
+                        st.markdown(
+                            f'<div class="sg-meal"><div class="sg-meal-slot">{slot_name}</div>'
+                            f'<div class="sg-meal-title">{recipe.title}</div>'
+                            f'<div class="sg-meal-meta">{recipe.cook_minutes} мин · Порций: {meal.servings}</div></div>',
+                            unsafe_allow_html=True,
+                        )
+
+def render_purchases() -> None:
+    store = _store(os.getenv("GROCERY_STATE_DB", str(_DEFAULT_DB)))
+    user_id = st.session_state.get("household_id")
+    if not user_id:
+        st.warning("Сначала создайте профиль и меню.")
         return
-    profile_changed = saved.profile != household.profile
-    st.subheader("Последнее меню")
-    st.caption(f"Сохранено {saved.saved_at:%d.%m.%Y %H:%M} UTC")
-    if profile_changed:
-        st.info("Профиль изменился. Составьте новое меню перед приготовлением.")
+    household = store.load(user_id)
+    saved = household.latest_plan
+    if not saved or not saved.result.shopping_list:
+        st.info("Сначала составьте меню на вкладке «2. Меню».")
         return
-    if saved.revision != household.revision:
-        st.info("Запасы изменились. Список покупок показывает остатки на момент расчёта.")
-    for issue in saved.result.violations:
-        if issue.code not in {"no_compatible_offer", "provider_unavailable"}:
-            st.warning(VIOLATIONS.get(issue.code, issue.message))
-    if saved.result.recommendations:
-        with st.expander("Рекомендации критика"):
-            for recommendation in saved.result.recommendations:
-                st.write(recommendation)
-    meals = {(meal.day, meal.slot): meal for meal in saved.result.plan.meals}
-
-    def label(key: tuple[int, str]) -> str:
-        recipe = saved.recipes[meals[key].recipe_id]
-        return f"День {key[0]} · {_SLOTS.get(key[1], key[1])} · {recipe.title}"
-
-    st.dataframe([
-        {
-            "Блюдо": label(key), "Порций": f"{meal.servings:g}",
-            "Статус": "Приготовлено" if key in household.cooked_meals else "Запланировано",
-        }
-        for key, meal in meals.items()
-    ], hide_index=True)
-    if meals:
-        selected = st.selectbox("Блюдо из плана", list(meals), format_func=label, key="household_meal")
-        recipe = saved.recipes[meals[selected].recipe_id]
-        with st.expander("Приготовление и источник"):
-            for index, step in enumerate(recipe.instructions, 1):
-                st.write(f"{index}. {step}")
-            if recipe.source:
-                st.link_button("Источник рецепта", recipe.source)
-        if st.button("Приготовлено — списать запасы", disabled=selected in household.cooked_meals,
-                     key="household_cooked"):
-            try:
-                store.confirm_cooking(household.profile.user_id, saved.plan_id, *selected)
-            except InsufficientStock as error:
-                missing = ", ".join(
-                    f"{NAMES.get(item.ingredient_id, item.ingredient_id)} · {item.quantity:g} {UNITS[item.unit]}"
-                    for item in error.shortages
-                )
-                st.warning(f"В запасах не хватает продуктов: {missing}. Обновите остатки и повторите.")
-            except StaleState:
-                st.warning("Это меню устарело. Откройте актуальный план и повторите.")
-            else:
-                st.session_state["household_notice"] = "Блюдо отмечено, запасы списаны."
-                st.rerun()
-
+        
     st.subheader("Список покупок")
     shopping = saved.result.shopping_list
+    
     if shopping and shopping.lines:
+        # 1. Простая таблица
+        simple_rows = []
+        for line in shopping.lines:
+            if line.missing_quantity > 0:
+                simple_rows.append({
+                    "Продукт": NAMES.get(line.ingredient_id, line.ingredient_id),
+                    "Нужно купить": f"{round(line.missing_quantity, 1):g} {UNITS.get(line.unit, line.unit)}"
+                })
+        st.markdown("#### Что нужно докупить")
+        st.dataframe(simple_rows, hide_index=True)
+        
+        st.markdown("#### Сравнение цен в магазине")
+        st.caption("Цены из сохраненного снимка ВкусВилл. Если товара нет в базе, он не отображается.")
+        
+        # 2. Таблица ВкусВилл (ВОЗВРАЩАЕМ ВЫЗОВ)
         conflicts = [issue.message for issue in saved.result.violations if issue.code == "unit_mismatch"]
         balances = [
             IngredientBalance(
@@ -324,27 +364,56 @@ def _show_plan(store: HouseholdStore, household: Household) -> None:
             balances, allergies=saved.profile.allergies, currency=shopping.currency,
             key="household_purchase",
         )
-    elif shopping is not None:
-        st.caption("По расчёту все продукты есть в запасах.")
+    else:
+        st.success("По расчёту все продукты есть в запасах.")
 
-
-def render_household() -> None:
+def render_cooking() -> None:
     store = _store(os.getenv("GROCERY_STATE_DB", str(_DEFAULT_DB)))
-    user_id = _sign_in(store)
-    if user_id is None:
+    user_id = st.session_state.get("household_id")
+    if not user_id:
+        st.warning("Сначала создайте профиль и меню.")
         return
-    if notice := st.session_state.pop("household_notice", None):
-        st.success(notice)
     household = store.load(user_id)
-    recipes = reviewed_planning_recipes()
-    ingredient_units: dict[str, set[str]] = {}
-    for recipe in recipes:
-        for item in recipe.ingredients:
-            ingredient_units.setdefault(item.ingredient_id, set()).add(item.unit)
-    profile_col, inventory_col = st.columns(2)
-    with profile_col:
-        _profile_form(store, household.profile)
-    with inventory_col:
-        _inventory_form(store, household, ingredient_units)
-    _calculate_menu(store, household, recipes)
-    _show_plan(store, household)
+    saved = household.latest_plan
+    if not saved or not saved.result.plan:
+        st.info("Сначала составьте меню на вкладке «2. Меню».")
+        return
+        
+    st.subheader("Приготовление")
+    meals = {(meal.day, meal.slot): meal for meal in saved.result.plan.meals}
+    
+    def label(key: tuple[int, str]) -> str:
+        recipe = saved.recipes[meals[key].recipe_id]
+        return f"День {key[0]} · {_SLOTS.get(key[1], key[1])} · {recipe.title}"
+
+    selected = st.selectbox("Выберите блюдо из плана", list(meals), format_func=label)
+    recipe = saved.recipes[meals[selected].recipe_id]
+    
+    st.markdown(f"### {recipe.title}")
+    st.caption(f"Время: {recipe.cook_minutes} мин · Порций: {meals[selected].servings}")
+    
+    st.markdown("#### Ингредиенты")
+    for item in recipe.ingredients:
+        st.write(f"• {NAMES.get(item.ingredient_id, item.ingredient_id)}: {round(item.quantity, 1):g} {UNITS[item.unit]}")
+        
+    st.markdown("#### Инструкция")
+    for index, step in enumerate(recipe.instructions, 1):
+        st.write(f"{index}. {step}")
+        
+    if recipe.source:
+        st.link_button("Источник рецепта", recipe.source)
+        
+    if st.button("Приготовлено — списать запасы", disabled=selected in household.cooked_meals):
+        try:
+            store.confirm_cooking(household.profile.user_id, saved.plan_id, *selected)
+        except InsufficientStock as error:
+            missing = ", ".join(
+                f"{NAMES.get(item.ingredient_id, item.ingredient_id)} · {item.quantity:g} {UNITS[item.unit]}"
+                for item in error.shortages
+            )
+            st.warning(f"В запасах не хватает: {missing}.")
+        except StaleState:
+            st.warning("Это меню устарело. Составьте новое.")
+        else:
+            st.session_state["household_notice"] = "Блюдо отмечено, запасы списаны."
+            st.rerun()

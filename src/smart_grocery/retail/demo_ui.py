@@ -43,7 +43,7 @@ def render_recipe_purchase_demo():
     people = st.number_input('Число порций', min_value=1, max_value=100, value=2, key='retail_people')
     allergies = st.text_input('Аллергены для проверки', key='retail_recipe_allergies').strip()
     if allergies:
-        st.warning('Состав рецептов не подтвержден для аллергий. Подбор товаров остановлен.')
+        st.markdown('<span class="sg-badge sg-badge-review">требует проверки</span> Состав рецептов не подтвержден для аллергий. Подбор товаров остановлен.', unsafe_allow_html=True)
         return
     st.caption('Данные сверены с источником; пробное приготовление не проводилось. Количества запасов вводятся в единицах рецепта.')
     full_case = rid in CASE_IDS and st.checkbox('Контрольная покупка без домашних запасов', key=f'full_case_{rid}')
@@ -74,7 +74,7 @@ def render_recipe_purchase_demo():
         balances = [IngredientBalance(ingredient_id=item.ingredient_id, unit=item.unit,
                     required_quantity=item.quantity, inventory_quantity=0) for item in scale_recipe(recipe, people)]
     else:
-        with st.expander('Указать домашние запасы'):
+        with st.expander('Домашние запасы (нажмите, чтобы указать)', expanded=False):
             for item in scale_recipe(recipe, people):
                 amount = st.number_input(f'{NAMES[item.ingredient_id]} · дома, {UNITS[item.unit]}', min_value=0.0,
                                          value=0.0, key=f'stock_{rid}_{item.ingredient_id}_{item.unit}')
@@ -82,7 +82,7 @@ def render_recipe_purchase_demo():
                                 required_quantity=item.quantity, inventory_quantity=Decimal(str(amount))))
     use_references = st.checkbox('Использовать справочные массы', value=True, key='retail_recipe_references')
     measurements = []
-    with st.expander('Измерения для перевода в граммы'):
+    with st.expander('Точные измерения в граммах (для продвинутых)', expanded=False):
         st.caption('Укажите массу для покупки, необходимую для исходного количества в рецепте. Потери при очистке и подготовке нужно учесть по взвешиванию, а не по среднему коэффициенту. Измерения действуют только для этого блюда.')
         uploaded = st.file_uploader('Загрузить сохраненные измерения', type=['json'], key=f'measure_file_{measurement_scope}')
         if uploaded is not None:

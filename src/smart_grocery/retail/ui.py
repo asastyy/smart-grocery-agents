@@ -53,7 +53,7 @@ def render_retail_demo():
     if offers:
         timestamp = min(offer.retrieved_at for offer in offers)
         st.caption(f"{'Свежий запрос' if current['mode'] == 'live' else 'Сохраненный снимок'} · {timestamp:%d.%m.%Y %H:%M} UTC")
-    st.warning("Без адресного наличия и подтвержденных аллергенов предложения требуют проверки. Расчет ниже — оценка по каталогу.")
+    st.markdown('<span class="sg-badge sg-badge-estimate">оценка</span> Без адресного наличия и подтвержденных аллергенов. Расчет ниже — оценка по каталогу.', unsafe_allow_html=True)
     if not offers:
         st.info("В этом снимке нет товаров с подтвержденным размером подходящей упаковки.")
     rows, export = [], []
@@ -66,7 +66,7 @@ def render_retail_demo():
                      "Купить": f"{quote.purchased_quantity.normalize():f} {UNITS[unit]}" if quote else None,
                      "Остаток": f"{quote.surplus_quantity.normalize():f} {UNITS[unit]}" if quote else None,
                      "Оценка, ₽": float(quote.total) if quote else None,
-                     "Проверка": "; ".join(REASONS.get(reason, reason) for reason in blockers) or "Условия проверены",
+                     "Проверка": "Требует проверки" if blockers else "Подтверждено",
                      "Карточка": str(offer.url) if offer.url else None})
         export.append({"offer": offer.model_dump(mode="json"), "quote": quote.model_dump(mode="json") if quote else None,
                        "selection_blockers": blockers})
