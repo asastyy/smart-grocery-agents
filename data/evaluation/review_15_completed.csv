@@ -1,0 +1,16 @@
+ingredient_id,product_id,reviewer_expected,reviewer_basis,reviewer,reviewed_on,source,source_expected
+rice,29383,accepted,По названию и составу товар соответствует указанному ингредиенту,Анастасия Сергеева,2026-12-10,direct_user_answers_and_explicit_clarifications_in_chat,review
+rice,37607,review,Помимо риса в составе есть сушеные овощи и специи,Анастасия Сергеева,2026-12-10,direct_user_answers_and_explicit_clarifications_in_chat,rejected
+egg,15544,accepted,По названию и составу товар соответствует указанному ингредиенту,Анастасия Сергеева,2026-12-10,direct_user_answers_and_explicit_clarifications_in_chat,accepted
+chicken_breast,93666,rejected,"Нужна грудка без кости, а товар на кости",Анастасия Сергеева,2026-12-10,direct_user_answers_and_explicit_clarifications_in_chat,accepted
+chicken_breast,23995,accepted,Товар подходит как филе грудки; итоговая метка подтверждена пользователем после уточнения,Анастасия Сергеева,2026-12-10,direct_user_answers_and_explicit_clarifications_in_chat,review
+milk,72194,accepted,По названию и составу товар соответствует указанному ингредиенту,Анастасия Сергеева,2026-12-10,direct_user_answers_and_explicit_clarifications_in_chat,review
+milk,288,rejected,Козье молоко вместо требуемого коровьего,Анастасия Сергеева,2026-12-10,direct_user_answers_and_explicit_clarifications_in_chat,rejected
+tomato,82910,review,Нужно уточнить соответствие помидоров черри требованиям конкретного рецепта,Анастасия Сергеева,2026-12-10,direct_user_answers_and_explicit_clarifications_in_chat,accepted
+olive_oil,123689,accepted,По названию и составу товар соответствует указанному ингредиенту,Анастасия Сергеева,2026-12-10,direct_user_answers_and_explicit_clarifications_in_chat,review
+olive_oil,57424,accepted,По названию и составу товар соответствует указанному ингредиенту,Анастасия Сергеева,2026-12-10,direct_user_answers_and_explicit_clarifications_in_chat,rejected
+olive_oil,29326,rejected,Рыба в масле вместо самостоятельного ингредиента оливковое масло,Анастасия Сергеева,2026-12-10,direct_user_answers_and_explicit_clarifications_in_chat,rejected
+ground_beef,62809,accepted,По названию и составу товар соответствует указанному ингредиенту,Анастасия Сергеева,2026-12-10,direct_user_answers_and_explicit_clarifications_in_chat,accepted
+ground_beef,62804,rejected,Фарш из телятины вместо требуемого говяжьего фарша,Анастасия Сергеева,2026-12-10,direct_user_answers_and_explicit_clarifications_in_chat,review
+dry_spaghetti,101572,rejected,Требуются сухие пшеничные спагетти,Анастасия Сергеева,2026-12-10,direct_user_answers_and_explicit_clarifications_in_chat,review
+dry_spaghetti,38638,rejected,Спагетти из чечевицы вместо пшеничных,Анастасия Сергеева,2026-12-10,direct_user_answers_and_explicit_clarifications_in_chat,rejected
