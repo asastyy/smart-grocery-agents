@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-11",
+  "scope": "local synthetic SQLite Backup replay, not a deployed container",
+  "restored_profile_inventory_plan_and_cooking": true,
+  "two_profiles_isolated": true,
+  "idempotent_confirmation_after_restore": true,
+  "raw_profile_key_in_db": false,
+  "live_api_requests": 0,
+  "user_data_used": false
+}
