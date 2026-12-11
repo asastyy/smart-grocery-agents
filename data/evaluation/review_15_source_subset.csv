@@ -1,0 +1,16 @@
+ingredient_id,product_id,expected,basis
+rice,29383,review,mixed_rice
+rice,37607,rejected,prepared_biriani
+egg,15544,accepted,chicken_egg
+chicken_breast,93666,accepted,skinless_breast
+chicken_breast,23995,review,steak_form
+milk,72194,review,mass_not_volume
+milk,288,rejected,goat_milk
+tomato,82910,accepted,fresh_tomato
+olive_oil,123689,review,pomace_form
+olive_oil,57424,rejected,spray_form
+olive_oil,29326,rejected,fish_in_oil
+ground_beef,62809,accepted,beef_mince
+ground_beef,62804,review,veal_mince
+dry_spaghetti,101572,review,fresh_tagliolini
+dry_spaghetti,38638,rejected,lentil_pasta

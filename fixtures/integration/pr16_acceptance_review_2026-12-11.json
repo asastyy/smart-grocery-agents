@@ -1,0 +1,32 @@
+{
+  "pr": 16,
+  "sha": "b46cbb1101362b46b008dc5ab412f3b35de25745",
+  "method": "isolated Streamlit AppTest with synthetic data; no network",
+  "demo_only_mode": {
+    "exceptions": [],
+    "sections": [
+      "1. Профиль и запасы",
+      "2. Меню",
+      "3. Покупки",
+      "4. Приготовление"
+    ],
+    "create_profile_visible": true,
+    "state_db_created": true
+  },
+  "cooking_servings": {
+    "expected_scaled_quantity_g": 150,
+    "shown_ingredient_lines": [
+      "• Морковь: 300.0 г"
+    ],
+    "exceptions": []
+  },
+  "changed_profile": {
+    "old_recipe_still_shown": true,
+    "cooking_button_enabled": true,
+    "exceptions": []
+  },
+  "clean_local_start_without_pythonpath": {
+    "exception": "ModuleNotFoundError: smart_grocery",
+    "verified_in_fresh_process": true
+  }
+}
