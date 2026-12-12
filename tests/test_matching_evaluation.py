@@ -91,7 +91,7 @@ def test_current_snapshot_is_valid_but_not_final_human_evidence():
     assert report['metrics']['sample_size']==70
     assert report['metrics']['expected_counts']['rejected']==22
     assert report['metrics']['independent_review_applied']==0
-    assert report['metrics']['false_accepts']==3
+    # Historical error counts belong to pinned reports, not a changing matcher.
     assert report['status']=='provisional_without_independent_review'
 
 

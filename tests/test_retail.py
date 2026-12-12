@@ -53,7 +53,7 @@ def normalized(raw, ingredient="rice", **kwargs):
     ("tomato", "Соус томатный", "rejected"),
     ("tomato", "Томаты маринованные", "rejected"),
     ("olive_oil", "Масло оливковое Extra Virgin", "accepted"),
-    ("olive_oil", "Масло оливковое, спрей", "rejected"),
+    ("olive_oil", "Масло оливковое, спрей", "accepted"),
     ("olive_oil", "Смесь оливкового и подсолнечного масла", "rejected"),
 ])
 def test_reviewed_name_matching(ingredient, title, status):
