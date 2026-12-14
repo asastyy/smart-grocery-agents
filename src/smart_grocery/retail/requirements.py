@@ -14,6 +14,7 @@ class ProductRequirements(Model):
     tomato_variety: Literal['ask', 'any', 'regular', 'cherry'] = 'ask'
     rice_variety: Literal['any', 'ask', 'white', 'brown', 'black'] = 'any'
     milk_processing: Literal['any', 'ask', 'pasteurized', 'uht'] = 'any'
+    milk_fat_class: Literal['any', 'nonfat'] = 'any'
     milk_fat_percent: Decimal | None = Field(default=None, ge=0, le=100)
     seasoning: Literal['ask', 'plain', 'allowed'] = 'ask'
 
@@ -72,6 +73,16 @@ def check_requirements(ingredient_id, title, *, composition=None, requirements=N
                 return decision('review', 'Обработка молока не указана в названии')
             if processing != req.milk_processing:
                 return decision('rejected', 'Обработка молока не соответствует требованию')
+        if req.milk_fat_class == 'nonfat':
+            values = {Decimal(x.replace(',', '.')) for x in re.findall(r'(\d+(?:[.,]\d+)?)\s*%', name)}
+            labelled = bool(re.search(r'\bобезжир\w*\b', name))
+            if labelled and any(value != 0 for value in values):
+                return decision('review', 'Название противоречиво: нужно подтвердить обезжиренное молоко')
+            if not labelled:
+                if not values:
+                    return decision('review', 'Нужно подтвердить обезжиренное молоко по рецепту')
+                if values != {Decimal(0)}:
+                    return decision('rejected', 'Рецепту нужно обезжиренное молоко')
         if req.milk_fat_percent is not None:
             values = {Decimal(x.replace(',', '.')) for x in re.findall(r'(\d+(?:[.,]\d+)?)\s*%', name)}
             if len(values) != 1:

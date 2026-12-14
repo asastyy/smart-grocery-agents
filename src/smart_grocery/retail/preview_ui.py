@@ -1,5 +1,7 @@
 """One reusable deficit-to-product view for recipes and planned menus."""
 import os
+import hashlib
+import json
 from decimal import Decimal
 import streamlit as st
 
@@ -10,10 +12,12 @@ from smart_grocery.retail.vkusvill import VkusVillProvider
 from smart_grocery.retail.mcp import MCPClient
 from smart_grocery.retail.matching import resolve_ingredient
 from smart_grocery.retail.requirements import ProductRequirements
+from smart_grocery.retail.recipe_requirements import recipe_requirements, apply_recipe_requirements, RecipeRequirementConflict
 from smart_grocery.catalog.reviewed_ui import NAMES
 
 
-def render_product_requirements(balances, key):
+def render_product_requirements(balances, key, source_fields=None):
+    source_fields = source_fields or {}
     ids = set()
     for item in balances:
         if item.missing_quantity <= 0:
@@ -29,17 +33,27 @@ def render_product_requirements(balances, key):
     with st.expander('Требования к товарам'):
         if 'tomato' in affected:
             choices = {'Уточнять разновидность': 'ask', 'Любые свежие': 'any', 'Обычные помидоры': 'regular', 'Только черри': 'cherry'}
-            value = st.selectbox('Помидоры', list(choices), key=f'{key}_tomato_kind')
+            locked = source_fields.get('tomato', {}).get('tomato_variety')
+            value = st.selectbox('Помидоры', list(choices), index=list(choices.values()).index(locked or 'ask'), disabled=locked is not None, key=f'{key}_tomato_kind')
             result['tomato'] = ProductRequirements(tomato_variety=choices[value])
         if 'rice' in affected:
             choices = {'Любой вид': 'any', 'Уточнять вид': 'ask', 'Белый': 'white', 'Бурый': 'brown', 'Черный': 'black'}
-            value = st.selectbox('Вид риса', list(choices), key=f'{key}_rice_kind')
+            locked = source_fields.get('rice', {}).get('rice_variety')
+            value = st.selectbox('Вид риса', list(choices), index=list(choices.values()).index(locked or 'any'), disabled=locked is not None, key=f'{key}_rice_kind')
             result['rice'] = ProductRequirements(rice_variety=choices[value])
         if 'milk' in affected:
             choices = {'Любая обработка': 'any', 'Уточнять обработку': 'ask', 'Пастеризованное': 'pasteurized', 'Ультрапастеризованное': 'uht'}
-            value = st.selectbox('Молоко', list(choices), key=f'{key}_milk_processing')
+            fields = source_fields.get('milk', {})
+            locked = fields.get('milk_processing')
+            value = st.selectbox('Молоко', list(choices), index=list(choices.values()).index(locked or 'any'), disabled=locked is not None, key=f'{key}_milk_processing')
             fat = None
-            if st.checkbox('Задать жирность молока', key=f'{key}_milk_fat_enabled'):
+            fixed_fat = fields.get('milk_fat_percent')
+            if fields.get('milk_fat_class') == 'nonfat':
+                st.caption('По рецепту: обезжиренное молоко')
+            elif fixed_fat is not None:
+                fat = fixed_fat
+                st.caption(f'По рецепту: жирность молока {fixed_fat}%')
+            elif st.checkbox('Задать жирность молока', key=f'{key}_milk_fat_enabled'):
                 fat = Decimal(str(st.number_input('Жирность, %', min_value=0.0, max_value=100.0, value=3.2, step=0.1, key=f'{key}_milk_fat')))
             result['milk'] = ProductRequirements(milk_processing=choices[value], milk_fat_percent=fat)
         if 'chicken_breast' in affected:
@@ -49,13 +63,37 @@ def render_product_requirements(balances, key):
     return result
 
 
-def render_purchase_preview(balances, *, allergies=(), currency='RUB', key='purchase', recipe_id=None, measurements=(), use_references=False, inventory_source="unknown", snapshot_factory=None, quote_context="default", source_choices=(), retail_units=None, reference_overrides=()):
+def render_purchase_preview(balances, *, allergies=(), currency='RUB', key='purchase', recipe_id=None, measurements=(), use_references=False, inventory_source="unknown", snapshot_factory=None, quote_context="default", source_choices=(), retail_units=None, reference_overrides=(), recipe_ids=()):
     balances = list(balances)
     st.markdown('#### Предложения для недостающих продуктов')
-    requirements = render_product_requirements(balances, f'{key}_{recipe_id or "menu"}') if snapshot_factory is None else {}
+    source_fields, evidence = {}, []
+    if snapshot_factory is None:
+        deficit_ids = set()
+        for item in balances:
+            if item.missing_quantity > 0:
+                try:
+                    deficit_ids.add(resolve_ingredient(item.ingredient_id))
+                except ValueError:
+                    pass
+        try:
+            source_fields, evidence = recipe_requirements(tuple(recipe_ids) + ((recipe_id,) if recipe_id else ()), ingredient_ids=deficit_ids)
+        except RecipeRequirementConflict as error:
+            st.session_state.pop(f'{key}_cache', None)
+            st.warning(str(error))
+            return
+        context = hashlib.sha256(json.dumps(evidence, ensure_ascii=False, sort_keys=True).encode()).hexdigest()[:12] if evidence else ''
+        if evidence:
+            with st.expander('Требования из рецептов'):
+                for item in evidence:
+                    st.write(item['selected_text'])
+                    st.link_button('Источник рецепта', item['source'])
+        requirements = apply_recipe_requirements(render_product_requirements(balances, f'{key}_{recipe_id or "menu"}' + (f'_{context}' if context else ''), source_fields), source_fields)
+    else:
+        # Fixed control variants have their own reviewed, explicit source choices.
+        requirements = {}
     live = st.button('Обновить предложения', key=f'{key}_refresh', disabled=snapshot_factory is not None)
     signature = (tuple((x.ingredient_id, str(x.required_quantity), str(x.inventory_quantity), x.unit, x.unit_compatible)
-                       for x in balances), tuple(allergies), currency, recipe_id, tuple(m.model_dump_json() for m in measurements), use_references, inventory_source, quote_context, tuple(source_choices), tuple(sorted((retail_units or {}).items())), tuple(r.model_dump_json() for r in reference_overrides), tuple((k, v.model_dump_json()) for k, v in sorted(requirements.items())))
+                       for x in balances), tuple(allergies), currency, recipe_id, tuple(m.model_dump_json() for m in measurements), use_references, inventory_source, quote_context, tuple(source_choices), tuple(sorted((retail_units or {}).items())), tuple(r.model_dump_json() for r in reference_overrides), tuple((k, v.model_dump_json()) for k, v in sorted(requirements.items())), json.dumps(evidence, sort_keys=True))
     cache = st.session_state.get(f'{key}_cache')
     if live or cache is None or cache['signature'] != signature:
         provider = snapshot_factory() if snapshot_factory is not None else expanded_snapshot_provider()
@@ -67,7 +105,7 @@ def render_purchase_preview(balances, *, allergies=(), currency='RUB', key='purc
             mode = 'mixed'
         try:
             with st.spinner('Получаем предложения…'):
-                preview = build_purchase_preview(balances, provider, allergies=allergies, currency=currency, mode=mode, recipe_id=recipe_id, measurements=measurements, use_references=use_references, inventory_source=inventory_source, calculation_context=quote_context, source_choices=source_choices, retail_units=retail_units, reference_overrides=reference_overrides, requirements=requirements)
+                preview = build_purchase_preview(balances, provider, allergies=allergies, currency=currency, mode=mode, recipe_id=recipe_id, measurements=measurements, use_references=use_references, inventory_source=inventory_source, calculation_context=quote_context, source_choices=source_choices, retail_units=retail_units, reference_overrides=reference_overrides, requirements=requirements, recipe_requirement_evidence=evidence)
             st.session_state[f'{key}_cache'] = {'signature': signature, 'preview': preview}
         except UnaggregatedNeeds:
             st.session_state.pop(f'{key}_cache', None)

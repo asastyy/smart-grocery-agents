@@ -91,7 +91,10 @@ def test_control_ui_ignores_saved_stock_and_keeps_normal_mode_separate(monkeypat
     app.radio(key='section').set_value('Товары магазинов').run()
     app.selectbox(key='retail_recipe').set_value('ml_skillet_mac_and_cheese').run()
     app.button(key='retail_load_example').click().run()
-    assert app.session_state['recipe_purchase_cache']['preview'].catalogue_total==572
+    preview = app.session_state['recipe_purchase_cache']['preview']
+    assert preview.catalogue_total is None  # Source choice is nonfat, not the snapshot's 1% milk.
+    assert preview.product_requirements['milk'].milk_fat_class == 'nonfat'
+    assert any(x.ingredient_id == 'milk' and 'no_matching_offer' in x.issues for x in preview.lines)
     app.checkbox(key='full_case_ml_skillet_mac_and_cheese').check().run()
     assert not app.exception
     result=app.session_state['recipe_purchase_cache']['preview']
@@ -100,7 +103,10 @@ def test_control_ui_ignores_saved_stock_and_keeps_normal_mode_separate(monkeypat
     assert any('1%' in item.value for item in app.caption)
     app.checkbox(key='full_case_ml_skillet_mac_and_cheese').uncheck().run()
     assert not app.exception
-    assert app.session_state['recipe_purchase_cache']['preview'].catalogue_total==572
+    preview = app.session_state['recipe_purchase_cache']['preview']
+    assert preview.catalogue_total is None  # Source choice is nonfat, not the snapshot's 1% milk.
+    assert preview.product_requirements['milk'].milk_fat_class == 'nonfat'
+    assert any(x.ingredient_id == 'milk' and 'no_matching_offer' in x.issues for x in preview.lines)
 
 
 @pytest.mark.parametrize('title,quoted', [('Соль пищевая каменная, 1 кг',False),('Соль поваренная Экстра, 1 кг',True)])
