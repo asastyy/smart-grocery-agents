@@ -23,6 +23,16 @@ ISSUES = {
     "currency_mismatch": "Другая валюта",
     "unit_mismatch": "Несовместимые единицы",
 }
+REVIEW_MESSAGES = {
+    "Text similarity requires human confirmation": "Сходство названий требует проверки продукта",
+    "Tofu firmness is not stated": "Нужно уточнить плотность тофу",
+}
+
+
+def review_message(value):
+    return REVIEW_MESSAGES.get(value, value)
+
+
 UNITS = {"g": "г", "ml": "мл", "pcs": "шт."}
 MODES = {"snapshot": "Снимок", "live": "Свежий запрос", "mixed": "Свежие данные и снимки"}
 
@@ -66,6 +76,8 @@ def preview_rows(preview):
             "Дата измерения UTC": line.measurement.measured_at.isoformat() if line.measurement else None,
             "Источник": MODES.get(line.mode, line.mode),
             "Товар": offer.title if offer else None,
+            "Нужно уточнить": "; ".join(dict.fromkeys(review_message(x.message) for x in preview.match_reviews if x.ingredient_id == line.retail_ingredient_id)) or None,
+            "Требования к товару": preview.product_requirements[line.retail_ingredient_id].model_dump_json() if line.retail_ingredient_id in preview.product_requirements else None,
             "Состав из карточки": offer.ingredients if offer else None,
             "Аллергены: текст карточки": getattr(offer, "allergen_declaration", None),
             "product_id": offer.product_id if offer else None,

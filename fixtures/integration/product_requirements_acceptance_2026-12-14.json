@@ -1,0 +1,48 @@
+{
+  "date": "2026-12-14",
+  "baseline_commit": "764e40a",
+  "independent_before_changes": {
+    "pairs": 21,
+    "accepted_by_human": 9,
+    "review_by_human": 5,
+    "rejected_by_human": 7,
+    "three_class_correct": 14,
+    "automatic_accepts": 10,
+    "human_confirmed_accepts": 6,
+    "false_accepts": 4,
+    "all_seven_explicit_rejections_blocked": true
+  },
+  "development_after_changes": {
+    "pairs": 21,
+    "three_class_correct": 15,
+    "automatic_accepts": 8,
+    "human_confirmed_accepts": 6,
+    "false_accepts": 2,
+    "independent": false
+  },
+  "checks": {
+    "local_tests_passed": 603,
+    "docker_tests_passed": 603,
+    "retail_checks_passed": 77,
+    "network_calls_for_matching": 0,
+    "llm_calls": 0,
+    "human_labels_rewritten_after_predictions": false
+  },
+  "default_normalized_offers": 76,
+  "default_priced_ingredients": 25,
+  "docker_image": "smart-grocery:requirements-dec14",
+  "docker_image_id": "sha256:be8995aff775b84fb0e95a33ae5c3eec48853a9f2680bf12aaaf7113ae2cc750",
+  "limitations": [
+    "Small nonrepresentative batch",
+    "Some human accepted labels are conditional on recipe requirements",
+    "Changed rules require a new independent batch for a new unbiased estimate",
+    "Product requirements persist in current browser calculation and exports, not in stored user profile"
+  ],
+  "source_hashes": {
+    "src/smart_grocery/retail/matching.py": "257ae75a726e18a7e09d12d87598280e33b4cf528b027ec057a022c9619b54f2",
+    "src/smart_grocery/retail/requirements.py": "9304891d13947b0a7177660b7c578d676a6be3a091d35fb8e56c795578105ba1",
+    "data/evaluation/blind_21_2026-12-12/review_completed.csv": "e84f3577a84e8cb664b7a7b43da3c7c3e60e1e5eb4a385d795985688a64b6abe",
+    "fixtures/evaluation/matching_blind_21_before_changes_2026-12-14.json": "a66e6d517e994b2174cf0c9a3c844638f0229af39a79c71c55d108997b4bfa97"
+  },
+  "browser_requirements_and_questions_observed": true
+}

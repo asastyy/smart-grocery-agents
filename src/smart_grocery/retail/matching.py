@@ -8,6 +8,7 @@ from html import unescape
 import re
 
 from smart_grocery.retail.models import MatchDecision
+from smart_grocery.retail.requirements import ProductRequirements, check_requirements, breast_from_composition
 
 
 def clean_text(value: str) -> str:
@@ -109,7 +110,7 @@ _PLAIN_RICE_BLEND = re.compile(
 )
 
 
-def _variant_decision(ingredient_id: str, name: str) -> MatchDecision | None:
+def _variant_decision(ingredient_id: str, name: str, requirements: ProductRequirements) -> MatchDecision | None:
     """Run after incompatible/processed forms are rejected; never promote fuzzy hits."""
     if ingredient_id == "rice" and name.startswith("смесь риса "):
         if _PLAIN_RICE_BLEND.fullmatch(name):
@@ -117,20 +118,28 @@ def _variant_decision(ingredient_id: str, name: str) -> MatchDecision | None:
         return MatchDecision(status="review", method="rule", reason="Нужно уточнить состав смеси риса и требования рецепта")
     if ingredient_id == "rice" and re.match(r"рис\b", name) and re.search(r"\b(?:с|со)\s", name):
         return MatchDecision(status="review", method="rule", reason="Рис с добавками требует проверки состава и рецепта")
-    if ingredient_id == "tomato" and re.match(r"(?:томаты|помидоры|tomatoes|tomato|cherry tomatoes)\b", name) and re.search(r"\b(?:черри|cherry|мини)\b", name):
+    if ingredient_id == "tomato" and requirements.tomato_variety == "ask" and re.match(r"(?:томаты|помидоры|tomatoes|tomato|cherry tomatoes)\b", name) and re.search(r"\b(?:черри|cherry|мини)\b", name):
         return MatchDecision(status="review", method="rule", reason="Размер и разновидность томатов нужно согласовать с рецептом")
     return None
 
 
-def match_product(ingredient_id: str, title: str) -> MatchDecision:
+def match_product(ingredient_id: str, title: str, *, composition: str | None = None,
+                  requirements: ProductRequirements | None = None) -> MatchDecision:
     spec = SPECS[ingredient_id]
     name = clean_text(title)
     if any(word in name for word in (*[w for w in PROCESSED if w not in spec.allowed_processed], *spec.blocked)):
         return MatchDecision(status="rejected", method="rule", reason="Different ingredient or processed product")
-    variant = _variant_decision(ingredient_id, name)
+    requirements = requirements or ProductRequirements()
+    constrained = check_requirements(ingredient_id, title, composition=composition, requirements=requirements)
+    if constrained is not None:
+        return constrained
+    variant = _variant_decision(ingredient_id, name, requirements)
     if variant is not None:
         return variant
     if ingredient_id == "chicken_breast":
+        generic_fillet = breast_from_composition(title, composition)
+        if generic_fillet is not None:
+            return generic_fillet
         # Bone-in breast is not a boneless ingredient; do not infer edible yield.
         accepted = "филе" in name and "груд" in name and ("цып" in name or "кур" in name)
     else:
