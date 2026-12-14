@@ -322,7 +322,7 @@ def _show_plan(store: HouseholdStore, household: Household) -> None:
         ]
         render_purchase_preview(
             balances, allergies=saved.profile.allergies, currency=shopping.currency,
-            key="household_purchase",
+            key="household_purchase", recipe_ids=[meal.recipe_id for meal in saved.result.plan.meals],
         )
     elif shopping is not None:
         st.caption("По расчёту все продукты есть в запасах.")

@@ -2,6 +2,7 @@
 import csv
 from datetime import timezone
 import io
+import json
 
 from smart_grocery.catalog.reviewed_ui import NAMES
 
@@ -77,6 +78,7 @@ def preview_rows(preview):
             "Источник": MODES.get(line.mode, line.mode),
             "Товар": offer.title if offer else None,
             "Нужно уточнить": "; ".join(dict.fromkeys(review_message(x.message) for x in preview.match_reviews if x.ingredient_id == line.retail_ingredient_id)) or None,
+            "Основание требований рецепта": json.dumps([x for x in preview.recipe_requirement_evidence if x['ingredient_id'] == line.retail_ingredient_id], ensure_ascii=False) if any(x['ingredient_id'] == line.retail_ingredient_id for x in preview.recipe_requirement_evidence) else None,
             "Требования к товару": preview.product_requirements[line.retail_ingredient_id].model_dump_json() if line.retail_ingredient_id in preview.product_requirements else None,
             "Состав из карточки": offer.ingredients if offer else None,
             "Аллергены: текст карточки": getattr(offer, "allergen_declaration", None),

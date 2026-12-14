@@ -58,6 +58,7 @@ class PurchasePreview(Model):
     lines: list[PreviewLine]
     match_reviews: list[NormalizationIssue] = Field(default_factory=list)
     product_requirements: dict[str, ProductRequirements] = Field(default_factory=dict)
+    recipe_requirement_evidence: list[dict] = Field(default_factory=list)
     catalogue_subtotal: Decimal = Decimal(0)
     catalogue_total: Decimal | None = None
     confirmed_subtotal: Decimal = Decimal(0)
@@ -66,7 +67,7 @@ class PurchasePreview(Model):
     note: str = "Каталожная оценка не подтверждает наличие, аллергенный состав или возможность покупки."
 
 
-def build_purchase_preview(balances, provider, *, currency="RUB", allergies=(), mode="snapshot", now=None, recipe_id=None, measurements=(), use_references=False, inventory_source: InventorySource = "unknown", calculation_context="default", source_choices=(), retail_units=None, reference_overrides=(), requirements=None):
+def build_purchase_preview(balances, provider, *, currency="RUB", allergies=(), mode="snapshot", now=None, recipe_id=None, measurements=(), use_references=False, inventory_source: InventorySource = "unknown", calculation_context="default", source_choices=(), retail_units=None, reference_overrides=(), requirements=None, recipe_requirement_evidence=()):
     """Call once per supported identity; unknown units/food states never trigger search."""
     if requirements is not None:
         declared = {resolve_ingredient(k): ProductRequirements.model_validate(v) for k, v in requirements.items()}
@@ -74,6 +75,14 @@ def build_purchase_preview(balances, provider, *, currency="RUB", allergies=(), 
         if any(v != applied.get(k, ProductRequirements()) for k, v in declared.items()):
             raise ValueError('Purchase preview requirements must match the configured provider')
         requirements = declared
+    recipe_requirement_evidence = list(recipe_requirement_evidence)
+    applied = getattr(provider, 'requirements', {})
+    for evidence in recipe_requirement_evidence:
+        iid = resolve_ingredient(evidence['ingredient_id'])
+        expected = ProductRequirements.model_validate(evidence['requirements'])
+        actual = ProductRequirements.model_validate(applied.get(iid, {}))
+        if any(getattr(expected, field) != getattr(actual, field) for field in evidence['requirements']):
+            raise ValueError('Recipe requirement evidence must match the configured provider')
     retail_units = dict(retail_units or {})
     if any(key not in SPECS or unit not in ("g", "ml", "pcs") for key, unit in retail_units.items()):
         raise ValueError("Unknown retail identity or package dimension")
@@ -190,6 +199,7 @@ def build_purchase_preview(balances, provider, *, currency="RUB", allergies=(), 
         calculation_context=calculation_context, source_choices=list(source_choices),
         currency=currency, mode=mode, lines=lines,
         product_requirements=requirements or getattr(provider, "requirements", {}),
+        recipe_requirement_evidence=list(recipe_requirement_evidence),
         match_reviews=[issue for canonical in cache for issue in getattr(provider, "get_match_reviews", lambda _: [])(canonical)],
         uses_reference_equivalents=any(l.reference_equivalent is not None for l in lines),
         catalogue_subtotal=catalog_sum,
