@@ -1,0 +1,34 @@
+{
+  "checked_date_local": "2026-12-15",
+  "scope": "empty isolated configuration, no login",
+  "package": "yandex-lavka-mcp",
+  "version": "0.1.6",
+  "wheel_sha256": "ce0457725472cdcac405eb8fbe8194f96c36dda76e3f491541f20e1cc20c4dd2",
+  "mcp_sdk": "1.30.0",
+  "transport": "stdio",
+  "initialize": true,
+  "session_configured": false,
+  "location_set": false,
+  "authentication_verified": false,
+  "live_products_verified": false,
+  "cart_or_order_calls": false,
+  "browser_storage_read": false,
+  "results": {
+    "lavka_status": {
+      "isError": false,
+      "authenticated": false,
+      "location_set": false
+    },
+    "search_products": {
+      "isError": false,
+      "ok": false,
+      "reason": "session_required_before_product_api"
+    },
+    "get_product": {
+      "isError": false,
+      "ok": false,
+      "reason": "session_required_before_product_api"
+    }
+  },
+  "synthetic_tests_are_not_live_evidence": true
+}
