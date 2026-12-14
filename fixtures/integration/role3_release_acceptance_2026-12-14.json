@@ -1,0 +1,75 @@
+{
+  "date": "2026-12-14",
+  "code_base": "0b9443f",
+  "components": [
+    "main 8fe16d7",
+    "matching improvements and blind-batch tools 45a0ba9",
+    "planner evidence/context be49536"
+  ],
+  "pr16_included": false,
+  "tests": {
+    "local_python312_passed": 550,
+    "fresh_docker_python311_passed": 550,
+    "retail_checks_passed": 77,
+    "algorithm_scenarios": 13,
+    "live_llm_requests_in_acceptance": 0
+  },
+  "docker": {
+    "image": "smart-grocery:role3-dec14",
+    "image_id": "sha256:6133d2390d0519a1e9799abaeb154ccbb9098eda2ecf2ce885001500dfd27935",
+    "health_status": "healthy",
+    "health_endpoint": "ok",
+    "bind": "127.0.0.1:8515",
+    "public_deployment": false,
+    "persistent_volume_recreation": {
+      "two_separate_containers": true,
+      "restored_profile_inventory_plan_cooking": true,
+      "retry_idempotent": true,
+      "two_profiles_isolated": true,
+      "sqlite_backup_restored": true,
+      "raw_profile_key_in_database": false,
+      "synthetic_data_only": true,
+      "temporary_volume_removed": true
+    }
+  },
+  "planner_evidence": {
+    "files": 5,
+    "integrity_verification_passed": true,
+    "reported_calls_per_archive": [
+      26,
+      5,
+      17,
+      7,
+      7
+    ],
+    "new_live_rerun": false,
+    "all_raw_http_payloads_retained": false
+  },
+  "blind_batch": {
+    "pairs": 21,
+    "labels_received": 0,
+    "status": "awaiting_human_answers",
+    "predictions_computed": false,
+    "matcher_sha256": "657190f131d70c4d84c494fb9907f695cf10bc077bad94a08f6b95108f0cf14e"
+  },
+  "physical_cooking": false,
+  "external_check_planned": "2026-12-16",
+  "defense": "2026-12-18",
+  "retail_acceptance_sha256": "cdcda4344827a2780bb111cb3b50a7c43a55f4a298f7c78eb78ec9223f466b2e",
+  "browser_demo": {
+    "application": "fresh Docker container",
+    "network": "browser external requests blocked",
+    "recipe_id": "ml_one_pan_spaghetti",
+    "servings": 2,
+    "catalogue_total_rub": "854.00",
+    "without_references_known_subtotal_rub": "709.00",
+    "without_references_full_total": null,
+    "csv_quoted_rows": 4,
+    "csv_total_rub": "854.00",
+    "allergy_block_observed": true,
+    "video": "docs/assets/final-role3/role3-demo.webm",
+    "video_duration_seconds": 21,
+    "video_audio": false,
+    "video_sha256": "ec3769619bdbf40608f187c3989406f00971de33a77817f0a34c2e85270c6044"
+  }
+}
