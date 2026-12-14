@@ -10,6 +10,8 @@ from smart_grocery.retail.preview import ResilientProvider, UnaggregatedNeeds, b
 from smart_grocery.retail.snapshot import expanded_snapshot_provider
 from smart_grocery.retail.vkusvill import VkusVillProvider
 from smart_grocery.retail.mcp import MCPClient
+from smart_grocery.retail.lavka import LavkaProvider
+from smart_grocery.retail.lavka_mcp import LavkaMCPClient
 from smart_grocery.retail.matching import resolve_ingredient
 from smart_grocery.retail.requirements import ProductRequirements
 from smart_grocery.retail.recipe_requirements import recipe_requirements, apply_recipe_requirements, RecipeRequirementConflict
@@ -91,16 +93,33 @@ def render_purchase_preview(balances, *, allergies=(), currency='RUB', key='purc
     else:
         # Fixed control variants have their own reviewed, explicit source choices.
         requirements = {}
+    retailer = st.selectbox('Магазин для расчета', ['ВкусВилл', 'Яндекс Лавка'], key=f'{key}_store') if snapshot_factory is None else 'ВкусВилл'
+    lavka_client = LavkaMCPClient() if retailer == 'Яндекс Лавка' else None
+    if lavka_client is not None:
+        if lavka_client.configuration_status() != 'configured_not_verified':
+            st.session_state.pop(f'{key}_cache', None)
+            st.info('Лавка пока не настроена. Подключите сессию и адрес доставки или выберите ВкусВилл.')
+            st.link_button('Настройка Лавки', 'https://github.com/asastyy/smart-grocery-agents/blob/main/docs/LAVKA_INTEGRATION.md')
+            return
+        st.caption('Экспериментальная Лавка: поиск и карточки по настроенному адресу.')
     live = st.button('Обновить предложения', key=f'{key}_refresh', disabled=snapshot_factory is not None)
-    signature = (tuple((x.ingredient_id, str(x.required_quantity), str(x.inventory_quantity), x.unit, x.unit_compatible)
+    signature = (retailer, lavka_client.revision() if lavka_client else None, tuple((x.ingredient_id, str(x.required_quantity), str(x.inventory_quantity), x.unit, x.unit_compatible)
                        for x in balances), tuple(allergies), currency, recipe_id, tuple(m.model_dump_json() for m in measurements), use_references, inventory_source, quote_context, tuple(source_choices), tuple(sorted((retail_units or {}).items())), tuple(r.model_dump_json() for r in reference_overrides), tuple((k, v.model_dump_json()) for k, v in sorted(requirements.items())), json.dumps(evidence, sort_keys=True))
     cache = st.session_state.get(f'{key}_cache')
+    if lavka_client and not live and (cache is None or cache['signature'] != signature):
+        st.session_state.pop(f'{key}_cache', None)
+        st.info('Нажмите «Обновить предложения», чтобы проверить Лавку по настроенному адресу.')
+        return
     if live or cache is None or cache['signature'] != signature:
         provider = snapshot_factory() if snapshot_factory is not None else expanded_snapshot_provider()
         if isinstance(provider, VkusVillProvider):
             provider.requirements = requirements
         mode = 'snapshot'
-        if live:
+        if lavka_client is not None:
+            provider.close()
+            provider = LavkaProvider(lavka_client, requirements=requirements)
+            mode = 'live'
+        elif live:
             provider = ResilientProvider(VkusVillProvider(MCPClient(token=os.getenv('VKUSVILL_ACCESS_TOKEN')), enrich_details=True, search_limit=10, requirements=requirements), provider)
             mode = 'mixed'
         try:
@@ -121,7 +140,7 @@ def render_purchase_preview(balances, *, allergies=(), currency='RUB', key='purc
         st.caption(f'Даты цен источника: {min(dates):%d.%m.%Y %H:%M} — {max(dates):%d.%m.%Y %H:%M} UTC.')
     st.caption('Цены за целые упаковки. Снимки сохраняют исходную дату; наличие и состав требуют проверки.')
     if any('provider_unavailable' in line.issues for line in preview.lines):
-        st.info('Часть свежих данных недоступна. Для доступных позиций показаны сохраненные предложения с исходной датой.')
+        st.info('Лавка не подтвердила часть предложений. Неизвестные цены и наличие не заменяются данными ВкусВилла.' if lavka_client else 'Часть свежих данных недоступна. Для доступных позиций показаны сохраненные предложения с исходной датой.')
     if preview.match_reviews:
         with st.expander('Требуют уточнения'):
             review_rows = [{'Ингредиент': NAMES.get(x.ingredient_id, x.ingredient_id), 'Товар': x.title,
