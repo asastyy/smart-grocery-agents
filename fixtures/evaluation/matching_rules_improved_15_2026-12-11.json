@@ -1,0 +1,288 @@
+{
+  "status": "review_file_applied",
+  "scope": "Ingredient identity by title; packaging, units, stock and allergy safety are separate checks",
+  "holdout_status": "not_established; do not claim an unseen test set",
+  "human_authorship": "must be confirmed by the team; cannot be inferred from a CSV",
+  "provenance": {
+    "labels_sha256": "25dc48ea4ce8b913d42b29033020df13af6089d4d24eee61046a9475db8646e8",
+    "capture_sha256": "cae91da4a39a9467529d7a2b355ff2e0c49be4bed4ed9aabc03bb91c50bf4c64",
+    "review_sha256": "f328fcecd2eba284c2374b7fecff82e9c75232ed77483e250513a3575af7c815"
+  },
+  "metrics": {
+    "sample_size": 15,
+    "independent_review_applied": 15,
+    "expected_counts": {
+      "accepted": 7,
+      "review": 2,
+      "rejected": 6
+    },
+    "predicted_counts": {
+      "accepted": 7,
+      "review": 2,
+      "rejected": 6
+    },
+    "accuracy": 1.0,
+    "accepted_precision": 1.0,
+    "accepted_recall": 1.0,
+    "false_accepts": 0,
+    "manual_review_share": 0.1333,
+    "confusion_matrix": {
+      "accepted": {
+        "accepted": 7,
+        "review": 0,
+        "rejected": 0
+      },
+      "review": {
+        "accepted": 0,
+        "review": 2,
+        "rejected": 0
+      },
+      "rejected": {
+        "accepted": 0,
+        "review": 0,
+        "rejected": 6
+      }
+    },
+    "by_ingredient": {
+      "chicken_breast": {
+        "sample_size": 2,
+        "accuracy": 1.0,
+        "false_accepts": 0
+      },
+      "dry_spaghetti": {
+        "sample_size": 2,
+        "accuracy": 1.0,
+        "false_accepts": 0
+      },
+      "egg": {
+        "sample_size": 1,
+        "accuracy": 1.0,
+        "false_accepts": 0
+      },
+      "ground_beef": {
+        "sample_size": 2,
+        "accuracy": 1.0,
+        "false_accepts": 0
+      },
+      "milk": {
+        "sample_size": 2,
+        "accuracy": 1.0,
+        "false_accepts": 0
+      },
+      "olive_oil": {
+        "sample_size": 3,
+        "accuracy": 1.0,
+        "false_accepts": 0
+      },
+      "rice": {
+        "sample_size": 2,
+        "accuracy": 1.0,
+        "false_accepts": 0
+      },
+      "tomato": {
+        "sample_size": 1,
+        "accuracy": 1.0,
+        "false_accepts": 0
+      }
+    },
+    "errors": []
+  },
+  "rows": [
+    {
+      "ingredient_id": "rice",
+      "product_id": "29383",
+      "expected": "accepted",
+      "basis": "independent_review: По названию и составу товар соответствует указанному ингредиенту",
+      "source_expected": "review",
+      "source_basis": "mixed_rice",
+      "title": "Смесь риса бурого и дикого (пакетики)",
+      "predicted": "accepted",
+      "method": "alias",
+      "prediction_reason": "Смесь бурого и дикого риса без названных добавок",
+      "source_url": "https://vkusvill.ru/goods/smes-risa-burogo-i-dikogo-paketiki-29383/"
+    },
+    {
+      "ingredient_id": "rice",
+      "product_id": "37607",
+      "expected": "review",
+      "basis": "independent_review: Помимо риса в составе есть сушеные овощи и специи",
+      "source_expected": "rejected",
+      "source_basis": "prepared_biriani",
+      "title": "Рис Басмати с овощами \"Бириани\"",
+      "predicted": "review",
+      "method": "rule",
+      "prediction_reason": "Рис с добавками требует проверки состава и рецепта",
+      "source_url": "https://vkusvill.ru/goods/ris-basmati-s-ovoshchami-biriani-37607/"
+    },
+    {
+      "ingredient_id": "egg",
+      "product_id": "15544",
+      "expected": "accepted",
+      "basis": "independent_review: По названию и составу товар соответствует указанному ингредиенту",
+      "source_expected": "accepted",
+      "source_basis": "chicken_egg",
+      "title": "Яйцо куриное С1",
+      "predicted": "accepted",
+      "method": "alias",
+      "prediction_reason": "Reviewed ingredient name",
+      "source_url": "https://vkusvill.ru/goods/yaytso-kurinoe-s1-15544/"
+    },
+    {
+      "ingredient_id": "chicken_breast",
+      "product_id": "93666",
+      "expected": "rejected",
+      "basis": "independent_review: Нужна грудка без кости, а товар на кости",
+      "source_expected": "accepted",
+      "source_basis": "skinless_breast",
+      "title": "Грудка цыплят-бройлеров без кожи",
+      "predicted": "rejected",
+      "method": "rule",
+      "prediction_reason": "No reviewed name match",
+      "source_url": "https://vkusvill.ru/goods/grudka-tsyplyat-broylerov-bez-kozhi-93666/"
+    },
+    {
+      "ingredient_id": "chicken_breast",
+      "product_id": "23995",
+      "expected": "accepted",
+      "basis": "independent_review: Товар подходит как филе грудки; итоговая метка подтверждена пользователем после уточнения",
+      "source_expected": "review",
+      "source_basis": "steak_form",
+      "title": "Стейк из филе грудки цыпленка-бройлера",
+      "predicted": "accepted",
+      "method": "alias",
+      "prediction_reason": "Boneless breast fillet name",
+      "source_url": "https://vkusvill.ru/goods/steyk-iz-file-grudki-tsyplenka-broylera-23995/"
+    },
+    {
+      "ingredient_id": "milk",
+      "product_id": "72194",
+      "expected": "accepted",
+      "basis": "independent_review: По названию и составу товар соответствует указанному ингредиенту",
+      "source_expected": "review",
+      "source_basis": "mass_not_volume",
+      "title": "Молоко 3,2% в бутылке, 1400 г",
+      "predicted": "accepted",
+      "method": "alias",
+      "prediction_reason": "Reviewed ingredient name",
+      "source_url": "https://vkusvill.ru/goods/moloko-3-72194/"
+    },
+    {
+      "ingredient_id": "milk",
+      "product_id": "288",
+      "expected": "rejected",
+      "basis": "independent_review: Козье молоко вместо требуемого коровьего",
+      "source_expected": "rejected",
+      "source_basis": "goat_milk",
+      "title": "Молоко козье 2,8-4%",
+      "predicted": "rejected",
+      "method": "rule",
+      "prediction_reason": "Different ingredient or processed product",
+      "source_url": "https://vkusvill.ru/goods/moloko-koze-2-288/"
+    },
+    {
+      "ingredient_id": "tomato",
+      "product_id": "82910",
+      "expected": "review",
+      "basis": "independent_review: Нужно уточнить соответствие помидоров черри требованиям конкретного рецепта",
+      "source_expected": "accepted",
+      "source_basis": "fresh_tomato",
+      "title": "Томаты черри \"Карамелька\", 250&nbsp;г",
+      "predicted": "review",
+      "method": "rule",
+      "prediction_reason": "Размер и разновидность томатов нужно согласовать с рецептом",
+      "source_url": "https://vkusvill.ru/goods/tomaty-cherri-karamelka-82910/"
+    },
+    {
+      "ingredient_id": "olive_oil",
+      "product_id": "123689",
+      "expected": "accepted",
+      "basis": "independent_review: По названию и составу товар соответствует указанному ингредиенту",
+      "source_expected": "review",
+      "source_basis": "pomace_form",
+      "title": "Масло оливковое Pomace для жарки",
+      "predicted": "accepted",
+      "method": "alias",
+      "prediction_reason": "Reviewed ingredient name",
+      "source_url": "https://vkusvill.ru/goods/maslo-olivkovoe-pomace-dlya-zharki-123689/"
+    },
+    {
+      "ingredient_id": "olive_oil",
+      "product_id": "57424",
+      "expected": "accepted",
+      "basis": "independent_review: По названию и составу товар соответствует указанному ингредиенту",
+      "source_expected": "rejected",
+      "source_basis": "spray_form",
+      "title": "Масло оливковое Extra Virgin нераф., спрей",
+      "predicted": "accepted",
+      "method": "alias",
+      "prediction_reason": "Reviewed ingredient name",
+      "source_url": "https://vkusvill.ru/goods/maslo-olivkovoe-extra-virgin-neraf-57424/"
+    },
+    {
+      "ingredient_id": "olive_oil",
+      "product_id": "29326",
+      "expected": "rejected",
+      "basis": "independent_review: Рыба в масле вместо самостоятельного ингредиента оливковое масло",
+      "source_expected": "rejected",
+      "source_basis": "fish_in_oil",
+      "title": "Дорадо в оливковом масле с пряностями зам.",
+      "predicted": "rejected",
+      "method": "rule",
+      "prediction_reason": "No reviewed name match",
+      "source_url": "https://vkusvill.ru/goods/dorado-v-olivkovom-masle-s-pryanostyami-zam-29326/"
+    },
+    {
+      "ingredient_id": "ground_beef",
+      "product_id": "62809",
+      "expected": "accepted",
+      "basis": "independent_review: По названию и составу товар соответствует указанному ингредиенту",
+      "source_expected": "accepted",
+      "source_basis": "beef_mince",
+      "title": "Фарш из говядины \"по стандарту ВкусВилл\", 360&nbsp;г",
+      "predicted": "accepted",
+      "method": "alias",
+      "prediction_reason": "Reviewed ingredient name",
+      "source_url": "https://vkusvill.ru/goods/farsh-iz-govyadiny-po-standartu-vkusvill-62809/"
+    },
+    {
+      "ingredient_id": "ground_beef",
+      "product_id": "62804",
+      "expected": "rejected",
+      "basis": "independent_review: Фарш из телятины вместо требуемого говяжьего фарша",
+      "source_expected": "review",
+      "source_basis": "veal_mince",
+      "title": "Фарш из телятины, 360&nbsp;г",
+      "predicted": "rejected",
+      "method": "rule",
+      "prediction_reason": "Different ingredient or processed product",
+      "source_url": "https://vkusvill.ru/goods/farsh-iz-telyatiny-62804/"
+    },
+    {
+      "ingredient_id": "dry_spaghetti",
+      "product_id": "101572",
+      "expected": "rejected",
+      "basis": "independent_review: Требуются сухие пшеничные спагетти",
+      "source_expected": "review",
+      "source_basis": "fresh_tagliolini",
+      "title": "Паста свежая \"Тальолини\" с добавлением яйца",
+      "predicted": "rejected",
+      "method": "rule",
+      "prediction_reason": "No reviewed name match",
+      "source_url": "https://vkusvill.ru/goods/pasta-svezhaya-talolini-s-dobavleniem-yaytsa-101572/"
+    },
+    {
+      "ingredient_id": "dry_spaghetti",
+      "product_id": "38638",
+      "expected": "rejected",
+      "basis": "independent_review: Спагетти из чечевицы вместо пшеничных",
+      "source_expected": "rejected",
+      "source_basis": "lentil_pasta",
+      "title": "Макаронные изделия из красной чечевицы без глютена: спагетти",
+      "predicted": "rejected",
+      "method": "rule",
+      "prediction_reason": "Different ingredient or processed product",
+      "source_url": "https://vkusvill.ru/goods/makaronnye-izdeliya-iz-krasnoy-chechevitsy-bez-glyutena-spagetti-38638/"
+    }
+  ],
+  "evaluation_use": "development_regression_after_rule_changes; not an unseen holdout"
+}

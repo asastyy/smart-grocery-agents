@@ -2,7 +2,7 @@
 from decimal import Decimal
 from typing import Literal
 
-from pydantic import Field
+from pydantic import Field, HttpUrl
 
 from smart_grocery.schemas.foodcom import Model
 from smart_grocery.schemas.integration import ProductOffer
@@ -26,6 +26,9 @@ class NormalizationIssue(Model):
     product_id: str
     code: str
     message: str
+    ingredient_id: str | None = None
+    title: str | None = None
+    url: HttpUrl | None = None
 
 
 class PackageQuote(Model):

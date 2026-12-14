@@ -3,28 +3,71 @@ import os
 from decimal import Decimal
 import streamlit as st
 
-from smart_grocery.retail.export import preview_csv, preview_rows
+from smart_grocery.retail.export import preview_csv, preview_rows, review_message
 from smart_grocery.retail.preview import ResilientProvider, UnaggregatedNeeds, build_purchase_preview
 from smart_grocery.retail.snapshot import expanded_snapshot_provider
 from smart_grocery.retail.vkusvill import VkusVillProvider
 from smart_grocery.retail.mcp import MCPClient
+from smart_grocery.retail.matching import resolve_ingredient
+from smart_grocery.retail.requirements import ProductRequirements
+from smart_grocery.catalog.reviewed_ui import NAMES
+
+
+def render_product_requirements(balances, key):
+    ids = set()
+    for item in balances:
+        if item.missing_quantity <= 0:
+            continue
+        try:
+            ids.add(resolve_ingredient(item.ingredient_id))
+        except ValueError:
+            pass
+    affected = ids & {'tomato', 'rice', 'milk', 'chicken_breast'}
+    result = {}
+    if not affected:
+        return result
+    with st.expander('Требования к товарам'):
+        if 'tomato' in affected:
+            choices = {'Уточнять разновидность': 'ask', 'Любые свежие': 'any', 'Обычные помидоры': 'regular', 'Только черри': 'cherry'}
+            value = st.selectbox('Помидоры', list(choices), key=f'{key}_tomato_kind')
+            result['tomato'] = ProductRequirements(tomato_variety=choices[value])
+        if 'rice' in affected:
+            choices = {'Любой вид': 'any', 'Уточнять вид': 'ask', 'Белый': 'white', 'Бурый': 'brown', 'Черный': 'black'}
+            value = st.selectbox('Вид риса', list(choices), key=f'{key}_rice_kind')
+            result['rice'] = ProductRequirements(rice_variety=choices[value])
+        if 'milk' in affected:
+            choices = {'Любая обработка': 'any', 'Уточнять обработку': 'ask', 'Пастеризованное': 'pasteurized', 'Ультрапастеризованное': 'uht'}
+            value = st.selectbox('Молоко', list(choices), key=f'{key}_milk_processing')
+            fat = None
+            if st.checkbox('Задать жирность молока', key=f'{key}_milk_fat_enabled'):
+                fat = Decimal(str(st.number_input('Жирность, %', min_value=0.0, max_value=100.0, value=3.2, step=0.1, key=f'{key}_milk_fat')))
+            result['milk'] = ProductRequirements(milk_processing=choices[value], milk_fat_percent=fat)
+        if 'chicken_breast' in affected:
+            choices = {'Уточнять специи': 'ask', 'Без специй': 'plain', 'Специи допускаются': 'allowed'}
+            value = st.selectbox('Куриная грудка', list(choices), key=f'{key}_seasoning')
+            result['chicken_breast'] = ProductRequirements(seasoning=choices[value])
+    return result
 
 
 def render_purchase_preview(balances, *, allergies=(), currency='RUB', key='purchase', recipe_id=None, measurements=(), use_references=False, inventory_source="unknown", snapshot_factory=None, quote_context="default", source_choices=(), retail_units=None, reference_overrides=()):
+    balances = list(balances)
     st.markdown('#### Предложения для недостающих продуктов')
+    requirements = render_product_requirements(balances, f'{key}_{recipe_id or "menu"}') if snapshot_factory is None else {}
     live = st.button('Обновить предложения', key=f'{key}_refresh', disabled=snapshot_factory is not None)
     signature = (tuple((x.ingredient_id, str(x.required_quantity), str(x.inventory_quantity), x.unit, x.unit_compatible)
-                       for x in balances), tuple(allergies), currency, recipe_id, tuple(m.model_dump_json() for m in measurements), use_references, inventory_source, quote_context, tuple(source_choices), tuple(sorted((retail_units or {}).items())), tuple(r.model_dump_json() for r in reference_overrides))
+                       for x in balances), tuple(allergies), currency, recipe_id, tuple(m.model_dump_json() for m in measurements), use_references, inventory_source, quote_context, tuple(source_choices), tuple(sorted((retail_units or {}).items())), tuple(r.model_dump_json() for r in reference_overrides), tuple((k, v.model_dump_json()) for k, v in sorted(requirements.items())))
     cache = st.session_state.get(f'{key}_cache')
     if live or cache is None or cache['signature'] != signature:
         provider = snapshot_factory() if snapshot_factory is not None else expanded_snapshot_provider()
+        if isinstance(provider, VkusVillProvider):
+            provider.requirements = requirements
         mode = 'snapshot'
         if live:
-            provider = ResilientProvider(VkusVillProvider(MCPClient(token=os.getenv('VKUSVILL_ACCESS_TOKEN')), enrich_details=True, search_limit=10), provider)
+            provider = ResilientProvider(VkusVillProvider(MCPClient(token=os.getenv('VKUSVILL_ACCESS_TOKEN')), enrich_details=True, search_limit=10, requirements=requirements), provider)
             mode = 'mixed'
         try:
             with st.spinner('Получаем предложения…'):
-                preview = build_purchase_preview(balances, provider, allergies=allergies, currency=currency, mode=mode, recipe_id=recipe_id, measurements=measurements, use_references=use_references, inventory_source=inventory_source, calculation_context=quote_context, source_choices=source_choices, retail_units=retail_units, reference_overrides=reference_overrides)
+                preview = build_purchase_preview(balances, provider, allergies=allergies, currency=currency, mode=mode, recipe_id=recipe_id, measurements=measurements, use_references=use_references, inventory_source=inventory_source, calculation_context=quote_context, source_choices=source_choices, retail_units=retail_units, reference_overrides=reference_overrides, requirements=requirements)
             st.session_state[f'{key}_cache'] = {'signature': signature, 'preview': preview}
         except UnaggregatedNeeds:
             st.session_state.pop(f'{key}_cache', None)
@@ -41,6 +84,13 @@ def render_purchase_preview(balances, *, allergies=(), currency='RUB', key='purc
     st.caption('Цены за целые упаковки. Снимки сохраняют исходную дату; наличие и состав требуют проверки.')
     if any('provider_unavailable' in line.issues for line in preview.lines):
         st.info('Часть свежих данных недоступна. Для доступных позиций показаны сохраненные предложения с исходной датой.')
+    if preview.match_reviews:
+        with st.expander('Требуют уточнения'):
+            review_rows = [{'Ингредиент': NAMES.get(x.ingredient_id, x.ingredient_id), 'Товар': x.title,
+                            'Что уточнить': review_message(x.message), 'Ссылка': str(x.url) if x.url else ''}
+                           for x in preview.match_reviews]
+            st.dataframe(review_rows, hide_index=True, column_config={'Ссылка': st.column_config.LinkColumn('Ссылка', display_text='Открыть', width='small'),
+                                                                          'Что уточнить': st.column_config.TextColumn('Что уточнить', width='large')})
     rows = preview_rows(preview)
     columns = ['Ингредиент', 'Способ расчета массы', 'Докупить', 'Единица', 'Товар', 'Упаковок', 'Каталожная оценка', 'Проверка']
     display_rows = [{key: row[key] for key in columns} for row in rows]
