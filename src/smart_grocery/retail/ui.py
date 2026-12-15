@@ -66,7 +66,7 @@ def render_retail_demo():
                      "Купить": f"{quote.purchased_quantity.normalize():f} {UNITS[unit]}" if quote else None,
                      "Остаток": f"{quote.surplus_quantity.normalize():f} {UNITS[unit]}" if quote else None,
                      "Оценка, ₽": float(quote.total) if quote else None,
-                     "Проверка": "Требует проверки" if blockers else "Подтверждено",
+                     "Проверка": "; ".join(REASONS.get(reason, reason) for reason in blockers) or "Условия проверены",
                      "Карточка": str(offer.url) if offer.url else None})
         export.append({"offer": offer.model_dump(mode="json"), "quote": quote.model_dump(mode="json") if quote else None,
                        "selection_blockers": blockers})

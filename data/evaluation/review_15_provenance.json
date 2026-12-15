@@ -1,0 +1,92 @@
+{
+  "status": "all_15_human_labels_confirmed",
+  "reviewer": "Анастасия Сергеева",
+  "reviewed_on": "2026-12-10",
+  "human_labels": 15,
+  "changed_labels": 10,
+  "changes": [
+    {
+      "ingredient_id": "rice",
+      "product_id": "29383",
+      "before": "review",
+      "after": "accepted"
+    },
+    {
+      "ingredient_id": "rice",
+      "product_id": "37607",
+      "before": "rejected",
+      "after": "review"
+    },
+    {
+      "ingredient_id": "chicken_breast",
+      "product_id": "93666",
+      "before": "accepted",
+      "after": "rejected"
+    },
+    {
+      "ingredient_id": "chicken_breast",
+      "product_id": "23995",
+      "before": "review",
+      "after": "accepted"
+    },
+    {
+      "ingredient_id": "milk",
+      "product_id": "72194",
+      "before": "review",
+      "after": "accepted"
+    },
+    {
+      "ingredient_id": "tomato",
+      "product_id": "82910",
+      "before": "accepted",
+      "after": "review"
+    },
+    {
+      "ingredient_id": "olive_oil",
+      "product_id": "123689",
+      "before": "review",
+      "after": "accepted"
+    },
+    {
+      "ingredient_id": "olive_oil",
+      "product_id": "57424",
+      "before": "rejected",
+      "after": "accepted"
+    },
+    {
+      "ingredient_id": "ground_beef",
+      "product_id": "62804",
+      "before": "review",
+      "after": "rejected"
+    },
+    {
+      "ingredient_id": "dry_spaghetti",
+      "product_id": "101572",
+      "before": "review",
+      "after": "rejected"
+    }
+  ],
+  "clarifications": {
+    "pair_5": "accepted, explicitly confirmed by user",
+    "pair_8": "review, depends on the specific recipe",
+    "common_basis_pairs": [
+      1,
+      3,
+      6,
+      9,
+      10,
+      12
+    ],
+    "common_basis_explicitly_confirmed": true
+  },
+  "capture_date": "2026-12-04",
+  "evidence_sha256": "24661713c9af0905b74466e30bc6cb721cf862f832626eaa982c26c080722aee",
+  "completed_review_sha256": "f328fcecd2eba284c2374b7fecff82e9c75232ed77483e250513a3575af7c815",
+  "method": "The user chose all labels; assistant transcribed the final answers and confirmed ambiguous choices. No model-generated expected labels were used.",
+  "limits": [
+    "15 pairs selected beforehand by the dataset author, not a new random holdout",
+    "Only 15 of the 70 labels received the second human review",
+    "Recipe-specific decisions do not define a universal ingredient substitution policy",
+    "Matching rules were not retuned on these reviewed labels"
+  ]
+}

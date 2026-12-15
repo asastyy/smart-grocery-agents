@@ -100,16 +100,18 @@ def _label_text(raw: dict, prefix: str) -> str | None:
 
 
 def normalize_product(raw: dict, ingredient_id: str, retrieved_at: datetime, *,
-                      personalized: bool = False, preferred_unit: str | None = None) -> tuple[RetailOffer | None, NormalizationIssue | None]:
+                      personalized: bool = False, preferred_unit: str | None = None, requirements=None) -> tuple[RetailOffer | None, NormalizationIssue | None]:
     if not isinstance(raw, dict):
         return None, NormalizationIssue(product_id="unknown", code="invalid_product_fields", message="Expected a product object")
     product_id = str(raw.get("id", "unknown"))
     try:
         if not re.fullmatch(r"[1-9]\d*", product_id):
             raise UnusableOffer("invalid_product_id")
-        match = match_product(ingredient_id, raw.get("name", ""))
+        match = match_product(ingredient_id, raw.get("name", ""),
+                              composition=_label_text(raw, "состав"), requirements=requirements)
         if match.status != "accepted":
-            raise UnusableOffer("match_" + match.status)
+            return None, NormalizationIssue(product_id=product_id, code="match_" + match.status, message=match.reason,
+                                                ingredient_id=ingredient_id, title=unescape(raw.get("name", "")), url=raw.get("url"))
         quantity, unit, package_source = _package(raw, ingredient_id, preferred_unit)
         warnings = []
         if ingredient_id in COUNT_PRODUCE and unit == "pcs":

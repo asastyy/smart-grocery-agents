@@ -1,3 +1,4 @@
+from ui_helpers import navigate
 from copy import deepcopy
 from datetime import datetime, timedelta, timezone
 from decimal import Decimal
@@ -140,7 +141,7 @@ def test_conflicting_details_exclude_offer_and_detail_outage_retains_search_only
 def test_recipe_ui_measurement_requires_weight_description_and_confirmation(monkeypatch):
     monkeypatch.setenv('MOCK_LLM','true')
     app=AppTest.from_file(ROOT/'app.py',default_timeout=30).run()
-    app.radio(key='section').set_value('Товары магазинов').run()
+    navigate(app, 'Товары магазинов')
     prefix='measure_ml_baked_berry_oatmeal_butter_ml'
     app.number_input(key=prefix+'_grams').set_value(18).run()
     preview=app.session_state['recipe_purchase_cache']['preview']

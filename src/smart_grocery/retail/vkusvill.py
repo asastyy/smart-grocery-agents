@@ -5,6 +5,7 @@ from datetime import datetime, timezone, timedelta
 from urllib.parse import urlparse
 
 from smart_grocery.retail.matching import SPECS, resolve_ingredient
+from smart_grocery.retail.requirements import ProductRequirements
 from smart_grocery.retail.mcp import MCPClient
 from smart_grocery.retail.models import NormalizationIssue, RetailOffer
 from smart_grocery.retail.normalization import normalize_product
@@ -13,22 +14,36 @@ from smart_grocery.tools.grocery_provider import CartItem, GroceryProvider, NotS
 
 class VkusVillProvider(GroceryProvider):
     def __init__(self, client: MCPClient | None = None, *, enable_cart_links: bool = False, clock=None,
-                 enrich_details: bool = False, delivery_context_verified: bool = False, search_limit: int = 3):
+                 enrich_details: bool = False, delivery_context_verified: bool = False, search_limit: int = 3, requirements: dict | None = None):
         self.client = client or MCPClient()
         self.clock = clock or (lambda: datetime.now(timezone.utc))
         self.enable_cart_links = enable_cart_links
         if search_limit not in range(1, 11):
             raise ValueError("Search limit must be 1..10")
+        self.requirements = {resolve_ingredient(k): ProductRequirements.model_validate(v) for k, v in (requirements or {}).items()}
         self.search_limit = search_limit
         self.enrich_details = enrich_details
         self.delivery_context_verified = delivery_context_verified
         self._detail_calls = 0
         self._detail_failed = False
         self.issues: list[NormalizationIssue] = []
+        self._match_reviews: dict[str, list[NormalizationIssue]] = {}
         self._offers: dict[str, RetailOffer] = {}
         self._queries: dict[str, list[RetailOffer]] = {}
         self._query_times: dict[str, datetime] = {}
         self._quarantined: set[str] = set()
+
+    @property
+    def requirements(self):
+        return dict(self._requirements)
+
+    @requirements.setter
+    def requirements(self, value):
+        self._requirements = {resolve_ingredient(k): ProductRequirements.model_validate(v) for k, v in value.items()}
+        # A stricter recipe must not reuse accepted offers from an earlier context.
+        for name in ('_queries', '_query_times', '_offers', '_match_reviews'):
+            if hasattr(self, name):
+                getattr(self, name).clear()
 
     def _quarantine(self, product_id: str):
         self._quarantined.add(product_id)
@@ -55,12 +70,16 @@ class VkusVillProvider(GroceryProvider):
         if not isinstance(items, list):
             raise ProviderUnavailable("invalid_search_payload")
         timestamp = self.clock()
+        self._match_reviews[canonical] = []
         offers = []
         for item in items:
             offer, issue = normalize_product(item, canonical, timestamp,
-                                            personalized=self.delivery_context_verified and data.get("meta", {}).get("personalized") is True)
+                                            personalized=self.delivery_context_verified and data.get("meta", {}).get("personalized") is True,
+                                            requirements=self.requirements.get(canonical))
             if issue:
                 self.issues.append(issue)
+                if issue.code == "match_review":
+                    self._match_reviews[canonical].append(issue)
             if offer:
                 if offer.product_id in self._quarantined:
                     continue
@@ -95,6 +114,15 @@ class VkusVillProvider(GroceryProvider):
         self._query_times[canonical] = timestamp
         return list(offers)
 
+    def get_match_reviews(self, ingredient_id: str):
+        seen = set()
+        result = []
+        for issue in self._match_reviews.get(ingredient_id, []):
+            if (issue.product_id, issue.message) not in seen:
+                seen.add((issue.product_id, issue.message))
+                result.append(issue)
+        return result
+
     def get_product_details(self, product_id: str) -> RetailOffer | None:
         prior = self._offers.get(product_id)
         if prior is None:
@@ -103,9 +131,12 @@ class VkusVillProvider(GroceryProvider):
         if str(data.get("id")) != product_id:
             raise ProviderUnavailable("product_id_mismatch")
         offer, issue = normalize_product(data, prior.ingredient_id, self.clock(),
-                                        personalized=prior.availability_scope == "delivery_context")
+                                        personalized=prior.availability_scope == "delivery_context",
+                                        requirements=self.requirements.get(prior.ingredient_id))
         if issue:
             self.issues.append(issue)
+            if issue.code == "match_review":
+                self._match_reviews.setdefault(prior.ingredient_id, []).append(issue)
             self._quarantine(product_id)
         if offer and (offer.package_quantity, offer.package_unit) != (prior.package_quantity, prior.package_unit):
             self.issues.append(NormalizationIssue(product_id=product_id, code="conflicting_package_size", message="Search and details disagree"))

@@ -1,3 +1,4 @@
+from ui_helpers import navigate
 from pathlib import Path
 
 from streamlit.testing.v1 import AppTest
@@ -11,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 def start_app(monkeypatch):
     monkeypatch.setenv("MOCK_LLM", "true")
     app = AppTest.from_file(ROOT / "app.py", default_timeout=30).run()
-    app.radio(key="section").set_value("Демо Food.com").run()
+    navigate(app, 'Демо Food.com')
     assert not app.exception
     return app
 

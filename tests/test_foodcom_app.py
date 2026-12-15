@@ -1,3 +1,4 @@
+from ui_helpers import navigate
 from pathlib import Path
 from streamlit.testing.v1 import AppTest
 
@@ -6,7 +7,7 @@ def test_foodcom_preview_runs_real_data_in_mock_mode(monkeypatch):
     monkeypatch.setenv("MOCK_LLM", "true")
     app = AppTest.from_file(Path(__file__).resolve().parents[1] / "app.py",
                            default_timeout=30).run()
-    app.radio(key="section").set_value("Демо Food.com").run()
+    navigate(app, 'Демо Food.com')
     app.button(key="plan_menu").click().run()
     assert not app.exception
     assert app.success
@@ -29,7 +30,7 @@ def test_pantry_controls_send_quantities_and_support_removal(monkeypatch):
     monkeypatch.setattr(foodcom, "run_foodcom_workflow", capture)
     app = AppTest.from_file(Path(__file__).resolve().parents[1] / "app.py",
                            default_timeout=30).run()
-    app.radio(key="section").set_value("Демо Food.com").run()
+    navigate(app, 'Демо Food.com')
     assert not app.text_area
     app.selectbox(key="pantry_product").select("onion").run()
     app.number_input(key="pantry_quantity").set_value(2.0)
@@ -51,7 +52,7 @@ def test_recipe_search_shows_names_and_handles_no_match(monkeypatch):
     monkeypatch.setenv("MOCK_LLM", "true")
     app = AppTest.from_file(Path(__file__).resolve().parents[1] / "app.py",
                            default_timeout=30).run()
-    app.radio(key="section").set_value("Демо Food.com").run()
+    navigate(app, 'Демо Food.com')
     app.text_input(key="recipe_search").set_value("Cabbage Soup").run()
     assert not app.exception
     assert "Cabbage Soup" in app.selectbox(key="browse_recipe").options

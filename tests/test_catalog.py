@@ -1,3 +1,4 @@
+from ui_helpers import navigate
 import gzip
 import json
 from copy import deepcopy
@@ -135,9 +136,9 @@ def test_real_exports_match_shared_contract_and_strict_allergy(tmp_path):
 
 def test_catalog_ui_exposes_instructions_without_llm():
     app=AppTest.from_file(str(ROOT/'app.py'),default_timeout=30).run()
-    app.radio(key="section").set_value("Каталог рецептов").run()
+    navigate(app, 'Каталог рецептов')
     assert not app.exception
-    assert app.metric[0].value
+    assert any('В каталоге:' in item.value for item in app.caption)
     assert any('Приготовление' in x.value for x in app.markdown)
 
 

@@ -1,0 +1,639 @@
+{
+  "date": "2026-12-11",
+  "base_sha": "8fe16d7367d4faaac8eb9f49fa9c489b69040b86",
+  "evaluation_scope": "known development examples; no new human labels, model training or independent holdout",
+  "source_hashes": {
+    "data/evaluation/matching_annotations.csv": "c023cca260d6ac9b5610e5b273f1c8baadf3d5f2165c3f1da23a13f54c710b7c",
+    "data/evaluation/review_15_completed.csv": "f328fcecd2eba284c2374b7fecff82e9c75232ed77483e250513a3575af7c815",
+    "fixtures/retail/vkusvill_capture_expanded.json": "cae91da4a39a9467529d7a2b355ff2e0c49be4bed4ed9aabc03bb91c50bf4c64"
+  },
+  "before": {
+    "15": {
+      "sample_size": 15,
+      "independent_review_applied": 15,
+      "expected_counts": {
+        "accepted": 7,
+        "review": 2,
+        "rejected": 6
+      },
+      "predicted_counts": {
+        "rejected": 10,
+        "accepted": 5
+      },
+      "accuracy": 0.6667,
+      "accepted_precision": 0.8,
+      "accepted_recall": 0.5714,
+      "false_accepts": 1,
+      "manual_review_share": 0.0,
+      "confusion_matrix": {
+        "accepted": {
+          "accepted": 4,
+          "review": 0,
+          "rejected": 3
+        },
+        "review": {
+          "accepted": 1,
+          "review": 0,
+          "rejected": 1
+        },
+        "rejected": {
+          "accepted": 0,
+          "review": 0,
+          "rejected": 6
+        }
+      },
+      "by_ingredient": {
+        "chicken_breast": {
+          "sample_size": 2,
+          "accuracy": 1.0,
+          "false_accepts": 0
+        },
+        "dry_spaghetti": {
+          "sample_size": 2,
+          "accuracy": 1.0,
+          "false_accepts": 0
+        },
+        "egg": {
+          "sample_size": 1,
+          "accuracy": 1.0,
+          "false_accepts": 0
+        },
+        "ground_beef": {
+          "sample_size": 2,
+          "accuracy": 0.5,
+          "false_accepts": 0
+        },
+        "milk": {
+          "sample_size": 2,
+          "accuracy": 1.0,
+          "false_accepts": 0
+        },
+        "olive_oil": {
+          "sample_size": 3,
+          "accuracy": 0.6667,
+          "false_accepts": 0
+        },
+        "rice": {
+          "sample_size": 2,
+          "accuracy": 0.0,
+          "false_accepts": 0
+        },
+        "tomato": {
+          "sample_size": 1,
+          "accuracy": 0.0,
+          "false_accepts": 1
+        }
+      },
+      "errors": [
+        {
+          "ingredient_id": "rice",
+          "product_id": "29383",
+          "expected": "accepted",
+          "basis": "independent_review: По названию и составу товар соответствует указанному ингредиенту",
+          "source_expected": "review",
+          "source_basis": "mixed_rice",
+          "title": "Смесь риса бурого и дикого (пакетики)",
+          "predicted": "rejected",
+          "method": "rule",
+          "prediction_reason": "No reviewed name match",
+          "source_url": "https://vkusvill.ru/goods/smes-risa-burogo-i-dikogo-paketiki-29383/"
+        },
+        {
+          "ingredient_id": "rice",
+          "product_id": "37607",
+          "expected": "review",
+          "basis": "independent_review: Помимо риса в составе есть сушеные овощи и специи",
+          "source_expected": "rejected",
+          "source_basis": "prepared_biriani",
+          "title": "Рис Басмати с овощами \"Бириани\"",
+          "predicted": "rejected",
+          "method": "rule",
+          "prediction_reason": "Different ingredient or processed product",
+          "source_url": "https://vkusvill.ru/goods/ris-basmati-s-ovoshchami-biriani-37607/"
+        },
+        {
+          "ingredient_id": "tomato",
+          "product_id": "82910",
+          "expected": "review",
+          "basis": "independent_review: Нужно уточнить соответствие помидоров черри требованиям конкретного рецепта",
+          "source_expected": "accepted",
+          "source_basis": "fresh_tomato",
+          "title": "Томаты черри \"Карамелька\", 250&nbsp;г",
+          "predicted": "accepted",
+          "method": "alias",
+          "prediction_reason": "Reviewed ingredient name",
+          "source_url": "https://vkusvill.ru/goods/tomaty-cherri-karamelka-82910/"
+        },
+        {
+          "ingredient_id": "olive_oil",
+          "product_id": "57424",
+          "expected": "accepted",
+          "basis": "independent_review: По названию и составу товар соответствует указанному ингредиенту",
+          "source_expected": "rejected",
+          "source_basis": "spray_form",
+          "title": "Масло оливковое Extra Virgin нераф., спрей",
+          "predicted": "rejected",
+          "method": "rule",
+          "prediction_reason": "Different ingredient or processed product",
+          "source_url": "https://vkusvill.ru/goods/maslo-olivkovoe-extra-virgin-neraf-57424/"
+        },
+        {
+          "ingredient_id": "ground_beef",
+          "product_id": "62809",
+          "expected": "accepted",
+          "basis": "independent_review: По названию и составу товар соответствует указанному ингредиенту",
+          "source_expected": "accepted",
+          "source_basis": "beef_mince",
+          "title": "Фарш из говядины \"по стандарту ВкусВилл\", 360&nbsp;г",
+          "predicted": "rejected",
+          "method": "rule",
+          "prediction_reason": "No reviewed name match",
+          "source_url": "https://vkusvill.ru/goods/farsh-iz-govyadiny-po-standartu-vkusvill-62809/"
+        }
+      ]
+    },
+    "70": {
+      "sample_size": 70,
+      "independent_review_applied": 15,
+      "expected_counts": {
+        "accepted": 43,
+        "review": 4,
+        "rejected": 23
+      },
+      "predicted_counts": {
+        "accepted": 40,
+        "rejected": 30
+      },
+      "accuracy": 0.8857,
+      "accepted_precision": 0.975,
+      "accepted_recall": 0.907,
+      "false_accepts": 1,
+      "manual_review_share": 0.0,
+      "confusion_matrix": {
+        "accepted": {
+          "accepted": 39,
+          "review": 0,
+          "rejected": 4
+        },
+        "review": {
+          "accepted": 1,
+          "review": 0,
+          "rejected": 3
+        },
+        "rejected": {
+          "accepted": 0,
+          "review": 0,
+          "rejected": 23
+        }
+      },
+      "by_ingredient": {
+        "chicken_breast": {
+          "sample_size": 8,
+          "accuracy": 0.75,
+          "false_accepts": 0
+        },
+        "dry_spaghetti": {
+          "sample_size": 10,
+          "accuracy": 1.0,
+          "false_accepts": 0
+        },
+        "egg": {
+          "sample_size": 8,
+          "accuracy": 1.0,
+          "false_accepts": 0
+        },
+        "ground_beef": {
+          "sample_size": 10,
+          "accuracy": 0.8,
+          "false_accepts": 0
+        },
+        "milk": {
+          "sample_size": 8,
+          "accuracy": 1.0,
+          "false_accepts": 0
+        },
+        "olive_oil": {
+          "sample_size": 10,
+          "accuracy": 0.9,
+          "false_accepts": 0
+        },
+        "rice": {
+          "sample_size": 8,
+          "accuracy": 0.75,
+          "false_accepts": 0
+        },
+        "tomato": {
+          "sample_size": 8,
+          "accuracy": 0.875,
+          "false_accepts": 1
+        }
+      },
+      "errors": [
+        {
+          "ingredient_id": "rice",
+          "product_id": "29383",
+          "expected": "accepted",
+          "basis": "independent_review: По названию и составу товар соответствует указанному ингредиенту",
+          "source_expected": "review",
+          "source_basis": "mixed_rice",
+          "title": "Смесь риса бурого и дикого (пакетики)",
+          "predicted": "rejected",
+          "method": "rule",
+          "prediction_reason": "No reviewed name match",
+          "source_url": "https://vkusvill.ru/goods/smes-risa-burogo-i-dikogo-paketiki-29383/"
+        },
+        {
+          "ingredient_id": "rice",
+          "product_id": "37607",
+          "expected": "review",
+          "basis": "independent_review: Помимо риса в составе есть сушеные овощи и специи",
+          "source_expected": "rejected",
+          "source_basis": "prepared_biriani",
+          "title": "Рис Басмати с овощами \"Бириани\"",
+          "predicted": "rejected",
+          "method": "rule",
+          "prediction_reason": "Different ingredient or processed product",
+          "source_url": "https://vkusvill.ru/goods/ris-basmati-s-ovoshchami-biriani-37607/"
+        },
+        {
+          "ingredient_id": "chicken_breast",
+          "product_id": "34100",
+          "expected": "review",
+          "basis": "unspecified_form",
+          "title": "Грудка цыплят-бройлеров",
+          "predicted": "rejected",
+          "method": "rule",
+          "prediction_reason": "No reviewed name match",
+          "source_url": "https://vkusvill.ru/goods/grudka-tsyplyat-broylerov-34100/"
+        },
+        {
+          "ingredient_id": "chicken_breast",
+          "product_id": "111482",
+          "expected": "review",
+          "basis": "small_fillet",
+          "title": "Филе малое цыпленка-бройлера",
+          "predicted": "rejected",
+          "method": "rule",
+          "prediction_reason": "No reviewed name match",
+          "source_url": "https://vkusvill.ru/goods/file-maloe-tsyplenka-broylera-111482/"
+        },
+        {
+          "ingredient_id": "tomato",
+          "product_id": "82910",
+          "expected": "review",
+          "basis": "independent_review: Нужно уточнить соответствие помидоров черри требованиям конкретного рецепта",
+          "source_expected": "accepted",
+          "source_basis": "fresh_tomato",
+          "title": "Томаты черри \"Карамелька\", 250&nbsp;г",
+          "predicted": "accepted",
+          "method": "alias",
+          "prediction_reason": "Reviewed ingredient name",
+          "source_url": "https://vkusvill.ru/goods/tomaty-cherri-karamelka-82910/"
+        },
+        {
+          "ingredient_id": "olive_oil",
+          "product_id": "57424",
+          "expected": "accepted",
+          "basis": "independent_review: По названию и составу товар соответствует указанному ингредиенту",
+          "source_expected": "rejected",
+          "source_basis": "spray_form",
+          "title": "Масло оливковое Extra Virgin нераф., спрей",
+          "predicted": "rejected",
+          "method": "rule",
+          "prediction_reason": "Different ingredient or processed product",
+          "source_url": "https://vkusvill.ru/goods/maslo-olivkovoe-extra-virgin-neraf-57424/"
+        },
+        {
+          "ingredient_id": "ground_beef",
+          "product_id": "62809",
+          "expected": "accepted",
+          "basis": "independent_review: По названию и составу товар соответствует указанному ингредиенту",
+          "source_expected": "accepted",
+          "source_basis": "beef_mince",
+          "title": "Фарш из говядины \"по стандарту ВкусВилл\", 360&nbsp;г",
+          "predicted": "rejected",
+          "method": "rule",
+          "prediction_reason": "No reviewed name match",
+          "source_url": "https://vkusvill.ru/goods/farsh-iz-govyadiny-po-standartu-vkusvill-62809/"
+        },
+        {
+          "ingredient_id": "ground_beef",
+          "product_id": "62798",
+          "expected": "accepted",
+          "basis": "beef_mince",
+          "title": "Фарш из говядины \"Постный по стандарту ВВ\", 360&nbsp;г",
+          "predicted": "rejected",
+          "method": "rule",
+          "prediction_reason": "No reviewed name match",
+          "source_url": "https://vkusvill.ru/goods/farsh-iz-govyadiny-postnyy-po-standartu-vv-62798/"
+        }
+      ]
+    }
+  },
+  "after": {
+    "70": {
+      "sample_size": 70,
+      "independent_review_applied": 15,
+      "expected_counts": {
+        "accepted": 43,
+        "review": 4,
+        "rejected": 23
+      },
+      "predicted_counts": {
+        "accepted": 41,
+        "review": 4,
+        "rejected": 25
+      },
+      "accuracy": 0.9429,
+      "accepted_precision": 1.0,
+      "accepted_recall": 0.9535,
+      "false_accepts": 0,
+      "manual_review_share": 0.0571,
+      "confusion_matrix": {
+        "accepted": {
+          "accepted": 41,
+          "review": 2,
+          "rejected": 0
+        },
+        "review": {
+          "accepted": 0,
+          "review": 2,
+          "rejected": 2
+        },
+        "rejected": {
+          "accepted": 0,
+          "review": 0,
+          "rejected": 23
+        }
+      },
+      "by_ingredient": {
+        "chicken_breast": {
+          "sample_size": 8,
+          "accuracy": 0.75,
+          "false_accepts": 0
+        },
+        "dry_spaghetti": {
+          "sample_size": 10,
+          "accuracy": 1.0,
+          "false_accepts": 0
+        },
+        "egg": {
+          "sample_size": 8,
+          "accuracy": 1.0,
+          "false_accepts": 0
+        },
+        "ground_beef": {
+          "sample_size": 10,
+          "accuracy": 1.0,
+          "false_accepts": 0
+        },
+        "milk": {
+          "sample_size": 8,
+          "accuracy": 1.0,
+          "false_accepts": 0
+        },
+        "olive_oil": {
+          "sample_size": 10,
+          "accuracy": 1.0,
+          "false_accepts": 0
+        },
+        "rice": {
+          "sample_size": 8,
+          "accuracy": 1.0,
+          "false_accepts": 0
+        },
+        "tomato": {
+          "sample_size": 8,
+          "accuracy": 0.75,
+          "false_accepts": 0
+        }
+      },
+      "errors": [
+        {
+          "ingredient_id": "chicken_breast",
+          "product_id": "34100",
+          "expected": "review",
+          "basis": "unspecified_form",
+          "title": "Грудка цыплят-бройлеров",
+          "predicted": "rejected",
+          "method": "rule",
+          "prediction_reason": "No reviewed name match",
+          "source_url": "https://vkusvill.ru/goods/grudka-tsyplyat-broylerov-34100/"
+        },
+        {
+          "ingredient_id": "chicken_breast",
+          "product_id": "111482",
+          "expected": "review",
+          "basis": "small_fillet",
+          "title": "Филе малое цыпленка-бройлера",
+          "predicted": "rejected",
+          "method": "rule",
+          "prediction_reason": "No reviewed name match",
+          "source_url": "https://vkusvill.ru/goods/file-maloe-tsyplenka-broylera-111482/"
+        },
+        {
+          "ingredient_id": "tomato",
+          "product_id": "88700",
+          "expected": "accepted",
+          "basis": "fresh_tomato",
+          "title": "Томаты черри \"Карамелька\", 500&nbsp;г",
+          "predicted": "review",
+          "method": "rule",
+          "prediction_reason": "Размер и разновидность томатов нужно согласовать с рецептом",
+          "source_url": "https://vkusvill.ru/goods/tomaty-cherri-karamelka-88700/"
+        },
+        {
+          "ingredient_id": "tomato",
+          "product_id": "50548",
+          "expected": "accepted",
+          "basis": "fresh_tomato",
+          "title": "Томаты мини на ветке",
+          "predicted": "review",
+          "method": "rule",
+          "prediction_reason": "Размер и разновидность томатов нужно согласовать с рецептом",
+          "source_url": "https://vkusvill.ru/goods/tomaty-mini-na-vetke-50548/"
+        }
+      ]
+    },
+    "15": {
+      "sample_size": 15,
+      "independent_review_applied": 15,
+      "expected_counts": {
+        "accepted": 7,
+        "review": 2,
+        "rejected": 6
+      },
+      "predicted_counts": {
+        "accepted": 7,
+        "review": 2,
+        "rejected": 6
+      },
+      "accuracy": 1.0,
+      "accepted_precision": 1.0,
+      "accepted_recall": 1.0,
+      "false_accepts": 0,
+      "manual_review_share": 0.1333,
+      "confusion_matrix": {
+        "accepted": {
+          "accepted": 7,
+          "review": 0,
+          "rejected": 0
+        },
+        "review": {
+          "accepted": 0,
+          "review": 2,
+          "rejected": 0
+        },
+        "rejected": {
+          "accepted": 0,
+          "review": 0,
+          "rejected": 6
+        }
+      },
+      "by_ingredient": {
+        "chicken_breast": {
+          "sample_size": 2,
+          "accuracy": 1.0,
+          "false_accepts": 0
+        },
+        "dry_spaghetti": {
+          "sample_size": 2,
+          "accuracy": 1.0,
+          "false_accepts": 0
+        },
+        "egg": {
+          "sample_size": 1,
+          "accuracy": 1.0,
+          "false_accepts": 0
+        },
+        "ground_beef": {
+          "sample_size": 2,
+          "accuracy": 1.0,
+          "false_accepts": 0
+        },
+        "milk": {
+          "sample_size": 2,
+          "accuracy": 1.0,
+          "false_accepts": 0
+        },
+        "olive_oil": {
+          "sample_size": 3,
+          "accuracy": 1.0,
+          "false_accepts": 0
+        },
+        "rice": {
+          "sample_size": 2,
+          "accuracy": 1.0,
+          "false_accepts": 0
+        },
+        "tomato": {
+          "sample_size": 1,
+          "accuracy": 1.0,
+          "false_accepts": 0
+        }
+      },
+      "errors": []
+    }
+  },
+  "changed_predictions": [
+    {
+      "ingredient_id": "rice",
+      "product_id": "29383",
+      "title": "Смесь риса бурого и дикого (пакетики)",
+      "expected": "accepted",
+      "before": "rejected",
+      "after": "accepted",
+      "reason": "Смесь бурого и дикого риса без названных добавок"
+    },
+    {
+      "ingredient_id": "rice",
+      "product_id": "37607",
+      "title": "Рис Басмати с овощами \"Бириани\"",
+      "expected": "review",
+      "before": "rejected",
+      "after": "review",
+      "reason": "Рис с добавками требует проверки состава и рецепта"
+    },
+    {
+      "ingredient_id": "tomato",
+      "product_id": "82910",
+      "title": "Томаты черри \"Карамелька\", 250&nbsp;г",
+      "expected": "review",
+      "before": "accepted",
+      "after": "review",
+      "reason": "Размер и разновидность томатов нужно согласовать с рецептом"
+    },
+    {
+      "ingredient_id": "tomato",
+      "product_id": "88700",
+      "title": "Томаты черри \"Карамелька\", 500&nbsp;г",
+      "expected": "accepted",
+      "before": "accepted",
+      "after": "review",
+      "reason": "Размер и разновидность томатов нужно согласовать с рецептом"
+    },
+    {
+      "ingredient_id": "tomato",
+      "product_id": "50548",
+      "title": "Томаты мини на ветке",
+      "expected": "accepted",
+      "before": "accepted",
+      "after": "review",
+      "reason": "Размер и разновидность томатов нужно согласовать с рецептом"
+    },
+    {
+      "ingredient_id": "olive_oil",
+      "product_id": "57424",
+      "title": "Масло оливковое Extra Virgin нераф., спрей",
+      "expected": "accepted",
+      "before": "rejected",
+      "after": "accepted",
+      "reason": "Reviewed ingredient name"
+    },
+    {
+      "ingredient_id": "ground_beef",
+      "product_id": "62809",
+      "title": "Фарш из говядины \"по стандарту ВкусВилл\", 360&nbsp;г",
+      "expected": "accepted",
+      "before": "rejected",
+      "after": "accepted",
+      "reason": "Reviewed ingredient name"
+    },
+    {
+      "ingredient_id": "ground_beef",
+      "product_id": "62798",
+      "title": "Фарш из говядины \"Постный по стандарту ВВ\", 360&nbsp;г",
+      "expected": "accepted",
+      "before": "rejected",
+      "after": "accepted",
+      "reason": "Reviewed ingredient name"
+    }
+  ],
+  "purchase_example": {
+    "recipe_id": "ml_one_pan_spaghetti",
+    "people": 2,
+    "inventory_kind": "synthetic_demonstration_not_user_inventory",
+    "old_total_rub": "915.00",
+    "new_total_rub": "854.00",
+    "changed_ingredient": "ground_beef",
+    "old_product_id": "78365",
+    "old_package_g": "400",
+    "old_price_rub": "444",
+    "new_product_id": "62809",
+    "new_package_g": "360.000",
+    "new_price_rub": "383",
+    "required_g": "45.359237",
+    "package_count": 1,
+    "confirmed_total": null,
+    "availability": "unknown",
+    "live_requests": 0
+  },
+  "matcher_sha256": "657190f131d70c4d84c494fb9907f695cf10bc077bad94a08f6b95108f0cf14e",
+  "verification": {
+    "autotests_passed": 537,
+    "retail_checks_passed": 77,
+    "network_requests": 0,
+    "model_training": false,
+    "new_independent_holdout_evaluated": false
+  }
+}

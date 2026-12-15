@@ -1,0 +1,400 @@
+{
+  "status": "frozen_batch_evaluated_after_human_review",
+  "scope": "Ingredient identity by title; packaging, units, stock and allergy safety are separate checks",
+  "holdout_status": "Prospective frozen batch; small stratified convenience sample, not a representative market estimate",
+  "human_authorship": "Reviewer identity declared by submitter; labels must originate from the human review",
+  "provenance": {
+    "labels_sha256": "2ed3c2e4288f7a4abe9326645a7da5105307fdb370bcc1396cef4c41e4a87c8e",
+    "capture_sha256": "6fc8e71f823fc439768066b25cb7f7dc20d6ea81809a5b4d924d4a1121c945f8",
+    "review_sha256": "e84f3577a84e8cb664b7a7b43da3c7c3e60e1e5eb4a385d795985688a64b6abe",
+    "manifest_sha256": "019be2c843b43897c37db637e71ce8b4f4f2365892873cc52125795635f936e7",
+    "matcher_sha256": "657190f131d70c4d84c494fb9907f695cf10bc077bad94a08f6b95108f0cf14e",
+    "batch_date": "2026-12-12"
+  },
+  "metrics": {
+    "sample_size": 21,
+    "independent_review_applied": 21,
+    "expected_counts": {
+      "rejected": 7,
+      "accepted": 9,
+      "review": 5
+    },
+    "predicted_counts": {
+      "rejected": 8,
+      "accepted": 10,
+      "review": 3
+    },
+    "accuracy": 0.6667,
+    "accepted_precision": 0.6,
+    "accepted_recall": 0.6667,
+    "false_accepts": 4,
+    "manual_review_share": 0.1429,
+    "confusion_matrix": {
+      "accepted": {
+        "accepted": 6,
+        "review": 2,
+        "rejected": 1
+      },
+      "review": {
+        "accepted": 4,
+        "review": 1,
+        "rejected": 0
+      },
+      "rejected": {
+        "accepted": 0,
+        "review": 0,
+        "rejected": 7
+      }
+    },
+    "by_ingredient": {
+      "chicken_breast": {
+        "sample_size": 3,
+        "accuracy": 0.0,
+        "false_accepts": 2
+      },
+      "egg": {
+        "sample_size": 3,
+        "accuracy": 1.0,
+        "false_accepts": 0
+      },
+      "ground_beef": {
+        "sample_size": 3,
+        "accuracy": 1.0,
+        "false_accepts": 0
+      },
+      "milk": {
+        "sample_size": 3,
+        "accuracy": 0.6667,
+        "false_accepts": 1
+      },
+      "olive_oil": {
+        "sample_size": 3,
+        "accuracy": 1.0,
+        "false_accepts": 0
+      },
+      "rice": {
+        "sample_size": 3,
+        "accuracy": 0.6667,
+        "false_accepts": 1
+      },
+      "tomato": {
+        "sample_size": 3,
+        "accuracy": 0.3333,
+        "false_accepts": 0
+      }
+    },
+    "errors": [
+      {
+        "ingredient_id": "chicken_breast",
+        "product_id": "110319",
+        "expected": "review",
+        "basis": "Перец и чеснок могут не соответствовать требованиям конкретного рецепта",
+        "title": "Филе куриной грудки с перцем и чесноком",
+        "predicted": "accepted",
+        "method": "alias",
+        "prediction_reason": "Boneless breast fillet name",
+        "source_url": "https://vkusvill.ru/goods/file-kurinoy-grudki-s-pertsem-i-chesnokom-110319/"
+      },
+      {
+        "ingredient_id": "tomato",
+        "product_id": "104159",
+        "expected": "accepted",
+        "basis": "Черри подходят, если разновидность помидоров для рецепта не принципиальна",
+        "title": "Томаты черри \"Сладкая гроздь\", 400&nbsp;г",
+        "predicted": "review",
+        "method": "rule",
+        "prediction_reason": "Размер и разновидность томатов нужно согласовать с рецептом",
+        "source_url": "https://vkusvill.ru/goods/tomaty-cherri-sladkaya-grozd-104159/"
+      },
+      {
+        "ingredient_id": "tomato",
+        "product_id": "108500",
+        "expected": "accepted",
+        "basis": "Черри подходят при отсутствии требования конкретной разновидности; количество рассчитывается отдельно",
+        "title": "Томаты черри \"Сладкая гроздь\", 200&nbsp;г",
+        "predicted": "review",
+        "method": "rule",
+        "prediction_reason": "Размер и разновидность томатов нужно согласовать с рецептом",
+        "source_url": "https://vkusvill.ru/goods/tomaty-cherri-sladkaya-grozd-108500/"
+      },
+      {
+        "ingredient_id": "chicken_breast",
+        "product_id": "112055",
+        "expected": "accepted",
+        "basis": "Пользователь склоняется к подходит при условии, что это филе нужной куриной грудки",
+        "title": "Филе цыпленка бройлера на зерновом откорме кубиком",
+        "predicted": "rejected",
+        "method": "rule",
+        "prediction_reason": "No reviewed name match",
+        "source_url": "https://vkusvill.ru/goods/file-tsyplenka-broylera-na-zernovom-otkorme-kubikom-112055/"
+      },
+      {
+        "ingredient_id": "rice",
+        "product_id": "118834",
+        "expected": "review",
+        "basis": "Нужно уточнить, подходит ли черный рис требованиям рецепта",
+        "title": "Рис черный нешлифованный",
+        "predicted": "accepted",
+        "method": "alias",
+        "prediction_reason": "Reviewed ingredient name",
+        "source_url": "https://vkusvill.ru/goods/ris-chernyy-neshlifovannyy-118834/"
+      },
+      {
+        "ingredient_id": "chicken_breast",
+        "product_id": "34581",
+        "expected": "review",
+        "basis": "Запеченная грудка может не подходить, если по рецепту нужна сырая",
+        "title": "Филе куриной грудки запеченное",
+        "predicted": "accepted",
+        "method": "alias",
+        "prediction_reason": "Boneless breast fillet name",
+        "source_url": "https://vkusvill.ru/goods/file-kurinoy-grudki-zapechennoe-34581/"
+      },
+      {
+        "ingredient_id": "milk",
+        "product_id": "35895",
+        "expected": "review",
+        "basis": "Уточнить, допускает ли рецепт или пользователь ультрапастеризованное молоко",
+        "title": "Молоко ультрапастеризованное 3,2%",
+        "predicted": "accepted",
+        "method": "alias",
+        "prediction_reason": "Reviewed ingredient name",
+        "source_url": "https://vkusvill.ru/goods/moloko-ultrapasterizovannoe-3-35895/"
+      }
+    ]
+  },
+  "rows": [
+    {
+      "ingredient_id": "egg",
+      "product_id": "69957",
+      "expected": "rejected",
+      "basis": "Отдельный яичный белок не подходит для целого сырого куриного яйца",
+      "title": "Белок яичный, 500&nbsp;г",
+      "predicted": "rejected",
+      "method": "rule",
+      "prediction_reason": "No reviewed name match",
+      "source_url": "https://vkusvill.ru/goods/belok-yaichnyy-69957/"
+    },
+    {
+      "ingredient_id": "egg",
+      "product_id": "54978",
+      "expected": "accepted",
+      "basis": "Прямой ответ пользователя: подходит",
+      "title": "Яйцо куриное С1 белое, 20&nbsp;шт",
+      "predicted": "accepted",
+      "method": "alias",
+      "prediction_reason": "Reviewed ingredient name",
+      "source_url": "https://vkusvill.ru/goods/yaytso-kurinoe-s1-beloe-54978/"
+    },
+    {
+      "ingredient_id": "chicken_breast",
+      "product_id": "110319",
+      "expected": "review",
+      "basis": "Перец и чеснок могут не соответствовать требованиям конкретного рецепта",
+      "title": "Филе куриной грудки с перцем и чесноком",
+      "predicted": "accepted",
+      "method": "alias",
+      "prediction_reason": "Boneless breast fillet name",
+      "source_url": "https://vkusvill.ru/goods/file-kurinoy-grudki-s-pertsem-i-chesnokom-110319/"
+    },
+    {
+      "ingredient_id": "ground_beef",
+      "product_id": "125176",
+      "expected": "rejected",
+      "basis": "Треска не является говядиной; требуется говяжий фарш",
+      "title": "Треска атлантическая фарш зам., 400&nbsp;г",
+      "predicted": "rejected",
+      "method": "rule",
+      "prediction_reason": "No reviewed name match",
+      "source_url": "https://vkusvill.ru/goods/treska-atlanticheskaya-farsh-zam-125176/"
+    },
+    {
+      "ingredient_id": "tomato",
+      "product_id": "104159",
+      "expected": "accepted",
+      "basis": "Черри подходят, если разновидность помидоров для рецепта не принципиальна",
+      "title": "Томаты черри \"Сладкая гроздь\", 400&nbsp;г",
+      "predicted": "review",
+      "method": "rule",
+      "prediction_reason": "Размер и разновидность томатов нужно согласовать с рецептом",
+      "source_url": "https://vkusvill.ru/goods/tomaty-cherri-sladkaya-grozd-104159/"
+    },
+    {
+      "ingredient_id": "tomato",
+      "product_id": "108500",
+      "expected": "accepted",
+      "basis": "Черри подходят при отсутствии требования конкретной разновидности; количество рассчитывается отдельно",
+      "title": "Томаты черри \"Сладкая гроздь\", 200&nbsp;г",
+      "predicted": "review",
+      "method": "rule",
+      "prediction_reason": "Размер и разновидность томатов нужно согласовать с рецептом",
+      "source_url": "https://vkusvill.ru/goods/tomaty-cherri-sladkaya-grozd-108500/"
+    },
+    {
+      "ingredient_id": "milk",
+      "product_id": "76005",
+      "expected": "accepted",
+      "basis": "Прямой ответ пользователя: подходит",
+      "title": "Молоко 6% в бутылке, 900&nbsp;мл",
+      "predicted": "accepted",
+      "method": "alias",
+      "prediction_reason": "Reviewed ingredient name",
+      "source_url": "https://vkusvill.ru/goods/moloko-6-v-butylke-76005/"
+    },
+    {
+      "ingredient_id": "ground_beef",
+      "product_id": "110372",
+      "expected": "rejected",
+      "basis": "Фарш из куриной грудки вместо требуемого говяжьего фарша",
+      "title": "Фарш из филе грудки цыплёнка-бройлера \"Формула фитнеса\"",
+      "predicted": "rejected",
+      "method": "rule",
+      "prediction_reason": "No reviewed name match",
+      "source_url": "https://vkusvill.ru/goods/farsh-iz-file-grudki-tsyplyenka-broylera-formula-fitnesa-110372/"
+    },
+    {
+      "ingredient_id": "ground_beef",
+      "product_id": "21626",
+      "expected": "rejected",
+      "basis": "Фарш из цыпленка вместо говяжьего фарша",
+      "title": "Фарш из цыпленка-бройлера \"Премиум\"",
+      "predicted": "rejected",
+      "method": "rule",
+      "prediction_reason": "No reviewed name match",
+      "source_url": "https://vkusvill.ru/goods/farsh-iz-tsyplenka-broylera-premium-21626/"
+    },
+    {
+      "ingredient_id": "chicken_breast",
+      "product_id": "112055",
+      "expected": "accepted",
+      "basis": "Пользователь склоняется к подходит при условии, что это филе нужной куриной грудки",
+      "title": "Филе цыпленка бройлера на зерновом откорме кубиком",
+      "predicted": "rejected",
+      "method": "rule",
+      "prediction_reason": "No reviewed name match",
+      "source_url": "https://vkusvill.ru/goods/file-tsyplenka-broylera-na-zernovom-otkorme-kubikom-112055/"
+    },
+    {
+      "ingredient_id": "rice",
+      "product_id": "118834",
+      "expected": "review",
+      "basis": "Нужно уточнить, подходит ли черный рис требованиям рецепта",
+      "title": "Рис черный нешлифованный",
+      "predicted": "accepted",
+      "method": "alias",
+      "prediction_reason": "Reviewed ingredient name",
+      "source_url": "https://vkusvill.ru/goods/ris-chernyy-neshlifovannyy-118834/"
+    },
+    {
+      "ingredient_id": "chicken_breast",
+      "product_id": "34581",
+      "expected": "review",
+      "basis": "Запеченная грудка может не подходить, если по рецепту нужна сырая",
+      "title": "Филе куриной грудки запеченное",
+      "predicted": "accepted",
+      "method": "alias",
+      "prediction_reason": "Boneless breast fillet name",
+      "source_url": "https://vkusvill.ru/goods/file-kurinoy-grudki-zapechennoe-34581/"
+    },
+    {
+      "ingredient_id": "tomato",
+      "product_id": "21335",
+      "expected": "accepted",
+      "basis": "Прямой ответ пользователя: подходит",
+      "title": "Томаты розовые Азербайджан",
+      "predicted": "accepted",
+      "method": "alias",
+      "prediction_reason": "Reviewed ingredient name",
+      "source_url": "https://vkusvill.ru/goods/tomaty-rozovye-azerbaydzhan-21335/"
+    },
+    {
+      "ingredient_id": "rice",
+      "product_id": "67492",
+      "expected": "review",
+      "basis": "Уточнить допустимость бризоли: может требоваться только рис",
+      "title": "Рис с куриной бризолью",
+      "predicted": "review",
+      "method": "rule",
+      "prediction_reason": "Рис с добавками требует проверки состава и рецепта",
+      "source_url": "https://vkusvill.ru/goods/ris-s-kurinoy-brizolyu-67492/"
+    },
+    {
+      "ingredient_id": "rice",
+      "product_id": "121464",
+      "expected": "accepted",
+      "basis": "Круглозерный рис в целом подходит; разновидность при необходимости уточняется по рецепту",
+      "title": "Рис круглозерный (в пакетиках)",
+      "predicted": "accepted",
+      "method": "alias",
+      "prediction_reason": "Reviewed ingredient name",
+      "source_url": "https://vkusvill.ru/goods/ris-kruglozernyy-v-paketikakh-121464/"
+    },
+    {
+      "ingredient_id": "olive_oil",
+      "product_id": "106091",
+      "expected": "rejected",
+      "basis": "Гель для душа не является пищевым оливковым маслом",
+      "title": "Гель-масло для душа смягчающее \"Терпкий сантал и олива\"",
+      "predicted": "rejected",
+      "method": "rule",
+      "prediction_reason": "No reviewed name match",
+      "source_url": "https://vkusvill.ru/goods/gel-maslo-dlya-dusha-smyagchayushchee-terpkiy-santal-i-oliva-106091/"
+    },
+    {
+      "ingredient_id": "egg",
+      "product_id": "108778",
+      "expected": "accepted",
+      "basis": "Прямой ответ пользователя: подходит",
+      "title": "Яйцо куриное СО \"Жёлтики\", 6 шт",
+      "predicted": "accepted",
+      "method": "alias",
+      "prediction_reason": "Reviewed ingredient name",
+      "source_url": "https://vkusvill.ru/goods/yaytso-kurinoe-so-zhyeltiki-108778/"
+    },
+    {
+      "ingredient_id": "milk",
+      "product_id": "35895",
+      "expected": "review",
+      "basis": "Уточнить, допускает ли рецепт или пользователь ультрапастеризованное молоко",
+      "title": "Молоко ультрапастеризованное 3,2%",
+      "predicted": "accepted",
+      "method": "alias",
+      "prediction_reason": "Reviewed ingredient name",
+      "source_url": "https://vkusvill.ru/goods/moloko-ultrapasterizovannoe-3-35895/"
+    },
+    {
+      "ingredient_id": "olive_oil",
+      "product_id": "88262",
+      "expected": "rejected",
+      "basis": "Морская капуста в масле не является самостоятельным оливковым маслом",
+      "title": "Морская капуста сушеная обжаренная в оливковом масле, 5&nbsp;г",
+      "predicted": "rejected",
+      "method": "rule",
+      "prediction_reason": "No reviewed name match",
+      "source_url": "https://vkusvill.ru/goods/morskaya-kapusta-sushenaya-obzharennaya-v-olivkovom-masle-88262/"
+    },
+    {
+      "ingredient_id": "milk",
+      "product_id": "15433",
+      "expected": "accepted",
+      "basis": "Молоко подходит; требуемую жирность при необходимости уточняют отдельно",
+      "title": "Молоко 2,5% в бутылке, 450&nbsp;мл",
+      "predicted": "accepted",
+      "method": "alias",
+      "prediction_reason": "Reviewed ingredient name",
+      "source_url": "https://vkusvill.ru/goods/moloko-2-15433/"
+    },
+    {
+      "ingredient_id": "olive_oil",
+      "product_id": "116588",
+      "expected": "rejected",
+      "basis": "Оливки в масле не являются самостоятельным оливковым маслом",
+      "title": "Оливки зеленые Халкидики с косточкой в оливковом масле",
+      "predicted": "rejected",
+      "method": "rule",
+      "prediction_reason": "No reviewed name match",
+      "source_url": "https://vkusvill.ru/goods/olivki-zelenye-khalkidiki-s-kostochkoy-v-olivkovom-masle-116588/"
+    }
+  ],
+  "reviewer": "Анастасия Сергеева"
+}

@@ -1,3 +1,4 @@
+from ui_helpers import navigate
 from datetime import datetime, timedelta, timezone
 from decimal import Decimal
 import csv
@@ -170,7 +171,7 @@ def test_recipe_ui_stock_updates_and_allergy_stop_do_not_use_network(monkeypatch
     monkeypatch.setenv('MOCK_LLM','true')
     monkeypatch.setattr(httpx.Client,'send',lambda *a,**k:pytest.fail('Offline view used network'))
     app=AppTest.from_file(ROOT/'app.py',default_timeout=30).run()
-    app.radio(key='section').set_value('Товары магазинов').run()
+    navigate(app, 'Товары магазинов')
     assert not app.exception
     app.selectbox(key='retail_recipe').set_value('ml_baked_berry_oatmeal').run()
     key='stock_ml_baked_berry_oatmeal_milk_ml'

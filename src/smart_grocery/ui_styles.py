@@ -177,6 +177,32 @@ def apply_styles() -> None:
             border-color: var(--accent) !important;
         }
     
+        /* Let navigation and actions fit narrow screens without hiding controls. */
+        div[data-testid="stRadio"] > div[role="radiogroup"] {
+            flex-wrap: wrap;
+            max-width: 100%;
+        }
+        div[data-testid="stRadio"] > div[role="radiogroup"] label {
+            min-width: 0;
+            max-width: 100%;
+            height: auto !important;
+            min-height: 44px;
+            white-space: normal;
+        }
+        div[data-testid="stButton"] > button,
+        div[data-testid="stFormSubmitButton"] > button,
+        div[data-testid="stDownloadButton"] > button {
+            min-width: 0;
+            max-width: 100%;
+            height: auto !important;
+            min-height: 44px;
+            white-space: normal;
+        }
+        @media (max-width: 640px) {
+            .block-container { padding-left: 1rem; padding-right: 1rem; padding-top: 4rem !important; }
+            div[data-testid="stRadio"] > div[role="radiogroup"] { width: 100%; }
+            div[data-testid="stRadio"] > div[role="radiogroup"] label { padding: 10px 12px !important; }
+        }
         </style>
         """,
         unsafe_allow_html=True,

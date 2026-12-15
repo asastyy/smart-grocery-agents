@@ -1,0 +1,20 @@
+{
+  "date": "2026-12-11",
+  "main_sha": "3937417ccc848c40d84eaaacaea36a9b30da7c47",
+  "manual_review_sha": "04a3e6002719585f3cc59e9b246fe0968632ca88",
+  "full_suite_passed": 496,
+  "retail_checks_passed": 77,
+  "matching_report_reproduced": true,
+  "review_csv_sha256": "f328fcecd2eba284c2374b7fecff82e9c75232ed77483e250513a3575af7c815",
+  "catalogue_estimates_rub": [
+    955,
+    970
+  ],
+  "backup_evidence": "backup_restore_review_2026-12-11.json",
+  "pr16_evidence": "pr16_acceptance_review_2026-12-11.json",
+  "pr16_merged": false,
+  "live_api_requests": 0,
+  "docker_rebuilt": false,
+  "physical_cooking_performed": false,
+  "external_publication_planned": "2026-12-16"
+}

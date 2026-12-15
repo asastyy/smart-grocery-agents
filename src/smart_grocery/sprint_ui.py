@@ -180,4 +180,4 @@ def render_integration_demo() -> None:
                     unit_compatible=not any(issue.code == "unit_mismatch" and f" for {line.ingredient_id};" in issue.message
                                             for issue in result.violations))
                     for line in shopping.lines]
-        render_purchase_preview(balances, allergies=submitted.allergies, currency=shopping.currency, key="menu_purchase")
+        render_purchase_preview(balances, allergies=submitted.allergies, currency=shopping.currency, key="menu_purchase", recipe_ids=[meal.recipe_id for meal in result.plan.meals])

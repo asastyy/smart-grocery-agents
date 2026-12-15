@@ -33,9 +33,9 @@ class ReplayClient:
         pass
 
 
-def snapshot_provider(path: Path = DEFAULT_CAPTURE, *, search_limit=3, enrich_details=False) -> VkusVillProvider:
+def snapshot_provider(path: Path = DEFAULT_CAPTURE, *, search_limit=3, enrich_details=False, requirements=None) -> VkusVillProvider:
     client = ReplayClient(path)
-    return VkusVillProvider(client, clock=lambda: client.last_retrieved_at, search_limit=search_limit, enrich_details=enrich_details)
+    return VkusVillProvider(client, clock=lambda: client.last_retrieved_at, search_limit=search_limit, enrich_details=enrich_details, requirements=requirements)
 
 
 SPRINT_CAPTURE = DEFAULT_CAPTURE.with_name("vkusvill_capture_sprint.json")
@@ -48,5 +48,5 @@ def sprint_snapshot_provider():
 EXPANDED_CAPTURE = DEFAULT_CAPTURE.with_name("vkusvill_capture_expanded.json")
 
 
-def expanded_snapshot_provider():
-    return snapshot_provider(EXPANDED_CAPTURE, search_limit=10, enrich_details=True)
+def expanded_snapshot_provider(*, requirements=None):
+    return snapshot_provider(EXPANDED_CAPTURE, search_limit=10, enrich_details=True, requirements=requirements)

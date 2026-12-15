@@ -1,3 +1,4 @@
+from ui_helpers import navigate
 import json
 from decimal import Decimal
 from pathlib import Path
@@ -109,7 +110,7 @@ def test_ui_separates_original_variant_and_saved_stock_and_blocks_allergy(monkey
     offline(monkeypatch)
     monkeypatch.setenv('MOCK_LLM','true')
     app=AppTest.from_file(ROOT/'app.py',default_timeout=30).run()
-    app.radio(key='section').set_value('Товары магазинов').run()
+    navigate(app, 'Товары магазинов')
     app.selectbox(key='retail_recipe').set_value(CASE_IDS[1]).run()
     app.checkbox(key='full_case_'+CASE_IDS[1]).check().run()
     assert app.session_state['recipe_purchase_cache']['preview'].catalogue_total is None

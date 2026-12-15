@@ -1,3 +1,4 @@
+from ui_helpers import navigate
 from datetime import datetime, timedelta, timezone
 from decimal import Decimal
 import csv
@@ -78,7 +79,7 @@ def test_unsupported_states_and_counts_stay_unknown(rid,iid,unit):
 
 
 @pytest.mark.parametrize('rid,total',[
-    ('ml_baked_berry_oatmeal','1180.00'),('ml_one_pan_spaghetti','915.00'),
+    ('ml_baked_berry_oatmeal','1180.00'),('ml_one_pan_spaghetti','854.00'),
     ('ml_chicken_creole','373.00'),('ml_pasta_caprese','228.00'),
     ('ml_skillet_mac_and_cheese','572.00'),('ml_tofu_scramble','245.00'),
 ])
@@ -107,12 +108,12 @@ def test_ui_demo_load_and_clear_use_same_calculator_without_hiding_unknowns(monk
     monkeypatch.setenv('MOCK_LLM','true')
     monkeypatch.setattr(httpx.Client,'send',lambda *a,**kw:pytest.fail('Offline UI used network'))
     app=AppTest.from_file(ROOT/'app.py',default_timeout=30).run()
-    app.radio(key='section').set_value('Товары магазинов').run()
+    navigate(app, 'Товары магазинов')
     app.selectbox(key='retail_recipe').set_value('ml_one_pan_spaghetti').run()
     app.button(key='retail_load_example').click().run()
     assert not app.exception
     result=app.session_state['recipe_purchase_cache']['preview']
-    assert result.catalogue_total==915 and result.confirmed_total is None
+    assert result.catalogue_total==854 and result.confirmed_total is None
     assert any('учебного примера' in x.value for x in app.caption)
     details = next(table.value for table in app.dataframe if 'Дата предложения UTC' in table.value.columns)
     quoted = details[details['Товар'] != '—']
@@ -130,7 +131,7 @@ def test_ui_demo_load_and_clear_use_same_calculator_without_hiding_unknowns(monk
 def test_ui_displays_missing_prices_when_no_purchase_lines_are_priced(monkeypatch):
     monkeypatch.setattr(httpx.Client, 'send', lambda *args, **kwargs: pytest.fail('Offline demo used network'))
     app = AppTest.from_file(ROOT / 'app.py', default_timeout=30).run()
-    app.radio(key='section').set_value('Товары магазинов').run()
+    navigate(app, 'Товары магазинов')
     app.selectbox(key='retail_recipe').set_value('ml_zucchini_pizza_boats').run()
     app.checkbox(key='retail_recipe_references').uncheck().run()
 

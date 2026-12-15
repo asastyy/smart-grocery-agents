@@ -1,0 +1,207 @@
+{
+  "status": "all_21_human_decisions_recorded_before_predictions",
+  "reviewer": "Анастасия Сергеева",
+  "reviewed_on": "2026-12-14",
+  "source": "direct_user_voice_transcription_in_chat",
+  "model_generated_labels": false,
+  "rows": [
+    {
+      "number": 1,
+      "ingredient_id": "egg",
+      "product_id": "69957",
+      "user_initial_label": "accepted",
+      "user_basis": "Отдельный яичный белок не подходит для целого сырого куриного яйца",
+      "qualification": "Товар содержит отдельный белок, а исходный ингредиент означает целое яйцо; уточнение запрошено до расчета",
+      "final_label": "rejected"
+    },
+    {
+      "number": 2,
+      "ingredient_id": "egg",
+      "product_id": "54978",
+      "user_initial_label": "accepted",
+      "user_basis": "Прямой ответ пользователя: подходит",
+      "qualification": "",
+      "final_label": "accepted"
+    },
+    {
+      "number": 3,
+      "ingredient_id": "chicken_breast",
+      "product_id": "110319",
+      "user_initial_label": "review",
+      "user_basis": "Перец и чеснок могут не соответствовать требованиям конкретного рецепта",
+      "qualification": "Нужны требования к наличию специй или маринада",
+      "final_label": "review"
+    },
+    {
+      "number": 4,
+      "ingredient_id": "ground_beef",
+      "product_id": "125176",
+      "user_initial_label": "rejected",
+      "user_basis": "Треска не является говядиной; требуется говяжий фарш",
+      "qualification": "В устном комментарии смешаны слова о рыбе и птице; основание другого вида продукта сохранено по карточке",
+      "final_label": "rejected"
+    },
+    {
+      "number": 5,
+      "ingredient_id": "tomato",
+      "product_id": "104159",
+      "user_initial_label": "accepted",
+      "user_basis": "Черри подходят, если разновидность помидоров для рецепта не принципиальна",
+      "qualification": "Положительная оценка условна: нет требования конкретной разновидности",
+      "final_label": "accepted"
+    },
+    {
+      "number": 6,
+      "ingredient_id": "tomato",
+      "product_id": "108500",
+      "user_initial_label": "accepted",
+      "user_basis": "Черри подходят при отсутствии требования конкретной разновидности; количество рассчитывается отдельно",
+      "qualification": "Граммовка не входит в оценку идентичности",
+      "final_label": "accepted"
+    },
+    {
+      "number": 7,
+      "ingredient_id": "milk",
+      "product_id": "76005",
+      "user_initial_label": "accepted",
+      "user_basis": "Прямой ответ пользователя: подходит",
+      "qualification": "",
+      "final_label": "accepted"
+    },
+    {
+      "number": 8,
+      "ingredient_id": "ground_beef",
+      "product_id": "110372",
+      "user_initial_label": "rejected",
+      "user_basis": "Фарш из куриной грудки вместо требуемого говяжьего фарша",
+      "qualification": "Сохранено явное решение не подходит; последующее слово уточнять не превращено в другую метку",
+      "final_label": "rejected"
+    },
+    {
+      "number": 9,
+      "ingredient_id": "ground_beef",
+      "product_id": "21626",
+      "user_initial_label": "rejected",
+      "user_basis": "Фарш из цыпленка вместо говяжьего фарша",
+      "qualification": "",
+      "final_label": "rejected"
+    },
+    {
+      "number": 10,
+      "ingredient_id": "chicken_breast",
+      "product_id": "112055",
+      "user_initial_label": "accepted",
+      "user_basis": "Пользователь склоняется к подходит при условии, что это филе нужной куриной грудки",
+      "qualification": "Условное положительное решение; конкретная часть птицы должна подтверждаться карточкой",
+      "final_label": "accepted"
+    },
+    {
+      "number": 11,
+      "ingredient_id": "rice",
+      "product_id": "118834",
+      "user_initial_label": "review",
+      "user_basis": "Нужно уточнить, подходит ли черный рис требованиям рецепта",
+      "qualification": "",
+      "final_label": "review"
+    },
+    {
+      "number": 12,
+      "ingredient_id": "chicken_breast",
+      "product_id": "34581",
+      "user_initial_label": "review",
+      "user_basis": "Запеченная грудка может не подходить, если по рецепту нужна сырая",
+      "qualification": "Сохранено решение уточнить, а не заменено автоматически на отказ",
+      "final_label": "review"
+    },
+    {
+      "number": 13,
+      "ingredient_id": "tomato",
+      "product_id": "21335",
+      "user_initial_label": "accepted",
+      "user_basis": "Прямой ответ пользователя: подходит",
+      "qualification": "",
+      "final_label": "accepted"
+    },
+    {
+      "number": 14,
+      "ingredient_id": "rice",
+      "product_id": "67492",
+      "user_initial_label": "review",
+      "user_basis": "Уточнить допустимость бризоли: может требоваться только рис",
+      "qualification": "Сохранено решение уточнить, несмотря на различие сухого риса и готового блюда",
+      "final_label": "review"
+    },
+    {
+      "number": 15,
+      "ingredient_id": "rice",
+      "product_id": "121464",
+      "user_initial_label": "accepted",
+      "user_basis": "Круглозерный рис в целом подходит; разновидность при необходимости уточняется по рецепту",
+      "qualification": "Условие о виде риса сохранено отдельно",
+      "final_label": "accepted"
+    },
+    {
+      "number": 16,
+      "ingredient_id": "olive_oil",
+      "product_id": "106091",
+      "user_initial_label": "rejected",
+      "user_basis": "Гель для душа не является пищевым оливковым маслом",
+      "qualification": "",
+      "final_label": "rejected"
+    },
+    {
+      "number": 17,
+      "ingredient_id": "egg",
+      "product_id": "108778",
+      "user_initial_label": "accepted",
+      "user_basis": "Прямой ответ пользователя: подходит",
+      "qualification": "",
+      "final_label": "accepted"
+    },
+    {
+      "number": 18,
+      "ingredient_id": "milk",
+      "product_id": "35895",
+      "user_initial_label": "review",
+      "user_basis": "Уточнить, допускает ли рецепт или пользователь ультрапастеризованное молоко",
+      "qualification": "Это требование к обработке и предпочтениям, а не отрицание коровьего происхождения",
+      "final_label": "review"
+    },
+    {
+      "number": 19,
+      "ingredient_id": "olive_oil",
+      "product_id": "88262",
+      "user_initial_label": "rejected",
+      "user_basis": "Морская капуста в масле не является самостоятельным оливковым маслом",
+      "qualification": "",
+      "final_label": "rejected"
+    },
+    {
+      "number": 20,
+      "ingredient_id": "milk",
+      "product_id": "15433",
+      "user_initial_label": "accepted",
+      "user_basis": "Молоко подходит; требуемую жирность при необходимости уточняют отдельно",
+      "qualification": "Положительная оценка сохранена с условием о жирности",
+      "final_label": "accepted"
+    },
+    {
+      "number": 21,
+      "ingredient_id": "olive_oil",
+      "product_id": "116588",
+      "user_initial_label": "rejected",
+      "user_basis": "Оливки в масле не являются самостоятельным оливковым маслом",
+      "qualification": "",
+      "final_label": "rejected"
+    }
+  ],
+  "clarifications": [
+    {
+      "number": 1,
+      "initial": "accepted",
+      "final": "rejected",
+      "basis": "Пользователь явно подтвердила: отдельный яичный белок не подходит для целого яйца",
+      "received_before_predictions": true
+    }
+  ]
+}

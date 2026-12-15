@@ -6,7 +6,8 @@ from typing import Literal
 from pydantic import Field
 
 from smart_grocery.retail.matching import SPECS, resolve_ingredient
-from smart_grocery.retail.models import PackageQuote, RetailOffer
+from smart_grocery.retail.models import PackageQuote, RetailOffer, NormalizationIssue
+from smart_grocery.retail.requirements import ProductRequirements
 from smart_grocery.retail.measurements import KitchenMeasurement
 from smart_grocery.retail.equivalents import RecipeEquivalent, reference_for_recipe
 from smart_grocery.retail.purchasing import eligibility_reasons, quote_packages
@@ -55,6 +56,9 @@ class PurchasePreview(Model):
     currency: str
     mode: str
     lines: list[PreviewLine]
+    match_reviews: list[NormalizationIssue] = Field(default_factory=list)
+    product_requirements: dict[str, ProductRequirements] = Field(default_factory=dict)
+    recipe_requirement_evidence: list[dict] = Field(default_factory=list)
     catalogue_subtotal: Decimal = Decimal(0)
     catalogue_total: Decimal | None = None
     confirmed_subtotal: Decimal = Decimal(0)
@@ -63,8 +67,22 @@ class PurchasePreview(Model):
     note: str = "Каталожная оценка не подтверждает наличие, аллергенный состав или возможность покупки."
 
 
-def build_purchase_preview(balances, provider, *, currency="RUB", allergies=(), mode="snapshot", now=None, recipe_id=None, measurements=(), use_references=False, inventory_source: InventorySource = "unknown", calculation_context="default", source_choices=(), retail_units=None, reference_overrides=()):
+def build_purchase_preview(balances, provider, *, currency="RUB", allergies=(), mode="snapshot", now=None, recipe_id=None, measurements=(), use_references=False, inventory_source: InventorySource = "unknown", calculation_context="default", source_choices=(), retail_units=None, reference_overrides=(), requirements=None, recipe_requirement_evidence=()):
     """Call once per supported identity; unknown units/food states never trigger search."""
+    if requirements is not None:
+        declared = {resolve_ingredient(k): ProductRequirements.model_validate(v) for k, v in requirements.items()}
+        applied = getattr(provider, 'requirements', {})
+        if any(v != applied.get(k, ProductRequirements()) for k, v in declared.items()):
+            raise ValueError('Purchase preview requirements must match the configured provider')
+        requirements = declared
+    recipe_requirement_evidence = list(recipe_requirement_evidence)
+    applied = getattr(provider, 'requirements', {})
+    for evidence in recipe_requirement_evidence:
+        iid = resolve_ingredient(evidence['ingredient_id'])
+        expected = ProductRequirements.model_validate(evidence['requirements'])
+        actual = ProductRequirements.model_validate(applied.get(iid, {}))
+        if any(getattr(expected, field) != getattr(actual, field) for field in evidence['requirements']):
+            raise ValueError('Recipe requirement evidence must match the configured provider')
     retail_units = dict(retail_units or {})
     if any(key not in SPECS or unit not in ("g", "ml", "pcs") for key, unit in retail_units.items()):
         raise ValueError("Unknown retail identity or package dimension")
@@ -180,6 +198,9 @@ def build_purchase_preview(balances, provider, *, currency="RUB", allergies=(), 
         generated_at=current, recipe_id=recipe_id, inventory_source=inventory_source,
         calculation_context=calculation_context, source_choices=list(source_choices),
         currency=currency, mode=mode, lines=lines,
+        product_requirements=requirements or getattr(provider, "requirements", {}),
+        recipe_requirement_evidence=list(recipe_requirement_evidence),
+        match_reviews=[issue for canonical in cache for issue in getattr(provider, "get_match_reviews", lambda _: [])(canonical)],
         uses_reference_equivalents=any(l.reference_equivalent is not None for l in lines),
         catalogue_subtotal=catalog_sum,
         catalogue_total=catalog_sum if units_valid and all(l.catalogue_quote for l in needed) else None,
@@ -191,6 +212,9 @@ def build_purchase_preview(balances, provider, *, currency="RUB", allergies=(), 
 class ResilientProvider:
     """Snapshot fallback with original timestamps and a circuit breaker after one error."""
     def __init__(self, live, snapshot):
+        if getattr(live, "requirements", {}) != getattr(snapshot, "requirements", {}):
+            raise ValueError("Live and fallback providers must apply the same product requirements")
+        self.requirements = getattr(live, "requirements", {})
         self.live, self.snapshot = live, snapshot
         self.errors, self.sources = {}, {}
         self._circuit_open = False
@@ -209,6 +233,10 @@ class ResilientProvider:
             return self.snapshot.search_products(ingredient_id)
         except ProviderUnavailable:
             return []
+
+    def get_match_reviews(self, ingredient_id):
+        provider = self.snapshot if self.sources.get(ingredient_id) == 'snapshot' else self.live
+        return getattr(provider, 'get_match_reviews', lambda _: [])(ingredient_id)
 
     def close(self):
         self.live.close()

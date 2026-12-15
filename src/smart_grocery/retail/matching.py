@@ -8,6 +8,7 @@ from html import unescape
 import re
 
 from smart_grocery.retail.models import MatchDecision
+from smart_grocery.retail.requirements import ProductRequirements, check_requirements, breast_from_composition
 
 
 def clean_text(value: str) -> str:
@@ -26,15 +27,15 @@ class IngredientSpec:
 
 
 SPECS = {
-    "rice": IngredientSpec("rice", "рис", "g", ("рис", "rice")),
+    "rice": IngredientSpec("rice", "рис", "g", ("рис", "rice"), allowed_processed=("с овощами",)),
     "egg": IngredientSpec("egg", "яйца", "pcs", ("яйцо куриное", "яйца куриные", "egg", "eggs"), ("перепел", "варен")),
     "chicken_breast": IngredientSpec("chicken_breast", "куриная грудка", "g", ("куриная грудка", "chicken breast"), ("на кости", "с костью", "без кожи на кости")),
     "milk": IngredientSpec("milk", "молоко", "ml", ("молоко", "milk"), ("кокос", "миндал", "овсян", "соев", "козье", "сухое", "сгущ")),
     "tomato": IngredientSpec("tomato", "помидоры", "g", ("томаты", "томат", "помидор", "помидоры", "tomato", "tomatoes")),
-    "olive_oil": IngredientSpec("olive_oil", "масло оливковое", "ml", ("масло оливковое", "оливковое масло", "olive oil"), ("спрей", "смесь")),
+    "olive_oil": IngredientSpec("olive_oil", "масло оливковое", "ml", ("масло оливковое", "оливковое масло", "olive oil"), ("смесь",)),
 }
 SPECS.update({
-    "ground_beef": IngredientSpec("ground_beef", "фарш говяжий", "g", ("фарш говяжий", "говяжий фарш", "ground beef"), ("свини", "свин", "курин", "индей", "смесь", "специ")),
+    "ground_beef": IngredientSpec("ground_beef", "фарш говяжий", "g", ("фарш говяжий", "говяжий фарш", "фарш из говядины", "ground beef"), ("свини", "свин", "курин", "куриц", "индей", "баран", "телят", "крол", "конин", "смесь", "специ")),
     "dry_spaghetti": IngredientSpec("dry_spaghetti", "спагетти", "g", ("спагетти", "spaghetti"), ("цельнозер", "безглютен", "без глют", "чечев", "нута", "ц/з", "полб", "рисов", "греч", "готов", "отвар", "том ям", "с соус")),
     "parmesan": IngredientSpec("parmesan", "сыр пармезан", "g", ("пармезан", "parmesan"), ("соус", "смесь", "плавлен")),
     "cheddar": IngredientSpec("cheddar", "сыр чеддер", "g", ("чеддер", "cheddar"), ("соус", "плавлен", "заменител", "свисс")),
@@ -101,19 +102,58 @@ def resolve_ingredient(value: str) -> str:
     raise ValueError("Ingredient is outside the reviewed retail dictionary")
 
 
-def match_product(ingredient_id: str, title: str) -> MatchDecision:
+# The reviewed generic rice ingredient permits brown/wild rice. This is an
+# identity rule, not a claim about cooking time or substitution in every recipe.
+_PLAIN_RICE_BLEND = re.compile(
+    r'смесь риса (?:бурого и дикого|дикого и бурого)'
+    r'(?: \(пакетики\))?(?:,? \d+(?:[.,]\d+)? (?:г|кг|g|kg))?'
+)
+
+
+def _variant_decision(ingredient_id: str, name: str, requirements: ProductRequirements) -> MatchDecision | None:
+    """Run after incompatible/processed forms are rejected; never promote fuzzy hits."""
+    if ingredient_id == "rice" and name.startswith("смесь риса "):
+        if _PLAIN_RICE_BLEND.fullmatch(name):
+            return MatchDecision(status="accepted", method="alias", reason="Смесь бурого и дикого риса без названных добавок")
+        return MatchDecision(status="review", method="rule", reason="Нужно уточнить состав смеси риса и требования рецепта")
+    if ingredient_id == "rice" and re.match(r"рис\b", name) and re.search(r"\b(?:с|со)\s", name):
+        return MatchDecision(status="review", method="rule", reason="Рис с добавками требует проверки состава и рецепта")
+    if ingredient_id == "tomato" and requirements.tomato_variety == "ask" and re.match(r"(?:томаты|помидоры|tomatoes|tomato|cherry tomatoes)\b", name) and re.search(r"\b(?:черри|cherry|мини)\b", name):
+        return MatchDecision(status="review", method="rule", reason="Размер и разновидность томатов нужно согласовать с рецептом")
+    return None
+
+
+def match_product(ingredient_id: str, title: str, *, composition: str | None = None,
+                  requirements: ProductRequirements | None = None) -> MatchDecision:
     spec = SPECS[ingredient_id]
     name = clean_text(title)
     if any(word in name for word in (*[w for w in PROCESSED if w not in spec.allowed_processed], *spec.blocked)):
         return MatchDecision(status="rejected", method="rule", reason="Different ingredient or processed product")
+    requirements = requirements or ProductRequirements()
+    constrained = check_requirements(ingredient_id, title, composition=composition, requirements=requirements)
+    if constrained is not None:
+        return constrained
+    variant = _variant_decision(ingredient_id, name, requirements)
+    if variant is not None:
+        return variant
     if ingredient_id == "chicken_breast":
+        generic_fillet = breast_from_composition(title, composition)
+        if generic_fillet is not None:
+            return generic_fillet
         # Bone-in breast is not a boneless ingredient; do not infer edible yield.
         accepted = "филе" in name and "груд" in name and ("цып" in name or "кур" in name)
     else:
         accepted = False
     for alias in spec.aliases:
         pattern = r"(?<!\w)" + re.escape(clean_text(alias)) + r"(?!\w)"
-        if re.search(pattern, name):
+        match = re.search(pattern, name)
+        if match:
+            if ingredient_id in {"olive_oil", "ground_beef"}:
+                # Ingredient names inside another product are not its identity.
+                if match.start() != 0:
+                    continue
+                if re.search(r"\b(?:с|со|и)\s", name[match.end():]):
+                    return MatchDecision(status="review", method="rule", reason="Дополнительные ингредиенты требуют проверки состава")
             if ingredient_id == "firm_tofu" and not any(word in name for word in ("тверд", "плотн", "firm")):
                 return MatchDecision(status="review", method="rule", reason="Tofu firmness is not stated")
             if ingredient_id != "chicken_breast" or "филе" in name:

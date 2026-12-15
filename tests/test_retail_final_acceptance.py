@@ -1,3 +1,4 @@
+from ui_helpers import navigate
 """Regression checks for the portable purchase result and empty-price states."""
 import csv
 from datetime import datetime, timezone
@@ -103,7 +104,7 @@ def test_recipe_example_and_clear_propagate_inventory_origin_to_export(monkeypat
     monkeypatch.setenv('MOCK_LLM', 'true')
     monkeypatch.setattr(httpx.Client, 'send', lambda *a, **k: pytest.fail('Offline check used network'))
     app = AppTest.from_file(Path(__file__).resolve().parents[1] / 'app.py', default_timeout=30).run()
-    app.radio(key='section').set_value('Товары магазинов').run()
+    navigate(app, 'Товары магазинов')
     app.selectbox(key='retail_recipe').set_value('ml_one_pan_spaghetti').run()
     app.button(key='retail_load_example').click().run()
     assert not app.exception

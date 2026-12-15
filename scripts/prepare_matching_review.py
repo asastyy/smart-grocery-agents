@@ -11,7 +11,7 @@ from evaluate_matching import ROOT, load_labels, load_products
 
 def prepare(template, capture, output):
     products=load_products(capture)
-    source=json.loads(capture.read_text())
+    source=json.loads(capture.read_text(encoding='utf-8'))
     dates={}
     for record in source['records']:
         for content in record.get('response',{}).get('content',[]):
