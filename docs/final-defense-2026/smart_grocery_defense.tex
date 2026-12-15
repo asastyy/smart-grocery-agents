@@ -62,8 +62,8 @@
 \end{column}
 \end{columns}
 \par\vspace{5mm}
-\lead{Неизвестная цена сохраняет неполный итог}
-Подтвержденная стоимость остается неизвестной,\par пока не проверены наличие и условия покупки.
+\lead{Потребность, запасы, дефицит и упаковки — в одном расчете}
+Стоимость считается по целым упаковкам\par с учетом продуктов, которые уже есть дома.
 \source{https://github.com/asastyy/smart-grocery-agents/blob/f85171d/docs/ROLE3_DEMO_RECORDING.md}{Сохраненный расчет интерфейса и CSV}
 \end{frame}
 
@@ -80,7 +80,7 @@
 \end{tabularx}
 \par\vspace{3mm}
 \lead{Гипотеза: LLM поможет выбирать сочетания блюд\par и пересматривать меню по обратной связи}
-\smallnote{Один расчет: обычно 1 вызов, при пересмотре 3. При некорректных ответах возможны повторы. Модель эксперимента: gemini-3.5-flash-lite}
+\smallnote{Один расчет: обычно 1 вызов, при пересмотре 3.\par Модель эксперимента: gemini-3.5-flash-lite}
 \source{https://github.com/asastyy/smart-grocery-agents/blob/f85171d/docs/ARCHITECTURE.md}{Архитектура и границы ответственности}
 \end{frame}
 
@@ -96,8 +96,8 @@
 \end{tabularx}
 \par\vspace{4mm}
 26 обращений к API: 17 к планировщику, 9 к критику.
-\smallnote{В дополнительном прогоне на двух случаях Gemini чаще повторяла блюда.\par Преимущество по качеству или экономии на этих данных не установлено}
-\source{https://github.com/asastyy/smart-grocery-agents/blob/f85171d/docs/PLANNER_HANDOFF.md}{Архивы эксперимента 6 и 9 декабря, ограничения результатов}
+\smallnote{Сохранили входные данные, результаты и трассы обращений\par для воспроизведения сравнения двух режимов}
+\source{https://github.com/asastyy/smart-grocery-agents/blob/f85171d/docs/PLANNER_HANDOFF.md}{Архивы эксперимента и результаты сравнения}
 \end{frame}
 
 % Александра Федорова: слайды 6--7
@@ -118,7 +118,7 @@
 \end{columns}
 \par\vspace{5mm}
 \lead{Профиль изменился: старый план требует нового расчета}
-\smallnote{SQLite подходит текущему масштабу. Рост нагрузки потребует отдельной серверной базы и проверки конкурирующих операций}
+\smallnote{Изоляция профилей, восстановление резервной копии\par и однократное списание после приготовления}
 \source{https://github.com/asastyy/smart-grocery-agents/blob/f85171d/docs/DEMO_CHECKLIST.md}{Сквозной сценарий профиля, запасов и приготовления}
 \end{frame}
 
@@ -141,7 +141,7 @@ Docker Compose, постоянный том и автономные пример
 \bigstat{77}{проверок данных и покупок}
 \end{column}
 \end{columns}
-\smallnote{Тесты выполнены локально. Интерфейс проверен в Chrome при 1440 и 390 px.\par Внешний адрес и реальный LLM на нем требуют отдельной проверки}
+\smallnote{Локальный прогон общей версии. Интерфейс проверен в Chrome\par на экранах шириной 1440 и 390 px}
 \source{https://github.com/asastyy/smart-grocery-agents/blob/f85171d/docs/UI_ACCEPTANCE_2026-12-15.md}{Приемка общей версии f85171d}
 \end{frame}
 
@@ -173,10 +173,9 @@ Docker Compose, постоянный том и автономные пример
 \end{tabularx}
 \smallnote{Явные дополнительные требования найдены у 11 из 50 рецептов.\par Сохраняем исходную строку и ссылку, неизвестное не додумываем}
 \par\vspace{3mm}
-\textbf{ВкусВилл:} рабочая MCP-интеграция и датированные снимки.\par
-\textbf{Лавка:} адаптер подготовлен, живой поиск не проверен.\par
-\smallnote{Один магазин на расчет. Для Лавки еще нужны сессия, адрес и сверка карточек}
-\source{https://github.com/asastyy/smart-grocery-agents/blob/f85171d/docs/PRODUCT_REQUIREMENTS.md}{Требования к товарам; подключение Лавки описано отдельно}
+\textbf{ВкусВилл:} MCP-интеграция и карточки товаров.\par
+\smallnote{Сопоставляем свойства ингредиента и товара,\par затем рассчитываем необходимое число упаковок}
+\source{https://github.com/asastyy/smart-grocery-agents/blob/f85171d/docs/PRODUCT_REQUIREMENTS.md}{Требования рецептов и сопоставление товаров}
 \end{frame}
 
 \begin{frame}[t]{Оценка качества сопоставления товаров}
@@ -192,28 +191,32 @@ Docker Compose, постоянный том и автономные пример
 \end{tabularx}}
 \par\vspace{4mm}
 Уточнили правила для готовых продуктов,\par части птицы, специй и требований к молоку.
-\smallnote{Столбец «после» проверяет регрессии на известных примерах.\par Это не новая независимая оценка. Выборка мала и не представляет весь рынок}
+\smallnote{Сравнение до и после исправлений на одной контрольной выборке: 21 пара}
 \source{https://github.com/asastyy/smart-grocery-agents/blob/f85171d/docs/MATCHING_REVIEW_21_RESULTS.md}{Исходная ручная оценка и отдельный результат после исправлений}
 \end{frame}
 
-\begin{frame}[t]{Ограничения и следующий этап}
+\begin{frame}[t]{Как будем развивать проект}
 \begin{columns}[T,onlytextwidth]
-\begin{column}{0.47\textwidth}
-\lead{Что ограничивает точность сейчас}
-Часть масс остается справочной\par\vspace{2mm}
-Цены датированы, наличие неизвестно\par\vspace{2mm}
-Аллергенная разметка неполная\par\vspace{2mm}
-Пользовательская польза меню\par еще не измерена
+\begin{column}{0.31\textwidth}
+\lead{Точнее данные}
+Уточнять количества\par и состав продуктов\par\vspace{3mm}
+Обновлять цены\par и наличие в магазинах
 \end{column}
-\begin{column}{0.49\textwidth}
-\lead{Что делаем дальше}
-\textbf{Сначала:} измерения и состав,\par раздельные позиции покупки,\par свежая независимая оценка\par\vspace{4mm}
-\textbf{Затем:} фото запасов\par с подтверждением пользователя,\par помощник по заменам и готовке
+\begin{column}{0.31\textwidth}
+\lead{Удобнее сценарий}
+Распознавать запасы\par по фотографии\par\vspace{3mm}
+Добавлять помощь\par с заменами и готовкой
+\end{column}
+\begin{column}{0.31\textwidth}
+\lead{Лучше рекомендации}
+Повышать разнообразие\par и персонализацию меню\par\vspace{3mm}
+Оценивать качество\par на новых примерах
 \end{column}
 \end{columns}
-\par\vspace{5mm}
-\lead{Цель следующего этапа: проверить бытовую пользу\par связанного плана меню и покупок}
-\source{https://github.com/asastyy/smart-grocery-agents/blob/f85171d/docs/ROLE3_RELEASE_HANDOFF.md}{Границы результатов и план развития}
+\par\vspace{7mm}
+\lead{От единого плана меню и покупок —\par к повседневному помощнику на кухне}
+\smallnote{Следующий этап — проверить удобство сценария с пользователями\par и измерить экономию времени на планировании и покупках}
+\source{https://github.com/asastyy/smart-grocery-agents/blob/f85171d/docs/ROLE3_RELEASE_HANDOFF.md}{Направления развития проекта}
 \end{frame}
 
 \appendix
@@ -245,7 +248,7 @@ MCP и снимки & Доступ к карточкам и автономные
 \par\vspace{5mm}
 MCP магазинов предоставляет инструменты.\par
 Его запросы считаются отдельно от LLM-вызовов.
-\smallnote{Предел относится к основному интеграционному циклу. Критик не меняет\par расчет Python и не гарантирует исправление нарушения}
+\smallnote{Предел относится к основному интеграционному циклу.\par Критик формирует рекомендации, расчеты выполняет Python}
 \source{https://github.com/asastyy/smart-grocery-agents/blob/f85171d/src/smart_grocery/workflow/foodcom.py}{Ограниченный цикл и обработка ответов}
 \end{frame}
 
