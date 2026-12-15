@@ -210,7 +210,7 @@ def _inventory_form(
 
 def _calculate_menu(store: HouseholdStore, household: Household, recipes: list[Recipe]) -> None:
     st.subheader("Планирование")
-    
+
     last = household.latest_plan
     last_plan = last.result.plan if last else None
     breakfast = last_plan and any(meal.slot == "breakfast" for meal in last_plan.meals)
@@ -274,7 +274,7 @@ def render_profile_and_pantry() -> None:
     for recipe in recipes:
         for item in recipe.ingredients:
             ingredient_units.setdefault(item.ingredient_id, set()).add(item.unit)
-    
+
     profile_col, inventory_col = st.columns(2)
     with profile_col:
         _profile_form(store, household.profile)

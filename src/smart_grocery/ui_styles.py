@@ -60,10 +60,10 @@ def apply_styles() -> None:
         .sg-badge-confirmed { background: #E8F5E9; color: #2E7D32; border: 1px solid #A5D6A7; }
         .sg-badge-estimate { background: #FFF8E1; color: #8D6E00; border: 1px solid #FFE082; }
         .sg-badge-review { background: #FCE4EC; color: #AD1457; border: 1px solid #F48FB1; }
-        
-        
-        
-        
+
+
+
+
         /* === 1. СЕГМЕНТИРОВАННЫЙ КОНТРОЛЬ (Верхнее меню и Дни) === */
         div[data-testid="stRadio"] > div[role="radiogroup"] {
             display: flex;
@@ -90,14 +90,14 @@ def apply_styles() -> None:
         div[data-testid="stRadio"] > div[role="radiogroup"] label:last-child {
             border-right: none;
         }
-        
+
         /* Скрываем стандартные кружочки и все их внутренние обертки */
         div[data-testid="stRadio"] div[data-baseweb="radio"] > div:first-child,
         div[data-testid="stRadio"] div[role="presentation"],
         div[data-testid="stRadio"] input[type="radio"] + div {
             display: none !important;
         }
-        
+
         /* АКТИВНАЯ ЯЧЕЙКА: Принудительно делаем ВЕСЬ текст белым */
         div[data-testid="stRadio"] > div[role="radiogroup"] label:has(input:checked) {
             background-color: var(--accent) !important;
@@ -106,7 +106,7 @@ def apply_styles() -> None:
             color: #FFFFFF !important; /* Применяем белый цвет ко всем вложенным тегам (p, span, div) */
             font-weight: 600 !important;
         }
-        
+
         /* Наведение на неактивные кнопки */
         div[data-testid="stRadio"] > div[role="radiogroup"] label:hover:not(:has(input:checked)) {
             background-color: var(--soft);
@@ -127,7 +127,7 @@ def apply_styles() -> None:
             transition: all 0.2s ease;
             min-width: 180px; /* Задаем минимальную ширину для всех кнопок */
         }
-        
+
         /* Принудительно делаем текст внутри обычных кнопок белым (на случай вложенности) */
         div[data-testid="stButton"] > button *,
         div[data-testid="stFormSubmitButton"] > button *,
@@ -142,8 +142,8 @@ def apply_styles() -> None:
             border-color: #1B5E20 !important;
             color: #FFFFFF !important;
         }
-    
-        
+
+
         /* Защита полей ввода (Number Input) от глобальных стилей кнопок */
         div[data-testid="stNumberInput"] button {
             background-color: transparent !important;
@@ -151,14 +151,14 @@ def apply_styles() -> None:
             border: none !important;
             min-width: unset !important;
         }
-    
-        
-        
+
+
+
         /* === Скрываем кнопки +/- ТОЛЬКО у поля "Бюджет, ₽" === */
         div[data-testid="stNumberInput"]:has(input[aria-label="Бюджет, ₽"]) button {
             display: none !important;
         }
-        
+
         /* Для поля "Бюджет" делаем поле шире, так как кнопки исчезли */
         div[data-testid="stNumberInput"]:has(input[aria-label="Бюджет, ₽"]) input {
             padding-right: 10px !important; /* убираем лишний отступ справа */
@@ -176,7 +176,7 @@ def apply_styles() -> None:
             color: #FFFFFF !important;
             border-color: var(--accent) !important;
         }
-    
+
         /* Let navigation and actions fit narrow screens without hiding controls. */
         div[data-testid="stRadio"] > div[role="radiogroup"] {
             flex-wrap: wrap;
