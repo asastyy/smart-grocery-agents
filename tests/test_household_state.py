@@ -121,24 +121,27 @@ def test_main_screen_restores_saved_stock_and_plan(tmp_path, monkeypatch):
     monkeypatch.setenv("GROCERY_DEMO_ONLY", "false")
     monkeypatch.setenv("MOCK_LLM", "true")
     app = AppTest.from_file(ROOT / "app.py", default_timeout=30).run()
-    assert app.radio(key="section").value == "Мой план"
+    assert app.radio(key="section").value == "1. Профиль и запасы"
     app.button(key="household_create").click().run()
     key = app.session_state["household_new_key"]
     app.selectbox(key="household_ingredient").select("carrot").run()
     next(widget for widget in app.number_input if widget.label == "Количество").set_value(300.0)
     app.button(key="household_add").click().run()
     assert "300" in app.dataframe[0].value.iloc[0]["Количество"]
-    app.slider(key="household_days").set_value(1)
+    app.radio(key="section").set_value("2. Меню").run()
+    app.radio(key="household_days").set_value(1)
     app.button(key="household_plan").click().run()
     assert not app.exception
-    assert any(heading.value == "Последнее меню" for heading in app.subheader)
+    assert any(heading.value == "Ваше меню" for heading in app.subheader)
 
     fresh_session = AppTest.from_file(ROOT / "app.py", default_timeout=30).run()
     fresh_session.text_input(key="household_access_key").set_value(key)
     fresh_session.button(key="household_enter").click().run()
     assert not fresh_session.exception
     assert "300" in fresh_session.dataframe[0].value.iloc[0]["Количество"]
-    assert any(heading.value == "Последнее меню" for heading in fresh_session.subheader)
+    fresh_session.radio(key="section").set_value("2. Меню").run()
+    assert any(heading.value == "Ваше меню" for heading in fresh_session.subheader)
+    fresh_session.radio(key="section").set_value("1. Профиль и запасы").run()
     fresh_session.button(key="household_sign_out").click().run()
     assert not fresh_session.exception and not fresh_session.dataframe
 

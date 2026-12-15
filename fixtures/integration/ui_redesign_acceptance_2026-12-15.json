@@ -1,0 +1,36 @@
+{
+  "checked_date": "2026-12-15",
+  "original_pr": 16,
+  "original_head": "b46cbb1101362b46b008dc5ab412f3b35de25745",
+  "integration_base": "bdfdfc58daff6256bcd6d4afdea9c82acdcf25d1",
+  "tests_passed": 676,
+  "new_ui_regression_tests": 12,
+  "retail_acceptance_checks": 77,
+  "browser": {
+    "name": "Chrome",
+    "widths": [
+      1440,
+      390
+    ],
+    "javascript_errors": [],
+    "mobile_horizontal_overflow": false,
+    "screenshots": 6
+  },
+  "synthetic_recipe": {
+    "base_servings": 4,
+    "base_carrot_g": 300,
+    "selected_servings": 2,
+    "displayed_carrot_g": 150,
+    "deducted_carrot_g": 150
+  },
+  "local_start_without_pythonpath": true,
+  "demo_only_avoids_profiles_and_sqlite": true,
+  "profile_change_blocks_saved_menu_and_cooking": true,
+  "inventory_change_warning": true,
+  "tiny_quantity_display": "0,04",
+  "tiny_quantity_csv": "0.04",
+  "physical_cooking": "not_performed",
+  "real_user_data_used": false,
+  "live_lavka_verified": false,
+  "external_deployment_verified": false
+}

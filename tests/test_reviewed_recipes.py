@@ -1,3 +1,4 @@
+from ui_helpers import navigate
 """Acceptance checks for the first 50 source-audited planning recipes."""
 import json
 from decimal import Decimal
@@ -154,11 +155,11 @@ def test_tampered_source_or_missing_required_ingredient_fails_closed(tmp_path):
 def test_reviewed_catalog_and_allergy_stop_in_streamlit(monkeypatch):
     monkeypatch.setenv('MOCK_LLM', 'true')
     app = AppTest.from_file(ROOT / 'app.py', default_timeout=30).run()
-    app.radio(key='section').set_value('Каталог рецептов').run()
+    navigate(app, 'Каталог рецептов')
     app.radio(key='catalog_dataset').set_value('Подготовленные 50').run()
     assert not app.exception and app.dataframe
     assert any('не подтвержден' in c.value for c in app.caption)
-    app.radio(key='section').set_value('Демо: профиль и запасы').run()
+    navigate(app, 'Демо: профиль и запасы')
     app.selectbox(key='sprint_recipe_source').set_value('Рецепты с проверенными данными · 50').run()
     app.button(key='sprint_submit').click().run()
     assert not app.exception and not app.metric

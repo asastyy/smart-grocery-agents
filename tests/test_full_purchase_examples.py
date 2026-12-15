@@ -1,3 +1,4 @@
+from ui_helpers import navigate
 import json
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -88,7 +89,7 @@ def test_control_ui_ignores_saved_stock_and_keeps_normal_mode_separate(monkeypat
     monkeypatch.setenv('MOCK_LLM','true')
     monkeypatch.setattr(httpx.Client,'send',lambda *a,**k:pytest.fail('Offline UI used network'))
     app=AppTest.from_file(ROOT/'app.py',default_timeout=30).run()
-    app.radio(key='section').set_value('Товары магазинов').run()
+    navigate(app, 'Товары магазинов')
     app.selectbox(key='retail_recipe').set_value('ml_skillet_mac_and_cheese').run()
     app.button(key='retail_load_example').click().run()
     preview = app.session_state['recipe_purchase_cache']['preview']

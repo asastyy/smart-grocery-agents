@@ -53,7 +53,7 @@ def render_retail_demo():
     if offers:
         timestamp = min(offer.retrieved_at for offer in offers)
         st.caption(f"{'Свежий запрос' if current['mode'] == 'live' else 'Сохраненный снимок'} · {timestamp:%d.%m.%Y %H:%M} UTC")
-    st.warning("Без адресного наличия и подтвержденных аллергенов предложения требуют проверки. Расчет ниже — оценка по каталогу.")
+    st.markdown('<span class="sg-badge sg-badge-estimate">оценка</span> Без адресного наличия и подтвержденных аллергенов. Расчет ниже — оценка по каталогу.', unsafe_allow_html=True)
     if not offers:
         st.info("В этом снимке нет товаров с подтвержденным размером подходящей упаковки.")
     rows, export = [], []

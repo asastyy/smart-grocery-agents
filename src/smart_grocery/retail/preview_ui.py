@@ -5,6 +5,7 @@ import json
 from decimal import Decimal
 import streamlit as st
 
+from smart_grocery.formatting import format_quantity
 from smart_grocery.retail.export import preview_csv, preview_rows, review_message
 from smart_grocery.retail.preview import ResilientProvider, UnaggregatedNeeds, build_purchase_preview
 from smart_grocery.retail.snapshot import expanded_snapshot_provider
@@ -152,9 +153,14 @@ def render_purchase_preview(balances, *, allergies=(), currency='RUB', key='purc
     columns = ['Ингредиент', 'Способ расчета массы', 'Докупить', 'Единица', 'Товар', 'Упаковок', 'Каталожная оценка', 'Проверка']
     display_rows = [{key: row[key] for key in columns} for row in rows]
     for row in display_rows:
-        row['Докупить'] = f"{Decimal(row['Докупить']):.3f}".rstrip('0').rstrip('.').replace('.', ',')
+        if row['Докупить'] is not None:
+            row['Докупить'] = format_quantity(row['Докупить'])
+        row['Упаковок'] = str(row['Упаковок']) if row['Упаковок'] is not None else '—'
+        for key, value in row.items():
+            if value is None:
+                row[key] = '—'
     st.dataframe(display_rows, hide_index=True,
-                 column_config={"Упаковок": st.column_config.NumberColumn("Упаковок", format="%d")})
+                 column_config={"Упаковок": st.column_config.TextColumn("Упаковок", width="small")})
     with st.expander('Товары, даты и источники цен'):
         details = ['Ингредиент', 'Товар', 'Размер упаковки', 'Единица упаковки', 'Цена упаковки', 'Дата предложения UTC', 'Источник', 'Ссылка', 'Состав из карточки', 'Количество для магазина', 'Единица магазина', 'Основание перевода', 'Дата измерения UTC', 'Аллергены: текст карточки', 'Справочник массы', 'Дата справочника UTC', 'Справочная масса, г', 'Справочный объем, мл', 'Проверка', 'Происхождение запасов', 'product_id', 'Магазин', 'Наличие', 'Область проверки наличия']
         detail_rows = []

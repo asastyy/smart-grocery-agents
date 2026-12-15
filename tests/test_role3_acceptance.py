@@ -1,3 +1,4 @@
+from ui_helpers import navigate
 from datetime import datetime, timedelta, timezone
 from decimal import Decimal
 import csv
@@ -107,7 +108,7 @@ def test_ui_demo_load_and_clear_use_same_calculator_without_hiding_unknowns(monk
     monkeypatch.setenv('MOCK_LLM','true')
     monkeypatch.setattr(httpx.Client,'send',lambda *a,**kw:pytest.fail('Offline UI used network'))
     app=AppTest.from_file(ROOT/'app.py',default_timeout=30).run()
-    app.radio(key='section').set_value('Товары магазинов').run()
+    navigate(app, 'Товары магазинов')
     app.selectbox(key='retail_recipe').set_value('ml_one_pan_spaghetti').run()
     app.button(key='retail_load_example').click().run()
     assert not app.exception
@@ -130,7 +131,7 @@ def test_ui_demo_load_and_clear_use_same_calculator_without_hiding_unknowns(monk
 def test_ui_displays_missing_prices_when_no_purchase_lines_are_priced(monkeypatch):
     monkeypatch.setattr(httpx.Client, 'send', lambda *args, **kwargs: pytest.fail('Offline demo used network'))
     app = AppTest.from_file(ROOT / 'app.py', default_timeout=30).run()
-    app.radio(key='section').set_value('Товары магазинов').run()
+    navigate(app, 'Товары магазинов')
     app.selectbox(key='retail_recipe').set_value('ml_zucchini_pizza_boats').run()
     app.checkbox(key='retail_recipe_references').uncheck().run()
 

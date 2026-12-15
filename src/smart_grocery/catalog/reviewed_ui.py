@@ -107,7 +107,7 @@ def render_reviewed_catalog():
     st.caption("Шаги изложены по-русски для выбранного варианта. Количества берите из списка на нужное число порций; температура и время относятся к исходной партии.")
     for step, text in enumerate(recipe.instructions or [], 1):
         st.write(f"{step}. {text}")
-    st.warning("При любой активной аллергии рецепт не допускается в планирование: маркировка продуктов и перекрестный контакт не проверены.")
+    st.warning('При любой активной аллергии рецепт не допускается в планирование: маркировка продуктов и перекрестный контакт не проверены.')
     st.link_button("Источник: MedlinePlus", row["source"])
     with st.expander("Основания проверки и изменения"):
         st.json({"timing": row["timing"], "potential_allergens": row["potential_allergens"], "review": row["review"]})
