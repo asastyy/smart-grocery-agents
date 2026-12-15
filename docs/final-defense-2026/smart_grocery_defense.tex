@@ -1,0 +1,266 @@
+% Compile with XeLaTeX or Tectonic. Main talk: frames 1--11; appendix: 12--14.
+\documentclass[aspectratio=169,11pt]{beamer}
+\usepackage{deck-style}
+\title{Smart Grocery Agents}
+\date{18 декабря 2026}
+\begin{document}
+\bodytext
+
+% Максим Афонин: слайды 1--3
+\section{Интерфейс и сценарий}
+\begin{frame}[t]{Smart Grocery Agents}
+\par\vspace{3mm}
+{\fontsize{20}{23}\selectfont\bfseries Меню и покупки с учетом\par домашних запасов\par}
+\par\vspace{4mm}
+Пользователь задает остатки, бюджет и время.\par
+Сервис составляет меню по дням и рассчитывает,\par
+какие продукты и в каких упаковках нужно докупить.
+\par\vspace{5mm}
+\lead{Ценность: один связанный план для меню и покупок}
+\smallnote{После первого MVP добавили проверенные рецепты, данные магазина,\par сохранение состояния и оценку качества подбора}
+\vfill
+{\fontsize{7.6}{10}\selectfont\color{Muted}Максим Афонин \quad Маргарита Уразметова\par Александра Федорова \quad Анастасия Сергеева}
+\end{frame}
+
+\begin{frame}[t]{Четыре шага в интерфейсе}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.61\textwidth}
+\includegraphics[width=\linewidth,height=47mm,keepaspectratio,trim=215bp 120bp 215bp 235bp,clip]{assets/ui-menu.png}
+\end{column}
+\begin{column}{0.35\textwidth}
+\lead{1. Профиль и запасы}
+Сохранение настроек и остатков\par\vspace{2mm}
+\lead{2. Меню}
+План по дням и приемам пищи\par\vspace{2mm}
+\lead{3. Покупки}
+Дефицит и предложения магазина\par\vspace{2mm}
+\lead{4. Приготовление}
+Порции, инструкция и списание
+\end{column}
+\end{columns}
+\smallnote{Каталог и контрольные примеры доступны отдельно. Экран показывает учебный профиль}
+\source{https://github.com/asastyy/smart-grocery-agents/blob/f85171d/docs/UI_ACCEPTANCE_2026-12-15.md}{Приемка интерфейса, 15 декабря}
+\end{frame}
+
+\begin{frame}[t]{Пример расчета покупок}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.64\textwidth}
+\begin{tabularx}{\linewidth}{@{}X r r@{}}
+\toprule
+\textbf{Продукт} & \textbf{Упаковок} & \textbf{Сумма, руб.}\\\midrule
+Сухие спагетти & 1 & 90\\
+Говяжий фарш & 1 & 383\\
+Пармезан & 1 & 236\\
+Сахар & 1 & 145\\\bottomrule
+\end{tabularx}
+\end{column}
+\begin{column}{0.30\textwidth}
+\bigstat{854 руб.}{каталожная оценка\par на две порции}
+\par\vspace{4mm}
+Домашние запасы уже учтены\par
+\smallnote{Учебные остатки, датированные цены, часть масс справочная}
+\end{column}
+\end{columns}
+\par\vspace{5mm}
+\lead{Неизвестная цена сохраняет неполный итог}
+Подтвержденная стоимость остается неизвестной,\par пока не проверены наличие и условия покупки.
+\source{https://github.com/asastyy/smart-grocery-agents/blob/f85171d/docs/ROLE3_DEMO_RECORDING.md}{Сохраненный расчет интерфейса и CSV}
+\end{frame}
+
+% Маргарита Уразметова: слайды 4--5
+\section{Планировщик и эксперимент}
+\begin{frame}[t]{Две роли Gemini и проверка Python}
+\begin{tabularx}{\linewidth}{@{}p{29mm}p{30mm}X@{}}
+\toprule
+\textbf{Этап} & \textbf{Кто выполняет} & \textbf{Результат}\\\midrule
+Отбор рецептов & Python & Допустимые кандидаты по профилю\\
+Планировщик & Gemini & Меню из существующих ID рецептов\\
+Проверка & Python & Порции, запасы, стоимость и нарушения\\
+Критик & Gemini & Рекомендации для повторного планирования\\\bottomrule
+\end{tabularx}
+\par\vspace{3mm}
+\lead{Гипотеза: LLM поможет выбирать сочетания блюд\par и пересматривать меню по обратной связи}
+\smallnote{Один расчет: обычно 1 вызов, при пересмотре 3. При некорректных ответах возможны повторы. Модель эксперимента: gemini-3.5-flash-lite}
+\source{https://github.com/asastyy/smart-grocery-agents/blob/f85171d/docs/ARCHITECTURE.md}{Архитектура и границы ответственности}
+\end{frame}
+
+\begin{frame}[t]{Сравнение Gemini и алгоритма}
+\lead{13 сценариев, одинаковые входы и кандидаты}
+\par\vspace{2mm}
+\begin{tabularx}{\linewidth}{@{}X c c@{}}
+\toprule
+\textbf{Статус бюджета} & \textbf{Алгоритм} & \textbf{Gemini}\\\midrule
+В пределах бюджета & 5 & 5\\
+Выше бюджета & 1 & 1\\
+Недостаточно данных & 7 & 7\\\bottomrule
+\end{tabularx}
+\par\vspace{4mm}
+26 обращений к API: 17 к планировщику, 9 к критику.
+\smallnote{В дополнительном прогоне на двух случаях Gemini чаще повторяла блюда.\par Преимущество по качеству или экономии на этих данных не установлено}
+\source{https://github.com/asastyy/smart-grocery-agents/blob/f85171d/docs/PLANNER_HANDOFF.md}{Архивы эксперимента 6 и 9 декабря, ограничения результатов}
+\end{frame}
+
+% Александра Федорова: слайды 6--7
+\section{Хранение и общая сборка}
+\begin{frame}[t]{Состояние пользователя между запусками}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.48\textwidth}
+\lead{Что сохраняем в SQLite}
+Профиль и ограничения питания\par\vspace{2mm}
+Партии продуктов и сроки годности\par\vspace{2mm}
+Последнее меню\par\vspace{2mm}
+Отметки приготовления
+\end{column}
+\begin{column}{0.48\textwidth}
+\includegraphics[width=\linewidth,height=34mm,keepaspectratio,trim=215bp 130bp 565bp 440bp,clip]{assets/ui-cooking.png}
+\smallnote{Учебный пример: порции и списание}
+\end{column}
+\end{columns}
+\par\vspace{5mm}
+\lead{Профиль изменился: старый план требует нового расчета}
+\smallnote{SQLite подходит текущему масштабу. Рост нагрузки потребует отдельной серверной базы и проверки конкурирующих операций}
+\source{https://github.com/asastyy/smart-grocery-agents/blob/f85171d/docs/DEMO_CHECKLIST.md}{Сквозной сценарий профиля, запасов и приготовления}
+\end{frame}
+
+\begin{frame}[t]{Инженерные решения и приемка}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.56\textwidth}
+\begin{tabularx}{\linewidth}{@{}X@{}}
+\toprule
+\textbf{Общие границы модулей}\\
+Pydantic проверяет структуры и допустимые ID\\\midrule
+\textbf{Ограниченный процесс}\\
+До двух попыток, тайм-ауты и алгоритмический резерв\\\midrule
+\textbf{Воспроизводимый запуск}\\
+Docker Compose, постоянный том и автономные примеры\\\bottomrule
+\end{tabularx}
+\end{column}
+\begin{column}{0.38\textwidth}
+\bigstat{676}{автотестов общей версии}
+\par\vspace{4mm}
+\bigstat{77}{проверок данных и покупок}
+\end{column}
+\end{columns}
+\smallnote{Тесты выполнены локально. Интерфейс проверен в Chrome при 1440 и 390 px.\par Внешний адрес и реальный LLM на нем требуют отдельной проверки}
+\source{https://github.com/asastyy/smart-grocery-agents/blob/f85171d/docs/UI_ACCEPTANCE_2026-12-15.md}{Приемка общей версии f85171d}
+\end{frame}
+
+% Анастасия Сергеева: слайды 8--11
+\section{Данные, магазины и качество}
+\begin{frame}[t]{Каталог и выборка для планирования}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.56\textwidth}
+\bigstat{522\,798}{записей Food.com и Wikibooks\par в полной базе поиска}
+\smallnote{8\,681 рецепт в автономной поставке}
+\end{column}
+\begin{column}{0.38\textwidth}
+\bigstat{50}{рецептов MedlinePlus\par с проверенными данными}
+\end{column}
+\end{columns}
+\par\vspace{4mm}
+Для выборки сверили ингредиенты и инструкции,\par количества, порции, единицы, время и источник.
+\smallnote{Исправления хранятся отдельно от исходных данных. При активной аллергии\par неподтвержденный состав блокирует выбор рецепта}
+\source{https://github.com/asastyy/smart-grocery-agents/blob/f85171d/docs/REVIEWED_RECIPES.md}{Проверка рецептов и основания исправлений}
+\end{frame}
+
+\begin{frame}[t]{Товар должен соответствовать рецепту}
+\begin{tabularx}{\linewidth}{@{}p{31mm}X >{\raggedright\arraybackslash}p{35mm}@{}}
+\toprule
+\textbf{Из рецепта} & \textbf{Карточка товара} & \textbf{Проверка свойства}\\\midrule
+Молоко 1\% & Молоко 3,2\% & Не соответствует\\
+Молоко 1\% & Жирность не указана & Нужно уточнить\\
+Обезжиренное молоко & Молоко 1\% & Не соответствует\\\bottomrule
+\end{tabularx}
+\smallnote{Явные дополнительные требования найдены у 11 из 50 рецептов.\par Сохраняем исходную строку и ссылку, неизвестное не додумываем}
+\par\vspace{3mm}
+\textbf{ВкусВилл:} рабочая MCP-интеграция и датированные снимки.\par
+\textbf{Лавка:} адаптер подготовлен, живой поиск не проверен.\par
+\smallnote{Один магазин на расчет. Для Лавки еще нужны сессия, адрес и сверка карточек}
+\source{https://github.com/asastyy/smart-grocery-agents/blob/f85171d/docs/PRODUCT_REQUIREMENTS.md}{Требования к товарам; подключение Лавки описано отдельно}
+\end{frame}
+
+\begin{frame}[t]{Оценка качества сопоставления товаров}
+\lead{21 новая пара, ручная оценка до изменения правил}
+\par\vspace{2mm}
+{\fontsize{10}{12}\selectfont
+\begin{tabularx}{\linewidth}{@{}X >{\raggedright\arraybackslash}p{39mm}p{39mm}@{}}
+\toprule
+\textbf{Метрика} & \textbf{До изменений} & \textbf{После, те же пары}\\\midrule
+Совпадение трех классов & 14/21 = 66,7\% & 15/21 = 71,4\%\\
+Подтверждено среди принятых & 6/10 = 60\% & 6/8 = 75\%\\
+Ошибочно принято & 4 & 2\\\bottomrule
+\end{tabularx}}
+\par\vspace{4mm}
+Уточнили правила для готовых продуктов,\par части птицы, специй и требований к молоку.
+\smallnote{Столбец «после» проверяет регрессии на известных примерах.\par Это не новая независимая оценка. Выборка мала и не представляет весь рынок}
+\source{https://github.com/asastyy/smart-grocery-agents/blob/f85171d/docs/MATCHING_REVIEW_21_RESULTS.md}{Исходная ручная оценка и отдельный результат после исправлений}
+\end{frame}
+
+\begin{frame}[t]{Ограничения и следующий этап}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.47\textwidth}
+\lead{Что ограничивает точность сейчас}
+Часть масс остается справочной\par\vspace{2mm}
+Цены датированы, наличие неизвестно\par\vspace{2mm}
+Аллергенная разметка неполная\par\vspace{2mm}
+Пользовательская польза меню\par еще не измерена
+\end{column}
+\begin{column}{0.49\textwidth}
+\lead{Что делаем дальше}
+\textbf{Сначала:} измерения и состав,\par раздельные позиции покупки,\par свежая независимая оценка\par\vspace{4mm}
+\textbf{Затем:} фото запасов\par с подтверждением пользователя,\par помощник по заменам и готовке
+\end{column}
+\end{columns}
+\par\vspace{5mm}
+\lead{Цель следующего этапа: проверить бытовую пользу\par связанного плана меню и покупок}
+\source{https://github.com/asastyy/smart-grocery-agents/blob/f85171d/docs/ROLE3_RELEASE_HANDOFF.md}{Границы результатов и план развития}
+\end{frame}
+
+\appendix
+\section{Дополнительные материалы}
+\setbeamertemplate{footline}{\hspace{9mm}\usebeamerfont{footline}Дополнительные материалы\hfill\insertframenumber\hspace{9mm}\vspace{3mm}}
+\begin{frame}[t]{Альтернативы технических решений}
+\par
+{\fontsize{10}{12}\selectfont
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{28mm}>{\raggedright\arraybackslash}p{48mm}>{\raggedright\arraybackslash}p{48mm}@{}}
+\toprule
+\textbf{Решение} & \textbf{Мотивация} & \textbf{Альтернатива}\\\midrule
+Цикл на Python & Мало ветвлений, ограниченное число попыток & LangGraph при длительных задачах и паузах\\
+Расчеты вне LLM & Точные количества, деньги и проверяемые нарушения & Оптимизатор для строгой минимизации стоимости\\
+SQLite & Простое постоянное хранение в текущем масштабе & Серверная БД при росте нагрузки\\
+MCP и снимки & Доступ к карточкам и автономные проверки & Свежие адресные запросы для текущего наличия\\\bottomrule
+\end{tabular}}
+\source{https://github.com/asastyy/smart-grocery-agents/blob/f85171d/docs/ARCHITECTURE.md}{Архитектурные решения}
+\end{frame}
+
+\begin{frame}[t]{Число вызовов агентов}
+\begin{tabularx}{\linewidth}{@{}X c c c@{}}
+\toprule
+\textbf{Один расчет} & \textbf{Планировщик} & \textbf{Критик} & \textbf{Всего}\\\midrule
+Меню прошло проверку & 1 & 0 & 1\\
+Есть пересмотр меню & 2 & 1 & 3\\
+Предел с повторами ответа & 4 & 2 & 6\\
+Автономный режим & 0 & 0 & 0\\\bottomrule
+\end{tabularx}
+\par\vspace{5mm}
+MCP магазинов предоставляет инструменты.\par
+Его запросы считаются отдельно от LLM-вызовов.
+\smallnote{Предел относится к основному интеграционному циклу. Критик не меняет\par расчет Python и не гарантирует исправление нарушения}
+\source{https://github.com/asastyy/smart-grocery-agents/blob/f85171d/src/smart_grocery/workflow/foodcom.py}{Ограниченный цикл и обработка ответов}
+\end{frame}
+
+\begin{frame}[t]{Источники и воспроизведение}
+\lead{Код и запуск}
+\href{https://github.com/asastyy/smart-grocery-agents}{github.com/asastyy/smart-grocery-agents}\par
+README, Dockerfile, .env.example\par\vspace{4mm}
+\lead{Результаты и исходные данные}
+{\fontsize{10}{12}\selectfont
+ docs/PLANNER\_HANDOFF.md\par
+ docs/MATCHING\_REVIEW\_21\_RESULTS.md\par
+ docs/PRODUCT\_REQUIREMENTS.md\par
+ docs/LAVKA\_INTEGRATION.md\par
+ docs/UI\_ACCEPTANCE\_2026-12-15.md\par}
+\smallnote{Срез кода: f85171d, 15 декабря 2026. Изображения интерфейса сняты\par на изолированном учебном профиле. Подробные ссылки находятся в SOURCES.md}
+\source{https://github.com/AlgazinovAleksandr/LLM-Agents-Course/blob/main/GROUP_PROJECT.md}{Требования курса к финальной защите}
+\end{frame}
+\end{document}

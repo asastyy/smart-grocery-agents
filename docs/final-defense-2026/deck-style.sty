@@ -1,0 +1,39 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{deck-style}[2026/12/15 Smart Grocery minimalist theme]
+\makeatletter\beamer@suppressreplacementstrue\makeatother
+\usepackage{fontspec}
+\IfFontExistsTF{Arial}{\def\DeckFont{Arial}}{\def\DeckFont{DejaVu Sans}}
+\setmainfont{\DeckFont}
+\setsansfont{\DeckFont}
+\newfontfamily\cyrillicfont{\DeckFont}
+\newfontfamily\cyrillicfontsf{\DeckFont}
+\usepackage{graphicx,booktabs,tabularx,array}
+\definecolor{Ink}{HTML}{17221E}
+\definecolor{Accent}{HTML}{216756}
+\definecolor{Muted}{HTML}{65716A}
+\definecolor{Rule}{HTML}{DCE5DF}
+\setbeamercolor{normal text}{fg=Ink,bg=white}
+\setbeamercolor{frametitle}{fg=Ink,bg=white}
+\setbeamercolor{structure}{fg=Accent}
+\setbeamercolor{itemize item}{fg=Accent}
+\setbeamercolor{footline}{fg=Muted,bg=white}
+\setbeamerfont{normal text}{size=\fontsize{10}{12.4}}
+\setbeamerfont{frametitle}{series=\bfseries,size=\fontsize{18}{21}}
+\setbeamerfont{footline}{size=\fontsize{6.5}{8}}
+\setbeamersize{text margin left=9mm,text margin right=9mm}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{frametitle}{\vspace{2mm}\insertframetitle\par\vspace{2mm}}
+\setbeamertemplate{footline}{\hspace{9mm}\usebeamerfont{footline}Smart Grocery Agents\hfill\insertframenumber\hspace{9mm}\vspace{3mm}}
+\setbeamertemplate{itemize item}{\small\textbullet}
+\setbeamertemplate{itemize subitem}{\tiny\textbullet}
+\setbeamertemplate{section in toc}[sections numbered]
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.32}
+\hypersetup{colorlinks=true,urlcolor=Accent,linkcolor=Accent,pdftitle={Smart Grocery Agents: финальная защита},pdfauthor={Команда Smart Grocery Agents}}
+\newcommand{\lead}[1]{\par{\color{Accent}\bfseries #1}\par}
+\newcommand{\smallnote}[1]{\par\vspace{2mm}{\fontsize{8}{10}\selectfont\color{Muted}#1\par}}
+\newcommand{\source}[2]{\vfill{\fontsize{6.3}{7.8}\selectfont\color{Muted}Источник: \href{#1}{#2}\par}}
+\newcommand{\bigstat}[2]{{\fontsize{28}{30}\selectfont\bfseries\color{Accent}#1}\par\vspace{1mm}#2\par}
+\newcommand{\bodytext}{\fontsize{10}{12.4}\selectfont}
+
+\renewcommand{\tabularxcolumn}[1]{>{\raggedright\arraybackslash}p{#1}}
