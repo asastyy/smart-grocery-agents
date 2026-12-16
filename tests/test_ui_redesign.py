@@ -115,5 +115,5 @@ def test_guest_purchase_is_offline_and_recalculates(tmp_path, monkeypatch):
     app.toggle(key="sample_stock").set_value(True).run()
     app.radio(key="sample_people").set_value(4).run()
     assert not app.exception and app.metric[0].label == "Сумма известных позиций"
-    next(b for b in app.button if b.label == "Назад к профилю").click().run()
+    next(b for b in app.button if b.label == "На главную").click().run()
     assert app.button(key="guest_start") and "household_id" not in app.session_state

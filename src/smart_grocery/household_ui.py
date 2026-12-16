@@ -48,30 +48,37 @@ def _sign_in(store: HouseholdStore) -> str | None:
                     st.rerun()
         return user_id
 
-    from smart_grocery.welcome import change_example, photo, render_example
+    from smart_grocery.welcome import change_example, featured_dish, render_example, features
 
     if st.session_state.get("guest_example"):
         render_example()
         return None
-    intro, cover = st.columns([1, 1.05], gap="large", vertical_alignment="center")
-    with intro:
-        st.title("Что приготовить из того, что есть дома?")
-        st.markdown('<div class="sg-lead">Составьте меню под свой бюджет и узнайте, какие продукты нужно докупить.</div>', unsafe_allow_html=True)
-        with st.container(horizontal=True, gap="small"):
-            st.button("Попробовать демо", type="primary", key="guest_start",
-                      on_click=change_example, args=(True,), icon=":material/arrow_forward:", icon_position="right")
-            if st.button("Создать профиль", key="household_create"):
-                profile = UserProfile(user_id="new", household_size=2, budget=5000, max_cooking_time=45)
-                key = store.create_household(profile)
-                st.session_state["household_id"] = store.authenticate(key)
-                st.session_state["household_new_key"] = key
-                st.rerun()
-    with cover:
-        photo()
-        st.caption("Спагетти с мясным соусом · 40 мин · Иллюстрация")
-    with st.expander("Уже есть профиль? Войти по ключу"):
-        _login_form(store)
+    with st.container(key="cover"):
+        intro, cover = st.columns([1, 1], gap=None, vertical_alignment="center")
+        with intro:
+            st.markdown("""
+<div class="sg-intro">
+<h1>Что сегодня<br><em>приготовим?</em></h1>
+<div class="sg-lead">Соберем меню с учетом ваших запасов и бюджета. В список покупок попадет только то, чего не хватает.</div>
+</div>""", unsafe_allow_html=True)
+            with st.container(horizontal=True, gap="small", key="actions"):
+                st.button("Попробовать демо", type="primary", key="guest_start",
+                          on_click=change_example, args=(True,), icon=":material/arrow_forward:", icon_position="right")
+                if st.button("Создать профиль", key="household_create"):
+                    profile = UserProfile(user_id="new", household_size=2, budget=5000, max_cooking_time=45)
+                    key = store.create_household(profile)
+                    st.session_state["household_id"] = store.authenticate(key)
+                    st.session_state["household_new_key"] = key
+                    st.rerun()
+        with cover:
+            featured_dish()
+    features()
     return None
+
+
+def render_login():
+    st.subheader("Вход по ключу")
+    _login_form(_store(os.getenv("GROCERY_STATE_DB", str(_DEFAULT_DB))))
 
 
 def _login_form(store: HouseholdStore) -> None:
@@ -80,6 +87,7 @@ def _login_form(store: HouseholdStore) -> None:
         if st.form_submit_button("Войти", key="household_enter"):
             user_id = store.authenticate(key.strip())
             if user_id is not None:
+                st.session_state["guest_example"] = False
                 st.session_state["household_id"] = user_id
                 st.rerun()
             st.error("Ключ профиля не найден.")

@@ -14,14 +14,29 @@ from smart_grocery.ui_styles import apply_styles
 
 st.set_page_config(page_title="Smart Grocery Agents", page_icon="🥗", layout="wide")
 apply_styles()
-st.markdown('<div class="sg-brand"><span aria-hidden="true">✳</span> Smart Grocery Agents</div>', unsafe_allow_html=True)
-
 examples = ["Каталог рецептов", "Товары магазинов", "Демо: профиль и запасы", "Демо Food.com"]
 demo_only = os.getenv("GROCERY_DEMO_ONLY", "false").strip().lower() == "true"
 steps = ["1. Профиль и запасы", "2. Меню", "3. Покупки", "4. Приготовление", "Каталог и примеры"]
 sections = [examples[2], examples[3], examples[0], examples[1]] if demo_only else steps
-section = st.radio("Раздел", sections, horizontal=True, key="section", label_visibility="collapsed")
+guest = not demo_only and not st.session_state.get("household_id")
+if guest:
+    sections = [steps[0], steps[-1]]
 
+with st.container(key="masthead", horizontal=True, vertical_alignment="center"):
+    st.markdown("""
+    <div class="sg-brand"><svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true">
+    <path fill="#db5129" d="M20 12C-3 2 -4 38 20 38S43 2 20 12Z"/>
+    <path fill="#28472f" d="M21 12Q20 0 35 2Q32 11 21 12M20 12Q8 12 8 3Q18 1 20 12"/>
+    <path d="M8 23Q9 18 13 17" stroke="white" fill="none" stroke-width="2.5" stroke-linecap="round"/>
+    </svg>Smart Grocery Agents</div>""", width="content", unsafe_allow_html=True)
+    home = "Демо" if st.session_state.get("guest_example") else "Главная"
+    titles = dict(zip(steps, [home if guest else "Профиль и запасы", "Меню", "Покупки", "Приготовление", "Каталог"]))
+    section = st.radio("Раздел", sections, horizontal=True, key="section", label_visibility="collapsed",
+                       format_func=lambda name: titles.get(name, name))
+    if guest:
+        from smart_grocery.household_ui import render_login
+        with st.popover("Войти", icon=":material/person:", type="tertiary"):
+            render_login()
 if not demo_only and section != "Каталог и примеры":
     from smart_grocery.household_ui import render_profile_and_pantry, render_menu, render_purchases, render_cooking
     views = dict(zip(steps, [render_profile_and_pantry, render_menu, render_purchases, render_cooking]))
