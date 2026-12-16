@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <a href="#быстрый-запуск"><strong>Запустить</strong></a> ·
+  <a href="https://smart-grocery-agents.streamlit.app/"><strong>Открыть демо</strong></a> · <a href="#быстрый-запуск"><strong>Запустить локально</strong></a> ·
   <a href="#как-это-работает"><strong>Архитектура</strong></a> ·
   <a href="docs/README.md"><strong>Документация</strong></a> ·
   <a href="docs/ROLE3_RELEASE_HANDOFF.md"><strong>Текущая проверка</strong></a>
