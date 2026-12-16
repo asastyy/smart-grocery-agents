@@ -139,3 +139,20 @@ h1.sg-recipe,.stApp h3 {font-size:clamp(28px,3vw,44px)!important; line-height:1.
  .sg-features>div+div {border:0}
  .sg-features strong {font-size:23px; margin-bottom:3px}
 }
+
+/* Center the label independently of Streamlit's markdown baseline. */
+:is(.stButton,.stFormSubmitButton,.stDownloadButton,.stPopover) button [data-testid="stMarkdownContainer"] {
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    margin:0;
+    padding:0;
+}
+:is(.stButton,.stFormSubmitButton,.stDownloadButton,.stPopover) button [data-testid="stMarkdownContainer"] p {
+    margin:0;
+    padding:0;
+    line-height:1.25;
+    text-align:center;
+    text-box:trim-both ex alphabetic;
+    padding-block:.4em;
+}
