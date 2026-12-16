@@ -14,9 +14,7 @@ from smart_grocery.ui_styles import apply_styles
 
 st.set_page_config(page_title="Smart Grocery Agents", page_icon="🥗", layout="wide")
 apply_styles()
-st.markdown('<div class="sg-kicker">Планирование питания</div>', unsafe_allow_html=True)
-st.title("Smart Grocery Agents")
-st.markdown('<div class="sg-lead">Ваши запасы, меню и покупки в одном месте</div>', unsafe_allow_html=True)
+st.markdown('<div class="sg-brand"><span aria-hidden="true">✳</span> Smart Grocery Agents</div>', unsafe_allow_html=True)
 
 examples = ["Каталог рецептов", "Товары магазинов", "Демо: профиль и запасы", "Демо Food.com"]
 demo_only = os.getenv("GROCERY_DEMO_ONLY", "false").strip().lower() == "true"
@@ -42,5 +40,3 @@ else:
     else:
         from smart_grocery.foodcom_demo_ui import render_foodcom_demo
         render_foodcom_demo()
-
-st.markdown('<div class="sg-footer">Smart Grocery Agents</div>', unsafe_allow_html=True)

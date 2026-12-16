@@ -8,11 +8,11 @@ def apply_styles() -> None:
         """
         <style>
         :root {
-            --ink: #171717;
-            --muted: #6b7280;
+            --ink: #172b23;
+            --muted: #52665c;
             --line: #e5e7eb;
-            --soft: #f7f7f5;
-            --accent: #2E7D32;
+            --soft: #f3f7f2;
+            --accent: #165941;
         }
         .stApp { background: #ffffff; color: var(--ink); }
         .block-container { max-width: 1160px; padding-top: 3.4rem; padding-bottom: 5rem; }
@@ -57,151 +57,42 @@ def apply_styles() -> None:
         .sg-lead { max-width: 720px; color: var(--muted); font-size: 1.08rem; line-height: 1.55; margin: .35rem 0 1.2rem; }
         .sg-rule { height: 1px; background: var(--line); margin: 1.4rem 0 2rem; }
                 .sg-badge { display: inline-block; padding: 1px 8px; border-radius: 10px; font-size: .75em; font-weight: 600; line-height: 1.5; }
-        .sg-badge-confirmed { background: #E8F5E9; color: #2E7D32; border: 1px solid #A5D6A7; }
+        .sg-badge-confirmed { background: #E8F5E9; color: #165941; border: 1px solid #A5D6A7; }
         .sg-badge-estimate { background: #FFF8E1; color: #8D6E00; border: 1px solid #FFE082; }
         .sg-badge-review { background: #FCE4EC; color: #AD1457; border: 1px solid #F48FB1; }
 
 
 
 
-        /* === 1. СЕГМЕНТИРОВАННЫЙ КОНТРОЛЬ (Верхнее меню и Дни) === */
-        div[data-testid="stRadio"] > div[role="radiogroup"] {
-            display: flex;
-            flex-direction: row;
-            gap: 0;
-            border: 1px solid var(--line);
-            border-radius: 8px;
-            overflow: hidden;
-            background-color: #fff;
-            width: fit-content;
-        }
-        div[data-testid="stRadio"] > div[role="radiogroup"] label {
-            margin: 0 !important;
-            padding: 10px 24px !important;
-            border-right: 1px solid var(--line);
-            cursor: pointer;
-            text-align: center;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            height: 44px !important;
-            transition: background 0.2s;
-        }
-        div[data-testid="stRadio"] > div[role="radiogroup"] label:last-child {
-            border-right: none;
-        }
 
-        /* Скрываем стандартные кружочки и все их внутренние обертки */
-        div[data-testid="stRadio"] div[data-baseweb="radio"] > div:first-child,
-        div[data-testid="stRadio"] div[role="presentation"],
-        div[data-testid="stRadio"] input[type="radio"] + div {
-            display: none !important;
+        .sg-brand {font-size:1.35rem; font-weight:750; letter-spacing:-.045em; display:flex; align-items:center; gap:.55rem}
+        .sg-brand span {font-size:2.1rem; color:var(--accent); line-height:1}
+        .sg-row {display:flex; align-items:baseline; justify-content:space-between; gap:1rem; border-bottom:1px solid var(--line); padding-bottom:.65rem; font-variant-numeric:tabular-nums}
+        .sg-row small {display:block; color:var(--muted)}
+        .sg-row strong {white-space:nowrap}
+        .sg-meal {background:var(--soft); border:0; min-height:145px}
+        .sg-lead {font-size:1.15rem; margin:0 0 .6rem; max-width:39ch}
+        h1 {font-size:clamp(2.2rem,4vw,3.55rem)!important; line-height:1.04!important; text-wrap:balance; padding-bottom:0!important}
+        [data-testid="stImage"] img {border-radius:22px}
+        [data-testid="stRadio"] [role="radiogroup"] {display:flex; flex-wrap:wrap; gap:4px; max-width:100%}
+        [data-testid="stRadio"] [role="radiogroup"] label {display:flex!important; margin:0; padding:.55rem 1rem; border-radius:10px; min-height:44px; background:var(--soft)}
+        [data-testid="stRadio"] [role="radiogroup"] label > div > div:first-child:not([data-testid]) {width:0; margin:0; opacity:0}
+        [data-testid="stRadio"] [role="radiogroup"] label:has(input:checked) {background:var(--accent)}
+        [data-testid="stRadio"] label:has(input:checked) p, button[kind="primary"] p,button[kind="primaryFormSubmit"] p {color:white!important}
+        [data-testid="stRadio"] label:has(input:focus-visible), button:focus-visible {outline:3px solid #bc762e!important; outline-offset:2px}
+        .st-key-section {margin:.5rem 0 1.25rem; padding-bottom:1rem; border-bottom:1px solid var(--line)}
+        .st-key-section [role="radiogroup"] label:not(:has(input:checked)){background:white}
+        [data-testid="stRadio"] [role="radiogroup"] label:not(:has(input:checked)):hover {background:#e7f0e9}
+        [data-testid="stButton"] button, [data-testid="stFormSubmitButton"] button, [data-testid="stDownloadButton"] button {min-height:46px; padding:.6rem 1.1rem; border-radius:12px}
+        @media(prefers-reduced-motion:no-preference){
+          [data-testid="stButton"] button {transition:transform .12s,background-color .15s}
+          [data-testid="stButton"] button:active {transform:scale(.98)}
         }
-
-        /* АКТИВНАЯ ЯЧЕЙКА: Принудительно делаем ВЕСЬ текст белым */
-        div[data-testid="stRadio"] > div[role="radiogroup"] label:has(input:checked) {
-            background-color: var(--accent) !important;
-        }
-        div[data-testid="stRadio"] > div[role="radiogroup"] label:has(input:checked) * {
-            color: #FFFFFF !important; /* Применяем белый цвет ко всем вложенным тегам (p, span, div) */
-            font-weight: 600 !important;
-        }
-
-        /* Наведение на неактивные кнопки */
-        div[data-testid="stRadio"] > div[role="radiogroup"] label:hover:not(:has(input:checked)) {
-            background-color: var(--soft);
-        }
-
-        /* === 2. ОБЫЧНЫЕ КНОПКИ (Составить меню, Скачать и т.д.) === */
-        div[data-testid="stButton"] > button,
-        div[data-testid="stFormSubmitButton"] > button,
-        div[data-testid="stDownloadButton"] > button {
-            background-color: var(--accent) !important;
-            color: #FFFFFF !important;
-            border: 1px solid var(--accent) !important;
-            border-radius: 8px !important;
-            height: 44px !important;
-            padding: 0 24px !important;
-            font-weight: 600 !important;
-            font-size: 1rem !important;
-            transition: all 0.2s ease;
-            min-width: 180px; /* Задаем минимальную ширину для всех кнопок */
-        }
-
-        /* Принудительно делаем текст внутри обычных кнопок белым (на случай вложенности) */
-        div[data-testid="stButton"] > button *,
-        div[data-testid="stFormSubmitButton"] > button *,
-        div[data-testid="stDownloadButton"] > button * {
-            color: #FFFFFF !important;
-        }
-
-        div[data-testid="stButton"] > button:hover,
-        div[data-testid="stFormSubmitButton"] > button:hover,
-        div[data-testid="stDownloadButton"] > button:hover {
-            background-color: #1B5E20 !important;
-            border-color: #1B5E20 !important;
-            color: #FFFFFF !important;
-        }
-
-
-        /* Защита полей ввода (Number Input) от глобальных стилей кнопок */
-        div[data-testid="stNumberInput"] button {
-            background-color: transparent !important;
-            color: inherit !important;
-            border: none !important;
-            min-width: unset !important;
-        }
-
-
-
-        /* === Скрываем кнопки +/- ТОЛЬКО у поля "Бюджет, ₽" === */
-        div[data-testid="stNumberInput"]:has(input[aria-label="Бюджет, ₽"]) button {
-            display: none !important;
-        }
-
-        /* Для поля "Бюджет" делаем поле шире, так как кнопки исчезли */
-        div[data-testid="stNumberInput"]:has(input[aria-label="Бюджет, ₽"]) input {
-            padding-right: 10px !important; /* убираем лишний отступ справа */
-        }
-
-        /* === Красим кнопки +/- в остальных полях в зеленый при наведении === */
-        div[data-testid="stNumberInput"] button:hover {
-            color: var(--accent) !important;
-            border-color: var(--accent) !important;
-            background-color: var(--soft) !important;
-        }
-        /* При нажатии (активном состоянии) делаем кнопку полностью зеленой с белым текстом */
-        div[data-testid="stNumberInput"] button:active {
-            background-color: var(--accent) !important;
-            color: #FFFFFF !important;
-            border-color: var(--accent) !important;
-        }
-
-        /* Let navigation and actions fit narrow screens without hiding controls. */
-        div[data-testid="stRadio"] > div[role="radiogroup"] {
-            flex-wrap: wrap;
-            max-width: 100%;
-        }
-        div[data-testid="stRadio"] > div[role="radiogroup"] label {
-            min-width: 0;
-            max-width: 100%;
-            height: auto !important;
-            min-height: 44px;
-            white-space: normal;
-        }
-        div[data-testid="stButton"] > button,
-        div[data-testid="stFormSubmitButton"] > button,
-        div[data-testid="stDownloadButton"] > button {
-            min-width: 0;
-            max-width: 100%;
-            height: auto !important;
-            min-height: 44px;
-            white-space: normal;
-        }
-        @media (max-width: 640px) {
-            .block-container { padding-left: 1rem; padding-right: 1rem; padding-top: 4rem !important; }
-            div[data-testid="stRadio"] > div[role="radiogroup"] { width: 100%; }
-            div[data-testid="stRadio"] > div[role="radiogroup"] label { padding: 10px 12px !important; }
+        @media(max-width:700px){
+          .block-container {padding:4rem 1rem 2rem!important}
+          [data-testid="stRadio"] [role="radiogroup"] label {padding:.4rem .6rem; flex:1 1 auto; justify-content:center}
+          .st-key-section {margin:0; padding-bottom:.5rem}
+          .sg-lead {font-size:1rem}
         }
         </style>
         """,

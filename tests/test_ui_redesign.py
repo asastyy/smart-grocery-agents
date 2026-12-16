@@ -99,3 +99,21 @@ def test_local_startup_does_not_depend_on_pythonpath(tmp_path):
         cwd=tmp_path,env=env,capture_output=True,text=True,timeout=20)
     assert result.returncode==0,result.stderr[-1500:]
     assert not (tmp_path/'unused.sqlite3').exists()
+
+
+def test_guest_purchase_is_offline_and_recalculates(tmp_path, monkeypatch):
+    monkeypatch.setenv("MOCK_LLM", "true")
+    monkeypatch.setenv("GROCERY_DEMO_ONLY", "false")
+    monkeypatch.setenv("GROCERY_STATE_DB", str(tmp_path / "guest.sqlite3"))
+    monkeypatch.setattr(httpx.Client, "send", lambda *a, **kw: pytest.fail("Network request"))
+    app = AppTest.from_file(ROOT / "app.py", default_timeout=20).run()
+    app.button(key="guest_start").click().run()
+    assert not app.exception and "household_id" not in app.session_state
+    assert app.metric[0].value == "854 ₽"
+    app.toggle(key="sample_stock").set_value(False).run()
+    assert any("неполная" in msg.value for msg in app.warning)
+    app.toggle(key="sample_stock").set_value(True).run()
+    app.radio(key="sample_people").set_value(4).run()
+    assert not app.exception and app.metric[0].label == "Сумма известных позиций"
+    next(b for b in app.button if b.label == "Назад к профилю").click().run()
+    assert app.button(key="guest_start") and "household_id" not in app.session_state

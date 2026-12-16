@@ -48,14 +48,33 @@ def _sign_in(store: HouseholdStore) -> str | None:
                     st.rerun()
         return user_id
 
-    st.subheader("Мой план")
-    st.write("Создайте профиль или войдите по ключу, чтобы открыть сохраненные запасы и меню.")
-    if st.button("Создать профиль", type="primary", key="household_create"):
-        profile = UserProfile(user_id="new", household_size=2, budget=5000, max_cooking_time=45)
-        key = store.create_household(profile)
-        st.session_state["household_id"] = store.authenticate(key)
-        st.session_state["household_new_key"] = key
-        st.rerun()
+    from smart_grocery.welcome import change_example, photo, render_example
+
+    if st.session_state.get("guest_example"):
+        render_example()
+        return None
+    intro, cover = st.columns([1, 1.05], gap="large", vertical_alignment="center")
+    with intro:
+        st.title("Что приготовить из того, что есть дома?")
+        st.markdown('<div class="sg-lead">Составьте меню под свой бюджет и узнайте, какие продукты нужно докупить.</div>', unsafe_allow_html=True)
+        with st.container(horizontal=True, gap="small"):
+            st.button("Попробовать демо", type="primary", key="guest_start",
+                      on_click=change_example, args=(True,), icon=":material/arrow_forward:", icon_position="right")
+            if st.button("Создать профиль", key="household_create"):
+                profile = UserProfile(user_id="new", household_size=2, budget=5000, max_cooking_time=45)
+                key = store.create_household(profile)
+                st.session_state["household_id"] = store.authenticate(key)
+                st.session_state["household_new_key"] = key
+                st.rerun()
+    with cover:
+        photo()
+        st.caption("Спагетти с мясным соусом · 40 мин · Иллюстрация")
+    with st.expander("Уже есть профиль? Войти по ключу"):
+        _login_form(store)
+    return None
+
+
+def _login_form(store: HouseholdStore) -> None:
     with st.form("household_login"):
         key = st.text_input("Ключ профиля", type="password", max_chars=46, key="household_access_key")
         if st.form_submit_button("Войти", key="household_enter"):
@@ -280,6 +299,7 @@ def render_profile_and_pantry() -> None:
         _profile_form(store, household.profile)
     with inventory_col:
         _inventory_form(store, household, ingredient_units)
+    st.button("Перейти к меню", on_click=_navigate, args=("2. Меню",), type="primary")
 
 def _view_context():
     store = _store(os.getenv("GROCERY_STATE_DB", str(_DEFAULT_DB)))
@@ -345,6 +365,13 @@ def render_menu() -> None:
                     )
 
 
+    st.button("Перейти к покупкам", on_click=_navigate, args=("3. Покупки",), type="primary")
+
+
+def _navigate(section):
+    st.session_state["section"] = section
+
+
 def render_purchases() -> None:
     context = _view_context()
     if context is None:
@@ -361,6 +388,8 @@ def render_purchases() -> None:
     if not shopping.lines:
         st.success("По расчету все продукты есть в запасах.")
         return
+    needed = [line for line in shopping.lines if line.missing_quantity > 0]
+    st.caption(f"Позиций к покупке: {len(needed)} · Полностью в запасах: {len(shopping.lines)-len(needed)}")
     st.dataframe([{"Продукт": NAMES.get(line.ingredient_id, line.ingredient_id),
                    "Нужно купить": f"{format_quantity(line.missing_quantity)} {UNITS[line.unit]}"}
                   for line in shopping.lines if line.missing_quantity > 0], hide_index=True)
@@ -371,6 +400,9 @@ def render_purchases() -> None:
                 for line in shopping.lines]
     render_purchase_preview(balances, allergies=saved.profile.allergies, currency=shopping.currency,
                             key="household_purchase", recipe_ids=[meal.recipe_id for meal in saved.result.plan.meals])
+
+
+    st.button("К приготовлению", on_click=_navigate, args=("4. Приготовление",))
 
 
 def render_cooking() -> None:
