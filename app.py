@@ -37,7 +37,10 @@ with st.container(key="masthead", horizontal=True, vertical_alignment="center"):
         from smart_grocery.household_ui import render_login
         with st.popover("Войти", icon=":material/person:", type="tertiary"):
             render_login()
-if not demo_only and section != "Каталог и примеры":
+if guest and section == steps[0] and st.session_state.get("guest_example"):
+    from smart_grocery.guest_basket import render_example
+    render_example()
+elif not demo_only and section != "Каталог и примеры":
     from smart_grocery.household_ui import render_profile_and_pantry, render_menu, render_purchases, render_cooking
     views = dict(zip(steps, [render_profile_and_pantry, render_menu, render_purchases, render_cooking]))
     views[section]()

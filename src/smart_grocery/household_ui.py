@@ -48,11 +48,8 @@ def _sign_in(store: HouseholdStore) -> str | None:
                     st.rerun()
         return user_id
 
-    from smart_grocery.welcome import change_example, featured_dish, render_example, features
+    from smart_grocery.welcome import change_example, featured_dish, features
 
-    if st.session_state.get("guest_example"):
-        render_example()
-        return None
     with st.container(key="cover"):
         intro, cover = st.columns([1, 1], gap=None, vertical_alignment="center")
         with intro:
