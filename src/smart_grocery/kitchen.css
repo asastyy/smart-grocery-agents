@@ -125,7 +125,7 @@ h1.sg-recipe,.stApp h3 {font-size:clamp(28px,3vw,44px)!important; line-height:1.
  .st-key-cover {border-radius:22px}
  .st-key-cover [data-testid="stColumn"] {min-width:100%!important}
  .sg-intro,.st-key-actions {padding-left:20px; padding-right:16px}
- .st-key-sample_controls img {max-height:175px; object-fit:cover}
+
  .sg-intro h1 {font-size:clamp(39px,11.6vw,57px)!important}
  .sg-lead {margin-top:15px; font-size:15px}
  .st-key-actions {gap:8px!important; padding-top:18px; padding-bottom:24px}
@@ -155,4 +155,26 @@ h1.sg-recipe,.stApp h3 {font-size:clamp(28px,3vw,44px)!important; line-height:1.
     text-align:center;
     text-box:trim-both ex alphabetic;
     padding-block:.4em;
+}
+
+/* Guest basket */
+.st-key-sample_controls [data-testid="stImage"] img {max-height:320px; object-fit:cover}
+.st-key-guest_limits {justify-content:space-between; gap:12px!important}
+.st-key-guest_limits [role="radiogroup"] label {padding:.4rem .75rem; min-height:40px}
+.st-key-basket .sg-row {padding:.75rem 0; gap:.75rem; line-height:1.3}
+.st-key-basket .sg-row small {margin-top:.25rem; font-size:.88rem}
+.st-key-basket .sg-row:first-child {padding-top:0}
+.st-key-basket .sg-row:last-child {border-bottom:0}
+.st-key-estimate,.st-key-over_limit {padding:1rem 1.3rem; border-radius:18px; gap:.1rem!important}
+.st-key-estimate {background:#edf4e9; color:#234830}
+.st-key-over_limit {background:#fff1e7; color:#913610}
+.st-key-basket [data-testid="stMetric"] {background:transparent; padding:0}
+.sg-balance {font-size:1rem; font-weight:600}
+@media(max-width:760px){
+ .st-key-sample_controls [data-testid="stImage"] img {max-height:112px}
+ .st-key-sample_controls {gap:.55rem!important}
+ [data-testid="stHorizontalBlock"]:has(> [data-testid="stColumn"] .st-key-basket) {gap:1rem!important}
+ .st-key-basket {gap:.5rem!important}
+ .st-key-guest_limits [role="radiogroup"] label {padding:.4rem .45rem}
+ .st-key-basket .sg-row small {font-size:.82rem}
 }

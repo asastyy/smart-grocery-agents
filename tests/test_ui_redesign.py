@@ -117,3 +117,24 @@ def test_guest_purchase_is_offline_and_recalculates(tmp_path, monkeypatch):
     assert not app.exception and app.metric[0].label == "Сумма известных позиций"
     next(b for b in app.button if b.label == "На главную").click().run()
     assert app.button(key="guest_start") and "household_id" not in app.session_state
+
+
+def test_guest_stock_changes_package_cost_and_budget(tmp_path, monkeypatch):
+    monkeypatch.setenv("GROCERY_STATE_DB", str(tmp_path / "guest.sqlite3"))
+    monkeypatch.setenv("GROCERY_DEMO_ONLY", "false")
+    app = AppTest.from_file(ROOT / "app.py", default_timeout=20).run()
+    app.button(key="guest_start").click().run()
+    assert any("Сверх бюджета на 104 ₽" in m.value for m in app.markdown)
+    app.pills(key="sample_covered").set_value(["sugar"]).run()
+    assert app.metric[0].value == "709 ₽"
+    assert any("В бюджете остается 41 ₽" in m.value for m in app.markdown)
+    app.number_input(key="sample_budget").set_value(709).run()
+    assert any("Ровно в пределах бюджета" in m.value for m in app.markdown)
+    app.pills(key="sample_covered").set_value([]).run()
+    assert app.metric[0].value == "854 ₽"
+    app.pills(key="sample_covered").set_value(["sugar", "parmesan", "dry_spaghetti", "ground_beef"]).run()
+    assert app.metric[0].value == "0 ₽"
+    assert not app.get("download_button")
+    app.radio(key="sample_people").set_value(4).run()
+    assert app.warning and not app.exception
+    assert not any("В бюджете остается" in m.value for m in app.markdown)

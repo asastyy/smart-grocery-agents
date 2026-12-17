@@ -11,7 +11,16 @@
 - [README.md](https://github.com/asastyy/smart-grocery-agents/blob/f85171d6f3d465e5ac5178f22548f6b5d73ab03b/README.md)
 - [docs/UI_ACCEPTANCE_2026-12-15.md](https://github.com/asastyy/smart-grocery-agents/blob/f85171d6f3d465e5ac5178f22548f6b5d73ab03b/docs/UI_ACCEPTANCE_2026-12-15.md)
 
-## Слайды 3
+## Аналоги на слайде 2
+
+- [ВкусВилл об инструментах MCP](https://habr.com/ru/companies/vkusvill/articles/981866/)
+- [Food.ru о редактировании списка покупок](https://food.ru/articles/12705-zachem-nuzhen-spisok-pokupok-v-prilozhenii)
+- [Samsung Food о планировании меню](https://support.samsungfood.com/hc/en-us/articles/35369657798548-Getting-Started-with-Meal-Planner)
+
+## Слайд 3
+
+[Гостевой расчет](../../src/smart_grocery/welcome.py), [каталожные данные и запасы](../../data/demo/retail_scenarios.json), [проверка пересчета](../../tests/test_ui_redesign.py). На снимке от 18 декабря 2026 года сахара хватает дома. Стоимость трех упаковок составляет 90 + 383 + 236 = 709 руб. Из бюджета 750 руб. остается 41 руб.
+
 
 Датированная оценка 854 руб., две порции, учебные остатки
 

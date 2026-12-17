@@ -22,49 +22,44 @@
 {\fontsize{7.6}{10}\selectfont\color{Muted}Максим Афонин \quad Маргарита Уразметова\par Александра Федорова \quad Анастасия Сергеева}
 \end{frame}
 
-\begin{frame}[t]{Четыре шага в интерфейсе}
-\begin{columns}[T,onlytextwidth]
-\begin{column}{0.61\textwidth}
-\includegraphics[width=\linewidth,height=47mm,keepaspectratio,trim=215bp 120bp 215bp 235bp,clip]{assets/ui-menu.png}
-\end{column}
-\begin{column}{0.35\textwidth}
-\lead{1. Профиль и запасы}
-Сохранение настроек и остатков\par\vspace{2mm}
-\lead{2. Меню}
-План по дням и приемам пищи\par\vspace{2mm}
-\lead{3. Покупки}
-Дефицит и предложения магазина\par\vspace{2mm}
-\lead{4. Приготовление}
-Порции, инструкция и списание
-\end{column}
-\end{columns}
-\smallnote{Каталог и контрольные примеры доступны отдельно. Экран показывает учебный профиль}
-\source{https://github.com/asastyy/smart-grocery-agents/blob/f85171d/docs/UI_ACCEPTANCE_2026-12-15.md}{Приемка интерфейса, 15 декабря}
+\begin{frame}[t]{Как связать рецепт с бюджетом}
+\begin{tabularx}{\linewidth}{@{}l X@{}}
+\toprule
+\textbf{Сервис} & \textbf{Что может сделать пользователь}\\\midrule
+\href{https://food.ru/articles/12705-zachem-nuzhen-spisok-pokupok-v-prilozhenii}{Food.ru} & Добавить ингредиенты из рецепта в список покупок и убрать то, что есть дома.\\
+\href{https://support.samsungfood.com/hc/en-us/articles/35369657798548-Getting-Started-with-Meal-Planner}{Samsung Food} & Составить меню на неделю и получить общий список продуктов.\\
+\href{https://habr.com/ru/companies/vkusvill/articles/981866/}{MCP ВкусВилла} & Через ИИ-помощника найти товар, проверить состав и получить ссылку на корзину.\\
+\bottomrule
+\end{tabularx}
+\par\vspace{4mm}
+\lead{Smart Grocery Agents}
+Учитываем остатки в граммах, подбираем целые упаковки и показываем, хватит ли денег на покупку. После приготовления списываем продукты из запасов профиля.
+\vfill
+{\fontsize{7.5}{9}\selectfont\color{Muted}Названия сервисов ведут к описаниям функций от разработчиков.}
 \end{frame}
 
-\begin{frame}[t]{Пример расчета покупок}
+\begin{frame}[t]{Как домашние запасы меняют чек}
 \begin{columns}[T,onlytextwidth]
-\begin{column}{0.64\textwidth}
+\begin{column}{0.56\textwidth}
+\lead{Две порции спагетти}
+Бюджет на покупку — 750 руб.\par\vspace{3mm}
 \begin{tabularx}{\linewidth}{@{}X r r@{}}
 \toprule
-\textbf{Продукт} & \textbf{Упаковок} & \textbf{Сумма, руб.}\\\midrule
-Сухие спагетти & 1 & 90\\
-Говяжий фарш & 1 & 383\\
-Пармезан & 1 & 236\\
-Сахар & 1 & 145\\\bottomrule
+\textbf{Дома} & \textbf{Упаковок} & \textbf{Сумма}\\\midrule
+Нет сахара & 4 & 854 руб.\\
+Сахара хватит & 3 & 709 руб.\\\bottomrule
 \end{tabularx}
+\par\vspace{3mm}
+Сахара нужно меньше чайной ложки. Упаковка весит 1 кг и стоит 145 руб.
+\par\vspace{3mm}
+\lead{В бюджете остается 41 руб.}
 \end{column}
-\begin{column}{0.30\textwidth}
-\bigstat{854 руб.}{каталожная оценка\par на две порции}
-\par\vspace{4mm}
-Домашние запасы уже учтены\par
-\smallnote{Учебные остатки, датированные цены, часть масс справочная}
+\begin{column}{0.40\textwidth}
+\includegraphics[width=\linewidth,height=51mm,keepaspectratio,trim=547bp 100bp 0bp 0bp,clip]{assets/demo-basket.png}
 \end{column}
 \end{columns}
-\par\vspace{5mm}
-\lead{Потребность, запасы, дефицит и упаковки — в одном расчете}
-Стоимость считается по целым упаковкам\par с учетом продуктов, которые уже есть дома.
-\source{https://github.com/asastyy/smart-grocery-agents/blob/f85171d/docs/ROLE3_DEMO_RECORDING.md}{Сохраненный расчет интерфейса и CSV}
+\smallnote{Учебные запасы и цены ВкусВилла на 4 декабря 2026 года. Часть масс рассчитана по справочнику.}
+\source{https://smart-grocery-agents.streamlit.app/}{Открыть интерактивный пример}
 \end{frame}
 
 % Маргарита Уразметова: слайды 4--5
@@ -263,7 +258,7 @@ MCP магазинов предоставляет инструменты.\par
  docs/PRODUCT\_REQUIREMENTS.md\par
  docs/LAVKA\_INTEGRATION.md\par
  docs/UI\_ACCEPTANCE\_2026-12-15.md\par}
-\smallnote{Срез кода: f85171d, 15 декабря 2026. Изображения интерфейса сняты\par на изолированном учебном профиле. Подробные ссылки находятся в SOURCES.md}
+\smallnote{Эксперименты и приемка — 15 декабря 2026 года. Гостевой пример обновлен 18 декабря.\par Подробные ссылки находятся в SOURCES.md}
 \source{https://github.com/AlgazinovAleksandr/LLM-Agents-Course/blob/main/GROUP_PROJECT.md}{Требования курса к финальной защите}
 \end{frame}
 \end{document}
