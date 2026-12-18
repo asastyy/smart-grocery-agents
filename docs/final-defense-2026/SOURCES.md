@@ -27,7 +27,7 @@
 - [docs/ROLE3_DEMO_RECORDING.md](https://github.com/asastyy/smart-grocery-agents/blob/f85171d6f3d465e5ac5178f22548f6b5d73ab03b/docs/ROLE3_DEMO_RECORDING.md)
 - [fixtures/retail/browser_export_2026-12-14.csv](https://github.com/asastyy/smart-grocery-agents/blob/f85171d6f3d465e5ac5178f22548f6b5d73ab03b/fixtures/retail/browser_export_2026-12-14.csv)
 
-## Слайды 4, 12–13
+## Слайды 4, 13–14
 
 Две роли, Python-проверки и ограниченный цикл
 
@@ -77,7 +77,13 @@
 - [fixtures/evaluation/matching_blind_21_before_changes_2026-12-14.json](https://github.com/asastyy/smart-grocery-agents/blob/f85171d6f3d465e5ac5178f22548f6b5d73ab03b/fixtures/evaluation/matching_blind_21_before_changes_2026-12-14.json)
 - [fixtures/evaluation/matching_blind_21_development_after_2026-12-14.json](https://github.com/asastyy/smart-grocery-agents/blob/f85171d6f3d465e5ac5178f22548f6b5d73ab03b/fixtures/evaluation/matching_blind_21_development_after_2026-12-14.json)
 
-## Слайды 11
+## Слайд 11
+
+18 декабря 2026 года. [Результаты сравнения](experiment18/scores.json), [решения по 21 паре](experiment18/pairs.csv), [расчет числа вызовов](experiment18/routing.json). Версия проекта [f6a5911](https://github.com/asastyy/smart-grocery-agents/tree/f6a5911283dac70f9b30abc27e325663062f76c1).
+
+Сравниваются правила и вариант hybrid. В нем Gemini уточняет спорное решение только при единогласии трех ответов. Правила находят 6/9, смешанный вариант 8/9. Разница равна 2/9, или 22,2 процентного пункта. Точность среди принятых составляет 6/8 и 8/10. Оценка по записям 13 сценариев касается только планировщика и критика, без дополнительных экспериментов с товарами. Разница равна 19/26, или 73,1%. Предлагаемая схема отличается от работающей версии.
+
+## Слайд 12
 
 Ограничения и предлагаемый следующий этап
 

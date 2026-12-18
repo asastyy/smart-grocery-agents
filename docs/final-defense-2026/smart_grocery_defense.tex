@@ -1,6 +1,8 @@
-% Compile with XeLaTeX or Tectonic. Main talk: frames 1--11; appendix: 12--14.
+% Compile with XeLaTeX or Tectonic. Main talk: frames 1--12; appendix: 13--15.
 \documentclass[aspectratio=169,11pt]{beamer}
 \usepackage{deck-style}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
 \title{Smart Grocery Agents}
 \date{18 декабря 2026}
 \begin{document}
@@ -140,7 +142,7 @@ Docker Compose, постоянный том и автономные пример
 \source{https://github.com/asastyy/smart-grocery-agents/blob/f85171d/docs/UI_ACCEPTANCE_2026-12-15.md}{Приемка общей версии f85171d}
 \end{frame}
 
-% Анастасия Сергеева: слайды 8--11
+% Анастасия Сергеева: слайды 8--12
 \section{Данные, магазины и качество}
 \begin{frame}[t]{Каталог и выборка для планирования}
 \begin{columns}[T,onlytextwidth]
@@ -188,6 +190,66 @@ Docker Compose, постоянный том и автономные пример
 Уточнили правила для готовых продуктов,\par части птицы, специй и требований к молоку.
 \smallnote{Сравнение до и после исправлений на одной контрольной выборке: 21 пара}
 \source{https://github.com/asastyy/smart-grocery-agents/blob/f85171d/docs/MATCHING_REVIEW_21_RESULTS.md}{Исходная ручная оценка и отдельный результат после исправлений}
+\end{frame}
+
+\begin{frame}[t]{Когда стоит подключать Gemini}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{74mm}
+\lead{Предлагаемая архитектура}
+\vspace{1mm}
+\begin{tikzpicture}[x=1mm,y=-0.94mm,
+  base/.style={inner sep=0pt,align=center,text=Ink,font=\fontsize{8.25}{9.5}\selectfont},
+  stage/.style={base,draw=Muted!55,rounded corners=1.3mm,minimum height=7.52mm,minimum width=32mm},
+  model/.style={stage,fill=Accent!8,draw=Accent!58,text=Accent},
+  flow/.style={draw=Muted,line width=0.55pt,rounded corners=1mm,-{Stealth[length=1.45mm,width=1.32mm]}},
+  branch/.style={flow,draw=Accent},
+  labeltext/.style={base,text=Muted,font=\fontsize{7.3}{8.4}\selectfont}]
+\path[use as bounding box] (0,0) rectangle (73,57);
+\node[base,font=\fontsize{8.7}{10}\selectfont\bfseries] at (35,2.8) {Рецептов больше, чем мест в меню?};
+\node[stage] (rule) at (16.5,14) {Меню по правилам};
+\node[model] (plan) at (54,14) {\textbf{Gemini}\\Выбор блюд};
+\draw[flow] (16.5,4.9) -- (rule.north);
+\draw[branch] (54,4.9) -- (plan.north);
+\node[labeltext] at (11.7,7.1) {Нет};
+\node[labeltext,text=Accent] at (50,7.1) {Да};
+\node[stage] (check) at (16.5,28) {\textbf{Python}\\Запасы и бюджет};
+\node[model] (crit) at (54,28) {\textbf{Критик Gemini}\\Совет по замене};
+\draw[flow] (rule.south) -- (check.north);
+\draw[flow] (plan.west) -- (35.2,14) |- (16.5,20.1) -- (check.north);
+\draw[branch] (check.east) -- (crit.west);
+\draw[branch] (crit.east) -- (72.4,28) |- (plan.east);
+\node[labeltext,text=Accent] at (54,21.1) {При замене блюда};
+\node[stage] (match) at (16.5,42) {\textbf{Поиск через MCP}\\Сверка с рецептом};
+\node[model] (advice) at (54,42) {\textbf{Gemini}\\Проверка названия};
+\draw[flow] (check.south) -- (match.north);
+\draw[branch] (match.east) -- (advice.west);
+\node[labeltext,text=Accent] at (54,35.2) {Если выбор спорный};
+\node[base,fill=Accent,text=white,rounded corners=1.3mm,minimum width=69.5mm,minimum height=5.92mm] (end) at (35.25,54) {\textbf{Python считает упаковки и сумму покупки}};
+\draw[flow] (match.south) -- (16.5,50.85);
+\draw[branch] (advice.south) -- (54,50.85);
+\end{tikzpicture}
+\end{column}
+\begin{column}{62mm}
+\lead{Оценка по журналам 13 сценариев}
+\vspace{1.4mm}
+{\fontsize{19}{21}\selectfont\bfseries\color{Accent}−73,1\%}\enspace{\bfseries вызовов Gemini}\par
+\vspace{1.1mm}
+{\fontsize{9}{11.3}\selectfont
+Вместо 26 вызовов потребовалось бы 7. Меню и списки покупок совпали во всех сценариях.\par}
+\par\vspace{2.3mm}{\color{Rule}\hrule height 0.6pt}\vspace{2.8mm}
+\lead{Подбор товаров по 21 паре}
+\vspace{1.4mm}
+{\fontsize{17}{21}\selectfont\bfseries\color{Accent}+22,2\,п.\,п.}\enspace{\fontsize{9}{11}\selectfont\bfseries к полноте поиска}\par
+\vspace{1.1mm}
+{\fontsize{9}{11.3}\selectfont
+Правила нашли 6 из 9 позиций (66,7\%).\par
+С помощью Gemini — 8 из 9 (88,9\%).\par
+\vspace{1.7mm}
+Точность среди выбранных товаров выросла с 75\% до 80\%.\par}
+\end{column}
+\end{columns}
+\vfill
+{\fontsize{7.6}{9.1}\selectfont\color{Muted}Две новые позиции — томаты черри в упаковках по 200 и 400 г. Оба метода ошибочно приняли по два товара.\par}
 \end{frame}
 
 \begin{frame}[t]{Как будем развивать проект}

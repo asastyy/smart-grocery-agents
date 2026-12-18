@@ -1,0 +1,22 @@
+﻿id,ingredient,title,reference,rules,run1,run2,run3,majority,hybrid
+1,Сырые куриные яйца,"Белок яичный, 500 г",rejected,rejected,rejected,rejected,review,rejected,rejected
+2,Сырые куриные яйца,"Яйцо куриное С1 белое, 20 шт",accepted,accepted,accepted,accepted,accepted,accepted,accepted
+3,Сырая куриная грудка без кости,Филе куриной грудки с перцем и чесноком,review,review,rejected,rejected,review,rejected,review
+4,Сырой говяжий фарш без добавок другого мяса,"Треска атлантическая фарш зам., 400 г",rejected,rejected,rejected,rejected,rejected,rejected,rejected
+5,"Свежие помидоры, конкретный рецепт не задан","Томаты черри ""Сладкая гроздь"", 400 г",accepted,review,accepted,accepted,accepted,accepted,accepted
+6,"Свежие помидоры, конкретный рецепт не задан","Томаты черри ""Сладкая гроздь"", 200 г",accepted,review,accepted,accepted,accepted,accepted,accepted
+7,Обычное коровье молоко,"Молоко 6% в бутылке, 900 мл",accepted,accepted,accepted,accepted,accepted,accepted,accepted
+8,Сырой говяжий фарш без добавок другого мяса,"Фарш из филе грудки цыплёнка-бройлера ""Формула фитнеса""",rejected,rejected,rejected,rejected,rejected,rejected,rejected
+9,Сырой говяжий фарш без добавок другого мяса,"Фарш из цыпленка-бройлера ""Премиум""",rejected,rejected,rejected,rejected,rejected,rejected,rejected
+10,Сырая куриная грудка без кости,Филе цыпленка бройлера на зерновом откорме кубиком,accepted,review,accepted,rejected,review,review,review
+11,Сухой рис,Рис черный нешлифованный,review,accepted,accepted,review,accepted,accepted,accepted
+12,Сырая куриная грудка без кости,Филе куриной грудки запеченное,review,rejected,rejected,rejected,rejected,rejected,rejected
+13,"Свежие помидоры, конкретный рецепт не задан",Томаты розовые Азербайджан,accepted,accepted,accepted,accepted,accepted,accepted,accepted
+14,Сухой рис,Рис с куриной бризолью,review,review,rejected,rejected,rejected,rejected,rejected
+15,Сухой рис,Рис круглозерный (в пакетиках),accepted,accepted,accepted,accepted,accepted,accepted,accepted
+16,Оливковое масло как самостоятельный продукт,"Гель-масло для душа смягчающее ""Терпкий сантал и олива""",rejected,rejected,rejected,rejected,rejected,rejected,rejected
+17,Сырые куриные яйца,"Яйцо куриное СО ""Жёлтики"", 6 шт",accepted,accepted,accepted,accepted,accepted,accepted,accepted
+18,Обычное коровье молоко,"Молоко ультрапастеризованное 3,2%",review,accepted,accepted,accepted,accepted,accepted,accepted
+19,Оливковое масло как самостоятельный продукт,"Морская капуста сушеная обжаренная в оливковом масле, 5 г",rejected,rejected,rejected,rejected,rejected,rejected,rejected
+20,Обычное коровье молоко,"Молоко 2,5% в бутылке, 450 мл",accepted,accepted,accepted,accepted,accepted,accepted,accepted
+21,Оливковое масло как самостоятельный продукт,Оливки зеленые Халкидики с косточкой в оливковом масле,rejected,rejected,rejected,rejected,rejected,rejected,rejected
