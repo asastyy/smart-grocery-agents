@@ -22,14 +22,15 @@ REASONS = {"availability_unknown": "Наличие по адресу неизв�
 
 
 def render_retail_demo():
-    st.subheader("Товары и упаковки")
-    st.caption("ВкусВилл · реальные ответы публичного каталога. Заказы и оплата не выполняются.")
-    ingredient = st.selectbox("Ингредиент", list(SPECS), format_func=lambda k: LABELS.get(k, SPECS[k].query.capitalize()), key="retail_ingredient")
+    st.subheader("Цены ВкусВилла")
+    product, quantity = st.columns([2, 1])
+    ingredient = product.selectbox("Ингредиент", list(SPECS), format_func=lambda k: LABELS.get(k, SPECS[k].query.capitalize()), key="retail_ingredient")
     unit = SPECS[ingredient].unit
-    amount = st.number_input(f"Нужно докупить, {UNITS[unit]}", min_value=1.0,
+    amount = quantity.number_input(f"Нужно докупить, {UNITS[unit]}", min_value=1.0,
                              value=4.0 if unit == "pcs" else 600.0, key=f"retail_amount_{unit}")
-    peanut = st.checkbox("Исключить арахис", value=True, key="retail_peanut")
-    live = st.button("Обновить предложения ВкусВилла", key="retail_refresh")
+    with st.container(horizontal=True, vertical_alignment="center"):
+        peanut = st.checkbox("Исключить арахис", value=True, key="retail_peanut")
+        live = st.button("Обновить предложения ВкусВилла", key="retail_refresh", icon=":material/refresh:", type="tertiary")
     if live:
         provider = VkusVillProvider(MCPClient(token=os.getenv("VKUSVILL_ACCESS_TOKEN")), enrich_details=True, search_limit=10)
         try:
@@ -53,12 +54,15 @@ def render_retail_demo():
     if offers:
         timestamp = min(offer.retrieved_at for offer in offers)
         st.caption(f"{'Свежий запрос' if current['mode'] == 'live' else 'Сохраненный снимок'} · {timestamp:%d.%m.%Y %H:%M} UTC")
-    st.markdown('<span class="sg-badge sg-badge-estimate">оценка</span> Без адресного наличия и подтвержденных аллергенов. Расчет ниже — оценка по каталогу.', unsafe_allow_html=True)
+
     if not offers:
         st.info("В этом снимке нет товаров с подтвержденным размером подходящей упаковки.")
     rows, export = [], []
+    conflicts = []
     for offer in offers:
         blockers = eligibility_reasons(offer, unit=unit, currency="RUB", allergies=("peanut",) if peanut else ())
+        if any(code not in {"availability_unknown", "allergens_unknown", "stale_or_future_offer"} for code in blockers):
+            conflicts.append(offer.title + " — " + ", ".join(REASONS.get(code, code) for code in blockers))
         quote = quote_packages(offer, str(amount)) if offer.price is not None else None
         rows.append({"Товар": offer.title, "Упаковка": f"{offer.package_quantity.normalize():f} {UNITS[offer.package_unit]}",
                      "Цена, ₽": float(offer.price) if offer.price is not None else None,
@@ -71,10 +75,16 @@ def render_retail_demo():
         export.append({"offer": offer.model_dump(mode="json"), "quote": quote.model_dump(mode="json") if quote else None,
                        "selection_blockers": blockers})
     if rows:
-        st.dataframe(rows, hide_index=True, column_config={"Карточка": st.column_config.LinkColumn("Карточка"),
+        for conflict in conflicts:
+            st.warning(conflict)
+        st.dataframe(rows, hide_index=True, column_order=("Товар", "Упаковка", "Цена, ₽", "Упаковок", "Оценка, ₽", "Остаток", "Карточка"), column_config={"Карточка": st.column_config.LinkColumn("Карточка", display_text="Открыть"),
                          "Упаковок": st.column_config.NumberColumn("Упаковок", format="%d")})
         import json
-        st.download_button("Скачать предложения и расчет", json.dumps(export, ensure_ascii=False, indent=2),
+        st.caption("Цены за упаковку · Наличие по адресу и аллергены не подтверждены")
+        with st.expander("Условия подбора"):
+            for row in rows:
+                st.write(row['Товар'] + ' — ' + row['Проверка'])
+        st.download_button("Скачать сравнение", json.dumps(export, ensure_ascii=False, indent=2),
                            file_name="retail-quotes.json", mime="application/json", key="retail_download")
     if current["issues"]:
         with st.expander("Неоднозначные предложения"):
@@ -85,4 +95,5 @@ def render_retail_demo():
                 st.write(f"SKU {issue.product_id} · {issue_labels.get(issue.code, issue.code)}")
 
     from smart_grocery.retail.demo_ui import render_recipe_purchase_demo
-    render_recipe_purchase_demo()
+    with st.expander('Покупки по рецепту'):
+        render_recipe_purchase_demo()

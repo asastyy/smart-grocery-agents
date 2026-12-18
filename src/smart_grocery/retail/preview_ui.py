@@ -68,7 +68,7 @@ def render_product_requirements(balances, key, source_fields=None):
 
 def render_purchase_preview(balances, *, allergies=(), currency='RUB', key='purchase', recipe_id=None, measurements=(), use_references=False, inventory_source="unknown", snapshot_factory=None, quote_context="default", source_choices=(), retail_units=None, reference_overrides=(), recipe_ids=()):
     balances = list(balances)
-    st.markdown('#### Предложения для недостающих продуктов')
+    st.markdown('#### Цены и упаковки')
     source_fields, evidence = {}, []
     if snapshot_factory is None:
         deficit_ids = set()
@@ -135,15 +135,15 @@ def render_purchase_preview(balances, *, allergies=(), currency='RUB', key='purc
             provider.close()
     else:
         preview = cache['preview']
-    st.caption(f'Расчет на {preview.generated_at:%d.%m.%Y %H:%M} UTC. Нажмите обновление для нового запроса.')
     dates = [line.catalogue_quote.offer.retrieved_at for line in preview.lines if line.catalogue_quote]
     if dates:
-        st.caption(f'Даты цен источника: {min(dates):%d.%m.%Y %H:%M} — {max(dates):%d.%m.%Y %H:%M} UTC.')
-    st.caption('Цены за целые упаковки. Снимки сохраняют исходную дату; наличие и состав требуют проверки.')
+        first, last = min(dates), max(dates)
+        period = f"{first:%d.%m.%Y}" if first.date() == last.date() else f"{first:%d.%m.%Y} – {last:%d.%m.%Y}"
+        st.caption(f"Цены за упаковку · {period} · Наличие и состав не подтверждены")
     if any('provider_unavailable' in line.issues for line in preview.lines):
         st.info('Лавка не подтвердила часть предложений. Неизвестные цены и наличие не заменяются данными ВкусВилла.' if lavka_client else 'Часть свежих данных недоступна. Для доступных позиций показаны сохраненные предложения с исходной датой.')
     if preview.match_reviews:
-        with st.expander('Требуют уточнения'):
+        with st.expander('Другие варианты'):
             review_rows = [{'Ингредиент': NAMES.get(x.ingredient_id, x.ingredient_id), 'Товар': x.title,
                             'Что уточнить': review_message(x.message), 'Ссылка': str(x.url) if x.url else ''}
                            for x in preview.match_reviews]
@@ -160,9 +160,12 @@ def render_purchase_preview(balances, *, allergies=(), currency='RUB', key='purc
             if value is None:
                 row[key] = '—'
     st.dataframe(display_rows, hide_index=True,
-                 column_config={"Упаковок": st.column_config.TextColumn("Упаковок", width="small")})
+                 column_order=("Ингредиент", "Докупить", "Единица", "Товар", "Упаковок", "Каталожная оценка", "Проверка"),
+                 column_config={"Упаковок": st.column_config.TextColumn("Упаковок", width="small"),
+                                "Каталожная оценка": st.column_config.TextColumn("Сумма"),
+                                "Единица": st.column_config.TextColumn("Ед.", width="small")})
     with st.expander('Товары, даты и источники цен'):
-        details = ['Ингредиент', 'Товар', 'Размер упаковки', 'Единица упаковки', 'Цена упаковки', 'Дата предложения UTC', 'Источник', 'Ссылка', 'Состав из карточки', 'Количество для магазина', 'Единица магазина', 'Основание перевода', 'Дата измерения UTC', 'Аллергены: текст карточки', 'Справочник массы', 'Дата справочника UTC', 'Справочная масса, г', 'Справочный объем, мл', 'Проверка', 'Происхождение запасов', 'product_id', 'Магазин', 'Наличие', 'Область проверки наличия']
+        details = ['Ингредиент', 'Способ расчета массы', 'Товар', 'Размер упаковки', 'Единица упаковки', 'Цена упаковки', 'Дата предложения UTC', 'Источник', 'Ссылка', 'Состав из карточки', 'Количество для магазина', 'Единица магазина', 'Основание перевода', 'Дата измерения UTC', 'Аллергены: текст карточки', 'Справочник массы', 'Дата справочника UTC', 'Справочная масса, г', 'Справочный объем, мл', 'Проверка', 'Происхождение запасов', 'product_id', 'Магазин', 'Наличие', 'Область проверки наличия']
         detail_rows = []
         for row in rows:
             detail = {column: row[column] if row[column] is not None else '—' for column in details}
@@ -173,18 +176,19 @@ def render_purchase_preview(balances, *, allergies=(), currency='RUB', key='purc
                      column_config={'Ссылка': st.column_config.LinkColumn('Ссылка')})
     currency_label = '₽' if preview.currency == 'RUB' else preview.currency
     if preview.uses_reference_equivalents:
-        st.caption('Есть справочные массы: количество упаковок и стоимость приблизительны. Взвешивание имеет приоритет.')
+        st.caption('Вес и стоимость части позиций рассчитаны по справочнику.')
     needed = [line for line in preview.lines if line.missing_quantity > 0]
-    st.caption(f'Оценено строк покупки: {sum(line.catalogue_quote is not None for line in needed)} из {len(needed)}.')
+    st.caption(f'С ценой — {sum(line.catalogue_quote is not None for line in needed)} из {len(needed)}.')
     if preview.catalogue_total is not None:
         st.write(f'Оценка всей покупки по каталогу: {preview.catalogue_total:.2f} {currency_label}')
     elif any(line.catalogue_quote is not None for line in needed):
         st.write(f'Каталожная сумма известных строк: {preview.catalogue_subtotal:.2f} {currency_label}')
     else:
         st.write('Каталожная сумма известных строк: нет данных')
-    st.write('Полная подтвержденная стоимость: неизвестна' if preview.confirmed_total is None
-             else f'Подтвержденная стоимость: {preview.confirmed_total:.2f} {currency_label}')
-    st.download_button('Скачать покупки CSV', preview_csv(preview), file_name='shopping-list.csv',
+    if preview.confirmed_total is not None:
+        st.write(f'Подтвержденная стоимость: {preview.confirmed_total:.2f} {currency_label}')
+    downloads = st.container(horizontal=True)
+    downloads.download_button('Список покупок · CSV', preview_csv(preview), file_name='shopping-list.csv',
                        mime='text/csv', key=f'{key}_csv')
-    st.download_button('Скачать расчет JSON', preview.model_dump_json(indent=2), file_name='shopping-preview.json',
+    downloads.download_button('Расчет · JSON', preview.model_dump_json(indent=2), file_name='shopping-preview.json',
                        mime='application/json', key=f'{key}_json')

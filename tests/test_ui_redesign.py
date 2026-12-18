@@ -138,3 +138,27 @@ def test_guest_stock_changes_package_cost_and_budget(tmp_path, monkeypatch):
     app.radio(key="sample_people").set_value(4).run()
     assert app.warning and not app.exception
     assert not any("В бюджете остается" in m.value for m in app.markdown)
+
+
+def test_guest_limits_and_stock_survive_navigation(tmp_path, monkeypatch):
+    monkeypatch.setenv("GROCERY_STATE_DB", str(tmp_path / "guest.sqlite3"))
+    monkeypatch.setenv("GROCERY_DEMO_ONLY", "false")
+    app = AppTest.from_file(ROOT / "app.py", default_timeout=20).run()
+    app.radio(key="sample_people").set_value(1)
+    app.number_input(key="sample_budget").set_value(900)
+    app.button(key="guest_start").click().run()
+    assert not app.exception
+    assert app.radio(key="sample_people").value == 1
+    assert app.number_input(key="sample_budget").value == 900
+    app.radio(key="sample_people").set_value(2).run()
+    app.pills(key="sample_covered").set_value(["sugar"]).run()
+    assert app.metric[0].value == "709 ₽"
+    app.radio(key="section").set_value("Каталог и примеры").run()
+    assert not app.exception and app.text_input(key="catalog_query")
+    app.radio(key="section").set_value("1. Профиль и запасы").run()
+    assert not app.exception and app.metric[0].value == "709 ₽"
+    assert app.number_input(key="sample_budget").value == 900
+    app.button(key="guest_back").click().run()
+    assert not app.exception and app.radio(key="sample_people").value == 2
+    app.button(key="guest_start").click().run()
+    assert not app.exception and app.metric[0].value == "709 ₽"

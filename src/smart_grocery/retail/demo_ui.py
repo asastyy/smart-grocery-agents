@@ -37,7 +37,6 @@ def _clear_stock(recipe):
 
 def render_recipe_purchase_demo():
     recipes = {r.recipe_id: r for r in demo_recipes()}
-    st.markdown('### Покупки для выбранного блюда')
     rid = st.selectbox('Блюдо для расчета', list(recipes), format_func=lambda k: recipes[k].title, key='retail_recipe')
     recipe = recipes[rid]
     people = st.number_input('Число порций', min_value=1, max_value=100, value=2, key='retail_people')
@@ -45,8 +44,7 @@ def render_recipe_purchase_demo():
     if allergies:
         st.warning('Состав рецептов не подтвержден для аллергий. Подбор товаров остановлен.')
         return
-    st.caption('Данные сверены с источником; пробное приготовление не проводилось. Количества запасов вводятся в единицах рецепта.')
-    full_case = rid in CASE_IDS and st.checkbox('Контрольная покупка без домашних запасов', key=f'full_case_{rid}')
+    full_case = rid in CASE_IDS and st.checkbox('Без домашних запасов · фиксированные цены', key=f'full_case_{rid}')
     approved_variant = full_case and st.checkbox('Согласованный вариант рецепта', value=False, key=f'approved_variant_{rid}')
     if approved_variant:
         recipe = full_example_recipe(rid, approved_variant=True)
@@ -56,7 +54,6 @@ def render_recipe_purchase_demo():
                 if not choice.startswith('Отдельный вариант:'):
                     st.caption(choice)
     if full_case:
-        st.caption('Цены закреплены в сохраненных ответах. Неизвестные массы и неподходящие товары не подменяются.')
         if rid == 'ml_skillet_mac_and_cheese':
             st.caption('Выбран разрешенный исходником вариант с молоком 1%.')
     measurement_scope = f'{rid}_approved' if approved_variant else rid
@@ -68,7 +65,7 @@ def render_recipe_purchase_demo():
     if not full_case:
         right.button('Очистить запасы', key='retail_clear_stock', on_click=_clear_stock, args=(recipe,))
     if not full_case and st.session_state.get(f'demo_stock_{rid}'):
-        st.caption('Запасы загружены из учебного примера, а не из данных пользователя. Их можно изменить ниже.')
+        st.caption('Запасы из учебного примера')
     balances = []
     if full_case:
         balances = [IngredientBalance(ingredient_id=item.ingredient_id, unit=item.unit,
@@ -83,7 +80,7 @@ def render_recipe_purchase_demo():
     use_references = st.checkbox('Использовать справочные массы', value=True, key='retail_recipe_references')
     measurements = []
     with st.expander('Измерения продуктов', expanded=False):
-        st.caption('Укажите массу для покупки, необходимую для исходного количества в рецепте. Потери при очистке и подготовке нужно учесть по взвешиванию, а не по среднему коэффициенту. Измерения действуют только для этого блюда.')
+        st.caption('Масса до очистки для исходных порций. Измерения действуют только для этого блюда.')
         uploaded = st.file_uploader('Загрузить сохраненные измерения', type=['json'], key=f'measure_file_{measurement_scope}')
         if uploaded is not None:
             payload = uploaded.getvalue()
@@ -129,7 +126,6 @@ def render_recipe_purchase_demo():
             st.download_button('Скачать измерения отдельно',
                 json.dumps([x.model_dump(mode='json') for x in measurements], ensure_ascii=False, indent=2),
                 file_name=f'measurements-{rid}.json', mime='application/json', key=f'measure_save_{rid}')
-        st.caption('Пустое поле или неподтвержденное измерение не заменяет неизвестную массу.')
     render_purchase_preview(balances, key='recipe_purchase', recipe_id=rid, measurements=measurements, use_references=use_references,
                             inventory_source='synthetic_demo_fixture' if full_case or st.session_state.get(f'demo_stock_{rid}') else 'manual_input',
                             snapshot_factory=(lambda: full_example_provider(rid)) if full_case else None,

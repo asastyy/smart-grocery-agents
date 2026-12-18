@@ -66,48 +66,51 @@ DISHES = {"main": "Основное блюдо", "soup": "Суп", "salad": "С�
 
 def _range(value):
     if value is None:
-        return "не выделено в источнике"
+        return "—"
     return str(value[0]) if value[0] == value[1] else f"{value[0]}–{value[1]}"
 
 
 def render_reviewed_catalog():
     records = load_reviewed_records()
     recipes = {r.recipe_id: r for r in reviewed_planning_recipes()}
-    st.subheader("50 рецептов с проверенными данными")
-    st.caption("Проверка по источнику · без пробного приготовления. Аллергенный состав не подтвержден.")
-    query = st.text_input("Название блюда", key="reviewed_search").casefold()
-    meal = st.selectbox("Прием пищи", ["Все", *SLOTS.values()], key="reviewed_meal")
+    st.subheader("Рецепты для меню")
+    st.caption("50 рецептов MedlinePlus · Состав по аллергенам не подтвержден.")
+    search, meal_filter = st.columns([2, 1])
+    query = search.text_input("Название блюда", key="reviewed_search").casefold()
+    meal = meal_filter.selectbox("Прием пищи", ["Все", *SLOTS.values()], key="reviewed_meal")
     options = [row for row in records if query in row["title"].casefold()
                and (meal == "Все" or any(SLOTS[slot] == meal for slot in row["meal_slots"]))]
     if not options:
         st.info("Нет подходящих блюд.")
         return
     by_id = {r["recipe_id"]: r for r in options}
-    selected = st.selectbox("Рецепт", list(by_id), format_func=lambda key: by_id[key]["title"], key="reviewed_recipe")
+    dish, portions = st.columns([2, 1])
+    selected = dish.selectbox("Рецепт", list(by_id), format_func=lambda key: by_id[key]["title"], key="reviewed_recipe")
     row, recipe = by_id[selected], recipes[selected]
-    people = st.number_input("Порций", min_value=1, max_value=100, value=int(recipe.servings), key=f"reviewed_people_{selected}")
-    st.caption(f"{DISHES[row['dish_type']]} · в источнике {recipe.servings:g} порций · для лимита времени: {recipe.cook_minutes} мин")
-    times = row["timing"]
-    st.write(f"Подготовка: {_range(times['prep_minutes'])} мин · Приготовление: {_range(times['cook_minutes'])} · Ожидание: {_range(times['wait_minutes'])}")
-    st.caption("Время относится к исходному объему. Большая партия может потребовать больше времени и другую посуду.")
+    people = portions.number_input("Порций", min_value=1, max_value=100, value=int(recipe.servings), key=f"reviewed_people_{selected}")
+    st.subheader(recipe.title, anchor=False)
+    st.caption(f"{DISHES[row['dish_type']]} · До {recipe.cook_minutes} мин на {recipe.servings:g} порц.")
     st.dataframe([
         {"Продукт": NAMES[item.ingredient_id], "Количество": f"{item.quantity:.3f}".rstrip("0").rstrip("."), "Единица": UNITS[item.unit]}
         for item in scale_recipe(recipe, people)
     ], hide_index=True)
-    st.caption("Миллилитры сухих продуктов обозначают объем. В граммы он не переводится без данных о плотности. Вес банок — до слива жидкости; если источник дает объем продукта после обработки, сохраняется этот объем.")
     if row["review"]["prepared_ingredients"]:
-        st.info("Нужны уже подготовленные продукты: " + ", ".join(NAMES[i] for i in sorted(set(row["review"]["prepared_ingredients"]))))
+        st.caption("Подготовьте заранее — " + ", ".join(NAMES[i] for i in sorted(set(row["review"]["prepared_ingredients"]))))
     if any(item.unit == "pcs" for item in recipe.ingredients):
         with st.expander("Что считается одной штукой"):
             for item in row["ingredients"]:
                 if item["unit"] == "pcs":
                     st.write(f"{NAMES[item['ingredient_id']]}: {item['count_definition']}")
             st.caption("Доли яйца или овоща — расчетная потребность. Количество покупаемых упаковок округляется отдельно.")
-    st.markdown("#### Приготовление по источнику")
-    st.caption("Шаги изложены по-русски для выбранного варианта. Количества берите из списка на нужное число порций; температура и время относятся к исходной партии.")
+    st.markdown("#### Приготовление")
     for step, text in enumerate(recipe.instructions or [], 1):
         st.write(f"{step}. {text}")
-    st.warning('При любой активной аллергии рецепт не допускается в планирование: маркировка продуктов и перекрестный контакт не проверены.')
+    st.caption('При активной аллергии этот рецепт исключается из меню.')
     st.link_button("Источник: MedlinePlus", row["source"])
-    with st.expander("Основания проверки и изменения"):
+    with st.expander("Время и меры"):
+        times = row["timing"]
+        for title, field in (("Подготовка", "prep_minutes"), ("Приготовление", "cook_minutes"), ("Ожидание", "wait_minutes")):
+            if times[field] is not None:
+                st.write(f"{title} · {_range(times[field])} мин")
+        st.caption("Время указано для исходных порций. Сухие продукты в мл измеряются по объему, вес банок указан до слива жидкости.")
         st.json({"timing": row["timing"], "potential_allergens": row["potential_allergens"], "review": row["review"]})

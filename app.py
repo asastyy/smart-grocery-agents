@@ -12,7 +12,7 @@ load_dotenv(ROOT / ".env", override=False)
 
 from smart_grocery.ui_styles import apply_styles
 
-st.set_page_config(page_title="Smart Grocery Agents", page_icon="🥗", layout="wide")
+st.set_page_config(page_title="Smart Grocery Agents", page_icon=":material/restaurant:", layout="wide")
 apply_styles()
 examples = ["Каталог рецептов", "Товары магазинов", "Демо: профиль и запасы", "Демо Food.com"]
 demo_only = os.getenv("GROCERY_DEMO_ONLY", "false").strip().lower() == "true"
@@ -21,6 +21,10 @@ sections = [examples[2], examples[3], examples[0], examples[1]] if demo_only els
 guest = not demo_only and not st.session_state.get("household_id")
 if guest:
     sections = [steps[0], steps[-1]]
+    # Persist guest inputs when Streamlit removes widgets on another page.
+    for setting in ("sample_people", "sample_budget", "sample_stock", "sample_covered"):
+        if setting in st.session_state:
+            st.session_state[setting] = st.session_state[setting]
 
 with st.container(key="masthead", horizontal=True, vertical_alignment="center"):
     st.markdown("""
@@ -29,13 +33,13 @@ with st.container(key="masthead", horizontal=True, vertical_alignment="center"):
     <path fill="#28472f" d="M21 12Q20 0 35 2Q32 11 21 12M20 12Q8 12 8 3Q18 1 20 12"/>
     <path d="M8 23Q9 18 13 17" stroke="white" fill="none" stroke-width="2.5" stroke-linecap="round"/>
     </svg>Smart Grocery Agents</div>""", width="content", unsafe_allow_html=True)
-    home = "Демо" if st.session_state.get("guest_example") else "Главная"
+    home = "Моя кухня"
     titles = dict(zip(steps, [home if guest else "Профиль и запасы", "Меню", "Покупки", "Приготовление", "Каталог"]))
     section = st.radio("Раздел", sections, horizontal=True, key="section", label_visibility="collapsed",
                        format_func=lambda name: titles.get(name, name))
     if guest:
         from smart_grocery.household_ui import render_login
-        with st.popover("Войти", icon=":material/person:", type="tertiary"):
+        with st.popover("Войти", type="tertiary"):
             render_login()
 if guest and section == steps[0] and st.session_state.get("guest_example"):
     from smart_grocery.guest_basket import render_example
@@ -45,7 +49,7 @@ elif not demo_only and section != "Каталог и примеры":
     views = dict(zip(steps, [render_profile_and_pantry, render_menu, render_purchases, render_cooking]))
     views[section]()
 else:
-    example = section if demo_only else st.selectbox("Открыть", examples, key="extra_section")
+    example = section if demo_only else st.selectbox("Открыть", examples, key="extra_section", label_visibility="collapsed", width=350)
     if example == "Каталог рецептов":
         from smart_grocery.catalog.ui import render_catalog
         render_catalog()

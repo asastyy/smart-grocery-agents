@@ -16,7 +16,7 @@ ISSUES={
  'partial_instructions':'Инструкция неполная',
  'unsupported_ingredient_structure':'Структуру ингредиентов нужно проверить',
 }
-MODES={'Все рецепты':'all','Есть порции и время':'metadata','Все количества определены':'quantified','Без структурных блокеров':'ready'}
+MODES={'Все рецепты':'all','Есть порции и время':'metadata','Все количества определены':'quantified','Для расчета порций':'ready'}
 
 
 @st.cache_data(ttl=60,show_spinner=False)
@@ -25,23 +25,25 @@ def cached_search(query,provider,quality,page,db_mtime):
 
 
 def render_catalog():
-    dataset = st.radio('Набор рецептов', ['Подготовленные 50', 'Поисковый каталог'], index=1, horizontal=True, key='catalog_dataset')
+    dataset = st.radio('Набор рецептов', ['Подготовленные 50', 'Поисковый каталог'], index=1, horizontal=True, key='catalog_dataset',
+                       label_visibility='collapsed', format_func=lambda mode: 'Для меню' if mode == 'Подготовленные 50' else 'Все рецепты')
     if dataset == 'Подготовленные 50':
         from smart_grocery.catalog.reviewed_ui import render_reviewed_catalog
         render_reviewed_catalog()
         return
-    st.subheader('Рецепты')
     if not DEFAULT_DB.exists() and list(DEFAULT_DB.parent.glob('catalog*.building.sqlite')):
         st.info('Идет подготовка поискового индекса каталога.');return
-    path=ensure_database()
+    if DEFAULT_DB.exists():
+        path = ensure_database()
+    else:
+        with st.spinner("Загружаем рецепты…"):
+            path = ensure_database()
     report=database_report(path)
     totals=report['by_source']
-    st.caption(f"В каталоге: {report['catalog_records']:,} рецептов".replace(',',' '))
-    st.caption('Food.com и Wikibooks · импортированные рецепты. Безопасность при аллергиях не подтверждена.')
-    if 'sample' in report['source_scope'].casefold():
-        st.caption('Загружена автономная выборка Food.com. Полный каталог: python scripts/build_catalog_db.py --download')
-    query=st.text_input('Поиск по названию или ингредиенту',key='catalog_query')
-    with st.expander('Фильтры каталога'):
+    st.caption(f"В каталоге: {report['catalog_records']:,} рецептов · Food.com и Wikibooks".replace(',',' '))
+    query = st.text_input('Поиск по названию или ингредиенту', key='catalog_query',
+                          placeholder='Блюдо или ингредиент', label_visibility='collapsed')
+    with st.expander('Фильтры'):
         left,right=st.columns(2)
         source=left.selectbox('Источник',['Все источники',*sorted(totals)])
         mode=right.selectbox('Полнота данных',list(MODES))
@@ -55,28 +57,42 @@ def render_catalog():
     if not total:
         st.info('Рецепты не найдены.');return
     pages=math.ceil(total/50)
-    page=int(st.number_input('Страница',min_value=1,max_value=max(1,pages),step=1,key='catalog_page'))
+    dishes, pagination = st.columns([3,1])
+    page=int(pagination.number_input('Страница',min_value=1,max_value=max(1,pages),step=1,key='catalog_page'))
     if page!=int(st.session_state.get('catalog_rendered_page',0)):
         total,rows=cached_search(query,provider,MODES[mode],page,path.stat().st_mtime_ns)
     st.session_state.catalog_rendered_page=page
-    st.caption(f'Найдено: {total:,} · страница {page} из {pages}'.replace(',',' '))
+    if query or source != "Все источники" or mode != "Все рецепты":
+        st.caption(f'Найдено {total:,} · Страница {page} из {pages}'.replace(',',' '))
     labels={r['recipe_id']:r['title']+' · '+r['provider'] for r in rows}
-    selected=st.selectbox('Блюдо',list(labels),format_func=labels.get)
+    selected=dishes.selectbox('Блюдо',list(labels),format_func=labels.get)
     recipe=get_recipe(selected,path)
     if recipe is None:return
-    st.markdown(f"### {recipe['title']}")
-    servings=recipe['servings'] or 'не указаны'
-    minutes=f"{recipe['cook_minutes']} мин" if recipe['cook_minutes'] is not None else 'не указано'
-    st.caption(f'Порции: {servings} · Время по источнику: {minutes}')
-    if recipe['quality']['issues']:
-        st.markdown('<span class="sg-badge sg-badge-review">требует проверки</span> ' + ' · '.join(ISSUES.get(x,x) for x in recipe['quality']['issues']), unsafe_allow_html=True)
-    if recipe['provenance']['provider']=='Food.com':
-        st.caption('В исходной выгрузке многие количества не имеют единиц. Число без единицы не считается штуками.')
-    st.markdown('#### Ингредиенты')
-    for item in recipe['ingredient_details']:st.write('• '+item['text'])
-    st.markdown('#### Приготовление')
-    for n,step in enumerate(recipe['instructions'] or [],1):st.write(f'{n}. {step}')
-    st.link_button('Открыть источник',recipe['source'])
-    with st.expander('Качество и происхождение данных'):
-        st.write('Ручная проверка: не выполнена. Аллергены: неизвестны.')
-        st.json({'source':recipe['provenance'],'quality':recipe['quality'],'ingredients':recipe['ingredient_details']})
+    st.subheader(recipe['title'], anchor=False)
+    meta = [recipe['provenance']['provider']]
+    if recipe['servings']:
+        meta.append(f"Порций: {recipe['servings']}")
+    if recipe['cook_minutes'] is not None:
+        meta.append(f"{recipe['cook_minutes']} мин")
+    meta.append("Аллергены не подтверждены")
+    st.caption(" · ".join(meta))
+    ingredients, directions = st.columns([1, 1.65], gap="large")
+    with ingredients:
+        st.markdown('#### Ингредиенты')
+        for item in recipe['ingredient_details']:
+            st.write('• ' + item['text'])
+        if 'unresolved_quantities_or_units' in recipe['quality']['issues']:
+            st.caption('Для части продуктов нет точных количеств или единиц.')
+    with directions:
+        st.markdown('#### Приготовление')
+        for n, step in enumerate(recipe['instructions'] or [], 1):
+            st.write(f'{n}. {step}')
+        if not recipe['instructions']:
+            st.caption('В источнике нет инструкции.')
+    st.link_button('Открыть рецепт', recipe['source'])
+    with st.expander('О рецепте'):
+        for issue in recipe['quality']['issues']:
+            st.write(ISSUES.get(issue, issue))
+        if recipe['provenance']['provider'] == 'Food.com':
+            st.caption('Числа без единиц измерения не означают количество штук.')
+        st.json({'source':recipe['provenance'],'quality':recipe['quality'],'ingredients':recipe['ingredient_details']}, expanded=False)
