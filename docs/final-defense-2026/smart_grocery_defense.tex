@@ -101,44 +101,51 @@
 \section{Хранение и общая сборка}
 \begin{frame}[t]{Состояние пользователя между запусками}
 \begin{columns}[T,onlytextwidth]
-\begin{column}{0.48\textwidth}
-\lead{Что сохраняем в SQLite}
-Профиль и ограничения питания\par\vspace{2mm}
-Партии продуктов и сроки годности\par\vspace{2mm}
-Последнее меню\par\vspace{2mm}
-Отметки приготовления
+\begin{column}{0.56\textwidth}
+\lead{Что хранит SQLite}
+Профиль и пищевые ограничения\par
+Партии продуктов и сроки годности\par
+Последнее меню и история приготовлений
+\par\vspace{4mm}
+\lead{Как меняются данные}
+Расход продуктов зависит от числа порций.\par
+При изменении профиля проверяем меню.
 \end{column}
-\begin{column}{0.48\textwidth}
+\begin{column}{0.40\textwidth}
 \includegraphics[width=\linewidth,height=34mm,keepaspectratio,trim=215bp 130bp 565bp 440bp,clip]{assets/ui-cooking.png}
-\smallnote{Учебный пример: порции и списание}
+\smallnote{Приготовление двух порций супа}
 \end{column}
 \end{columns}
-\par\vspace{5mm}
-\lead{Профиль изменился: старый план требует нового расчета}
-\smallnote{Изоляция профилей, восстановление резервной копии\par и однократное списание после приготовления}
+\par\vspace{3mm}
+\lead{После подтверждения продукты списываются только один раз.}
 \source{https://github.com/asastyy/smart-grocery-agents/blob/f85171d/docs/DEMO_CHECKLIST.md}{Сквозной сценарий профиля, запасов и приготовления}
 \end{frame}
 
-\begin{frame}[t]{Инженерные решения и приемка}
+\begin{frame}[t]{Инженерные решения и проверка системы}
 \begin{columns}[T,onlytextwidth]
-\begin{column}{0.56\textwidth}
-\begin{tabularx}{\linewidth}{@{}X@{}}
+\begin{column}{0.63\textwidth}
+\footnotesize
+\begin{tabularx}{\linewidth}{@{}lX@{}}
 \toprule
-\textbf{Общие границы модулей}\\
-Pydantic проверяет структуры и допустимые ID\\\midrule
-\textbf{Ограниченный процесс}\\
-До двух попыток, тайм-ауты и алгоритмический резерв\\\midrule
-\textbf{Воспроизводимый запуск}\\
-Docker Compose, постоянный том и автономные примеры\\\bottomrule
+\textbf{Решение} & \textbf{Назначение}\\\midrule
+Pydantic & Проверка формата и ID\\[2mm]
+До двух проходов & Защита от зацикливания\\[2mm]
+Тайм-аут и резерв & Подбор меню при сбое LLM\\[2mm]
+Транзакции SQLite & Откат при ошибке списания\\[2mm]
+Docker Compose и том & Запуск без потери данных\\\bottomrule
 \end{tabularx}
 \end{column}
-\begin{column}{0.38\textwidth}
-\bigstat{676}{автотестов общей версии}
-\par\vspace{4mm}
-\bigstat{77}{проверок данных и покупок}
+\begin{column}{0.34\textwidth}
+\lead{Проверенные сценарии}
+\footnotesize
+Перезапуск приложения\par\vspace{2mm}
+Изоляция профилей\par\vspace{2mm}
+Повторный запрос\par\vspace{2mm}
+Неверный ответ LLM\par\vspace{2mm}
+Работа интерфейса\par\vspace{2mm}
+Восстановление из копии
 \end{column}
 \end{columns}
-\smallnote{Локальный прогон общей версии. Интерфейс проверен в Chrome\par на экранах шириной 1440 и 390 px}
 \source{https://github.com/asastyy/smart-grocery-agents/blob/f85171d/docs/UI_ACCEPTANCE_2026-12-15.md}{Приемка общей версии f85171d}
 \end{frame}
 
