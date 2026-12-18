@@ -173,3 +173,7 @@ python scripts/check_role3_acceptance.py
 ## Финальная презентация
 
 [Финальная презентация и речь](docs/final-defense-2026/README.md) · [Запись демонстрации](docs/ROLE3_DEMO_RECORDING.md) · [Все документы](docs/README.md) · [Лицензия MIT](LICENSE)
+
+## Производительность
+
+[Время расчёта меню и покупок, результаты Gemini и инструкция по повторению замеров](SERVICE_LATENCY.md).

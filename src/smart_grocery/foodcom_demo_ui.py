@@ -4,6 +4,7 @@ import os
 from html import escape
 from pathlib import Path
 import streamlit as st
+from smart_grocery.timing import CalculationTimer
 from smart_grocery.tools.recipes import load_ingredients, load_recipes
 from smart_grocery.workflow import foodcom
 ROOT = Path(__file__).resolve().parents[2]
@@ -160,9 +161,9 @@ def render_foodcom_demo():
             )
         else:
             try:
-                with st.spinner("Ищем рецепты, планируем и проверяем меню…"):
+                with st.spinner("Ищем рецепты, планируем и проверяем меню…"), CalculationTimer("foodcom_demo_ui") as timer:
                     result = foodcom.run_foodcom_workflow(request)
-                st.session_state.workflow_run = {"request": request, **result, "mode": "mock" if mock_mode else "live"}
+                st.session_state.workflow_run = {"request": request, **result, "duration_caption": timer.caption, "mode": "mock" if mock_mode else "live"}
             except Exception:
                 st.session_state.pop("workflow_run", None)
                 st.session_state.workflow_error = (
@@ -175,6 +176,8 @@ def render_foodcom_demo():
 
     run = st.session_state.get("workflow_run")
     if run is not None:
+        if duration := run.get("duration_caption"):
+            st.caption(duration)
         if run["request"] != request:
             st.caption("Показан результат для предыдущих параметров.")
 

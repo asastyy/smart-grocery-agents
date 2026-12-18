@@ -2,6 +2,7 @@
 import os
 
 import streamlit as st
+from smart_grocery.timing import CalculationTimer
 from pydantic import ValidationError
 from openai import OpenAIError
 
@@ -91,11 +92,12 @@ def render_integration_demo() -> None:
                 live_provider = VkusVillProvider(MCPClient(token=os.getenv("VKUSVILL_ACCESS_TOKEN")))
                 provider = live_provider
             try:
-                with st.spinner("Составляем меню и рассчитываем покупки…"):
+                with st.spinner("Составляем меню и рассчитываем покупки…"), CalculationTimer("sprint_ui") as timer:
                     st.session_state.sprint_result = run_integration_workflow(
                         submitted_profile, case.inventory, case.recipes, provider, days=days,
                         mock_planner=not use_llm, slots=requested_slots,
                     )
+                st.session_state.sprint_duration = timer.caption
                 st.session_state.sprint_submitted_profile = submitted_profile
                 st.session_state.sprint_titles = {recipe.recipe_id: recipe for recipe in case.recipes}
             except OpenAIError:
@@ -112,6 +114,8 @@ def render_integration_demo() -> None:
     result = st.session_state.get("sprint_result")
     if result is None:
         return
+    if duration := st.session_state.get("sprint_duration"):
+        st.caption(duration)
     if result.recommendations:
         with st.expander("Рекомендации критика"):
             for recommendation in result.recommendations:
