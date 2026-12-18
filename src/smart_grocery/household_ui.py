@@ -9,6 +9,7 @@ from pathlib import Path
 from openai import OpenAIError
 from pydantic import ValidationError
 import streamlit as st
+from smart_grocery.timing import CalculationTimer
 
 from smart_grocery.catalog.reviewed import reviewed_planning_recipes
 from smart_grocery.formatting import format_quantity
@@ -260,16 +261,17 @@ def _calculate_menu(store: HouseholdStore, household: Household, recipes: list[R
     slots = ("breakfast",) if meal_mode == "Только завтрак" else ("lunch", "dinner")
     provider = expanded_snapshot_provider()
     try:
-        with st.spinner("Составляем меню и рассчитываем покупки…"):
+        with st.spinner("Составляем меню и рассчитываем покупки…"), CalculationTimer("household_ui") as timer:
             result = run_integration_workflow(
                 household.profile, household.inventory, recipes, provider,
                 days=days, mock_planner=not use_llm, slots=slots,
             )
-            if result.plan is None:
-                for issue in result.violations:
-                    st.warning(VIOLATIONS.get(issue.code, issue.message))
-                return
-            store.save_plan(household, result, recipes)
+        if result.plan is None:
+            st.caption(timer.caption)
+            for issue in result.violations:
+                st.warning(VIOLATIONS.get(issue.code, issue.message))
+            return
+        store.save_plan(household, result, recipes)
     except OpenAIError:
         st.error("Модель недоступна. Снимите отметку у модели, чтобы использовать автономный расчет.")
         return
@@ -281,6 +283,7 @@ def _calculate_menu(store: HouseholdStore, household: Household, recipes: list[R
         return
     finally:
         provider.close()
+    st.session_state["menu_duration"] = timer.caption
     st.rerun()
 
 
@@ -337,6 +340,8 @@ def render_menu() -> None:
         return
     store, household = context
     _calculate_menu(store, household, reviewed_planning_recipes())
+    if duration := st.session_state.pop("menu_duration", None):
+        st.caption(duration)
     saved = _saved_plan_for_view(household)
     if saved is None:
         return
