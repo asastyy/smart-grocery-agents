@@ -1,6 +1,8 @@
 """Inspectable, source-audited recipes with quantities for a chosen household."""
 import streamlit as st
 
+from smart_grocery.catalog.search import Search, terms
+
 from smart_grocery.catalog.reviewed import load_reviewed_records, reviewed_planning_recipes, scale_recipe
 
 NAMES = {
@@ -77,12 +79,18 @@ def render_reviewed_catalog():
     st.caption("Проверка по источнику · без пробного приготовления. Аллергенный состав не подтвержден.")
     query = st.text_input("Название блюда", key="reviewed_search").casefold()
     meal = st.selectbox("Прием пищи", ["Все", *SLOTS.values()], key="reviewed_meal")
-    options = [row for row in records if query in row["title"].casefold()
+    search = Search(query)
+    options = [row for row in records if search.matches(terms(row["title"]))
                and (meal == "Все" or any(SLOTS[slot] == meal for slot in row["meal_slots"]))]
+    if search.words:
+        options.sort(key=lambda row: (search.grade(row["title"]), len(row["title"]), row["recipe_id"]))
     if not options:
         st.info("Нет подходящих блюд.")
         return
     by_id = {r["recipe_id"]: r for r in options}
+    if st.session_state.get("reviewed_selection") != (query, meal):
+        st.session_state.pop("reviewed_recipe", None)
+        st.session_state.reviewed_selection = (query, meal)
     selected = st.selectbox("Рецепт", list(by_id), format_func=lambda key: by_id[key]["title"], key="reviewed_recipe")
     row, recipe = by_id[selected], recipes[selected]
     people = st.number_input("Порций", min_value=1, max_value=100, value=int(recipe.servings), key=f"reviewed_people_{selected}")

@@ -1,6 +1,9 @@
 """Paged recipe browser backed by SQLite; never load the whole catalogue in UI."""
+from collections import Counter
 import math
 import streamlit as st
+
+from smart_grocery.catalog.search import verified_names
 
 from smart_grocery.catalog.database import DEFAULT_DB,database_report,ensure_database,get_recipe,search_catalog
 
@@ -39,8 +42,9 @@ def render_catalog():
     st.caption(f"В каталоге: {report['catalog_records']:,} рецептов".replace(',',' '))
     st.caption('Food.com и Wikibooks · импортированные рецепты. Безопасность при аллергиях не подтверждена.')
     if 'sample' in report['source_scope'].casefold():
-        st.caption('Загружена автономная выборка Food.com. Полный каталог: python scripts/build_catalog_db.py --download')
-    query=st.text_input('Поиск по названию или ингредиенту',key='catalog_query')
+        st.caption('В демо доступна часть каталога Food.com.')
+    query=st.text_input('Поиск по названию или ингредиенту',key='catalog_query',
+                        placeholder='Борщ, куриный суп или chicken soup')
     with st.expander('Фильтры каталога'):
         left,right=st.columns(2)
         source=left.selectbox('Источник',['Все источники',*sorted(totals)])
@@ -60,11 +64,33 @@ def render_catalog():
         total,rows=cached_search(query,provider,MODES[mode],page,path.stat().st_mtime_ns)
     st.session_state.catalog_rendered_page=page
     st.caption(f'Найдено: {total:,} · страница {page} из {pages}'.replace(',',' '))
-    labels={r['recipe_id']:r['title']+' · '+r['provider'] for r in rows}
-    selected=st.selectbox('Блюдо',list(labels),format_func=labels.get)
-    recipe=get_recipe(selected,path)
-    if recipe is None:return
-    st.markdown(f"### {recipe['title']}")
+    translations = verified_names()
+
+    def result_label(row):
+        title = row['title']
+        label = f"{translations[title]} ({title})" if title in translations else title
+        suffix = " · по составу" if row.get("tier") == 4 else ""
+        return f"{label} · {row['provider']}{suffix}"
+
+    labels = {row['recipe_id']: result_label(row) for row in rows}
+    # Identical titles from the same source must still select distinct records.
+    counts = Counter(labels.values())
+    seen = Counter()
+    for key, label in labels.items():
+        if counts[label] > 1:
+            seen[label] += 1
+            labels[key] = f"{label} · {seen[label]}"
+    if st.session_state.get('catalog_selection') != (signature, page):
+        st.session_state.pop('catalog_result', None)
+        st.session_state.catalog_selection = (signature, page)
+    selected = st.selectbox('Блюдо', list(labels), format_func=labels.get, key='catalog_result')
+    recipe = get_recipe(selected, path)
+    if recipe is None:
+        return
+    original = recipe['title']
+    st.subheader(translations.get(original, original))
+    if original in translations:
+        st.caption(original)
     servings=recipe['servings'] or 'не указаны'
     minutes=f"{recipe['cook_minutes']} мин" if recipe['cook_minutes'] is not None else 'не указано'
     st.caption(f'Порции: {servings} · Время по источнику: {minutes}')

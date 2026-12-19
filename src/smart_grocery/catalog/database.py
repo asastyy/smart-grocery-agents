@@ -4,7 +4,6 @@ from __future__ import annotations
 import gzip
 import hashlib
 import json
-import re
 import sqlite3
 import tempfile
 import os
@@ -15,6 +14,7 @@ from urllib.parse import quote
 
 from smart_grocery.catalog.foodcom import file_sha256,iter_rows,parse_foodcom
 from smart_grocery.catalog.loader import DEFAULT_CATALOG
+from smart_grocery.catalog.search import Search
 
 ROOT=Path(__file__).resolve().parents[3]
 DEFAULT_DB=ROOT/'outputs/catalog.sqlite'
@@ -137,32 +137,59 @@ def database_report(path: Path = DEFAULT_DB) -> dict:
         return json.loads(c.execute('SELECT value FROM metadata WHERE key=?',('report',)).fetchone()[0])
 
 
-def search_catalog(query: str = '',provider: str | None = None,quality: str = 'all',*,page: int = 1,page_size: int = 50,path: Path = DEFAULT_DB) -> tuple[int,list[dict]]:
-    if page<1 or not 1<=page_size<=100:raise ValueError('invalid_page')
-    terms=re.findall(r'[^\W_]+',query[:300],re.UNICODE)[:12]
-    conditions=[];params=[];join=''
-    if terms:
-        join=' JOIN recipe_search ON recipe_search.rowid=r.rowid'
-        conditions.append('recipe_search MATCH ?');params.append(' AND '.join('"'+word+'"*' for word in terms))
-    if provider:conditions.append('r.provider=?');params.append(provider)
-    if quality=='metadata':conditions.append('r.cook_minutes IS NOT NULL AND r.servings IS NOT NULL')
-    elif quality=='quantified':conditions.append('r.fully_quantified=1')
-    elif quality=='ready':conditions.append('r.planning_ready=1')
-    elif quality!='all':raise ValueError('invalid_quality')
-    where=' WHERE '+' AND '.join(conditions) if conditions else ''
+def search_catalog(query: str = '', provider: str | None = None, quality: str = 'all', *,
+                   page: int = 1, page_size: int = 50, path: Path = DEFAULT_DB) -> tuple[int, list[dict]]:
+    if page < 1 or not 1 <= page_size <= 100:
+        raise ValueError('invalid_page')
+    filters = {
+        'all': '', 'metadata': 'r.cook_minutes IS NOT NULL AND r.servings IS NOT NULL',
+        'quantified': 'r.fully_quantified=1', 'ready': 'r.planning_ready=1',
+    }
+    if quality not in filters:
+        raise ValueError('invalid_quality')
+    conditions = [filters[quality]] if filters[quality] else []
+    params = {}
+    if provider:
+        conditions.append('r.provider=:provider')
+        params['provider'] = provider
+    where = ' WHERE ' + ' AND '.join(conditions) if conditions else ''
+    paging = dict(limit=page_size, offset=(page-1)*page_size)
+    search = Search(query)
     with connect_readonly(path) as c:
-        if terms and provider is None and quality=='all':
-            # Rank/limit row IDs in the compact FTS index BEFORE touching large JSON rows.
-            count=c.execute('SELECT count(*) FROM recipe_search WHERE recipe_search MATCH ?',params).fetchone()[0]
-            rows=c.execute('''WITH matches AS MATERIALIZED (
-                SELECT rowid,rank AS score FROM recipe_search WHERE recipe_search MATCH ?
-                ORDER BY rank,rowid LIMIT ? OFFSET ?
-            ) SELECT r.recipe_id,r.title,r.provider FROM matches m JOIN recipes r ON r.rowid=m.rowid
-              ORDER BY m.score,m.rowid''',params+[page_size,(page-1)*page_size]).fetchall()
-        else:
-            count=c.execute('SELECT count(*) FROM recipes r'+join+where,params).fetchone()[0]
-            rows=c.execute('SELECT r.recipe_id,r.title,r.provider FROM recipes r'+join+where+' ORDER BY r.title,r.recipe_id LIMIT ? OFFSET ?',params+[page_size,(page-1)*page_size]).fetchall()
-        return count,[dict(row) for row in rows]
+        if not search.words:
+            total = c.execute('SELECT count(*) FROM recipes r' + where, params).fetchone()[0]
+            rows = c.execute('SELECT recipe_id,title,provider FROM recipes r' + where +
+                             ' ORDER BY title,recipe_id LIMIT :limit OFFSET :offset', params | paging)
+            return total, [dict(row) for row in rows]
+
+        # Reuse existing title and FTS indexes, including on old full databases.
+        # Keep title hits separate so even frequent ingredient mentions rank below them.
+        params['all_terms'] = search.expression()
+        params['title_terms'] = 'title : (' + params['all_terms'] + ')'
+        params['translations'] = json.dumps(search.translated_titles(), ensure_ascii=False)
+        c.create_function('title_grade', 1, search.grade, deterministic=True)
+        matches = '''
+            WITH named AS MATERIALIZED (
+                SELECT rowid AS id, title FROM recipe_search WHERE recipe_search MATCH :title_terms
+                UNION
+                SELECT rowid, title FROM recipes WHERE title IN (SELECT value FROM json_each(:translations))
+            ), hits AS (
+                SELECT id, title_grade(title) AS tier, length(title) AS score FROM named
+                UNION ALL
+                SELECT rowid, 4, rank FROM recipe_search
+                WHERE recipe_search MATCH :all_terms AND rowid NOT IN (SELECT id FROM named)
+            )
+        '''
+        source = ' FROM hits h'
+        if conditions:
+            source += ' JOIN recipes r ON r.rowid=h.id' + where
+        total = c.execute(matches + 'SELECT count(*)' + source, params).fetchone()[0]
+        rows = c.execute(matches + ', ranked AS MATERIALIZED (SELECT h.*' + source + '''
+              ORDER BY tier,score,id LIMIT :limit OFFSET :offset
+            ) SELECT r.recipe_id,r.title,r.provider,ranked.tier
+              FROM ranked JOIN recipes r ON r.rowid=ranked.id
+              ORDER BY tier,score,id''', params | paging)
+        return total, [dict(row) for row in rows]
 
 
 def get_recipe(recipe_id: str,path: Path = DEFAULT_DB) -> dict | None:

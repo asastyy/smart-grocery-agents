@@ -4,6 +4,7 @@ import os
 import streamlit as st
 
 from smart_grocery.retail.matching import SPECS
+from smart_grocery.catalog.search import tokens
 from smart_grocery.retail.mcp import MCPClient
 from smart_grocery.retail.purchasing import eligibility_reasons, quote_packages
 from smart_grocery.retail.snapshot import expanded_snapshot_provider as snapshot_provider
@@ -19,6 +20,18 @@ REASONS = {"availability_unknown": "Наличие по адресу неизв�
            "stale_or_future_offer": "Нужно обновить предложение", "out_of_stock": "Нет в наличии",
            "allergen_conflict": "Содержит исключенный аллерген", "unknown_price": "Нет подтвержденной цены",
            "unit_mismatch": "Несовместимые единицы", "currency_mismatch": "Другая валюта"}
+
+
+def offer_relevance(ingredient: str, title: str) -> int:
+    """Display order only. Stable ties keep the provider's order."""
+    spec = SPECS[ingredient]
+    words = tokens(title)
+    names = {tokens(name) for name in (spec.query, *spec.aliases, LABELS.get(ingredient, spec.query))}
+    if words in names:
+        return 0
+    if any(words[:len(name)] == name for name in names):
+        return 1
+    return 2
 
 
 def render_retail_demo():
@@ -49,7 +62,7 @@ def render_retail_demo():
         except ProviderUnavailable:
             found = []
         current = {"offers": found, "issues": provider.issues, "mode": "snapshot"}
-    offers = current["offers"]
+    offers = sorted(current["offers"], key=lambda o: offer_relevance(ingredient, o.title))
     if offers:
         timestamp = min(offer.retrieved_at for offer in offers)
         st.caption(f"{'Свежий запрос' if current['mode'] == 'live' else 'Сохраненный снимок'} · {timestamp:%d.%m.%Y %H:%M} UTC")
